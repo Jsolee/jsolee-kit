@@ -19,6 +19,9 @@ add zarazhangrui/frontend-slides --skill frontend-slides
 # Email
 add resend/resend-skills --skill react-email --skill email-best-practices --skill resend
 
+# Interfaces (Jakub Krehel): reviews, motion, color, type, writing and more
+add jakubkrehel/skills --skill '*'
+
 # Motion and video
 add greensock/gsap-skills --skill '*'
 add heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli

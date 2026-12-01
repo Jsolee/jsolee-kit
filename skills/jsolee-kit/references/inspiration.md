@@ -47,8 +47,16 @@ Take one component, background or texture into a page you've already designed. D
 - [Aceternity UI](https://ui.aceternity.com): 200+ copy-paste React components, blocks and templates with Tailwind and Motion. Free and paid. Many of its effects (aurora, spotlight, background beams, glowing borders) are the gradient-and-glow look the house rules ban: take the mechanics, not the look.
 - [ObsidianUI](https://obsidianui.dev): open source React and Tailwind components, blocks and landing templates.
 - [Jiro](https://jiro.build): 1,500+ real designs, each with a prompt and its source code. Free and paid.
+- [Backgrounds Supply](https://backgrounds.supply): backgrounds, wallpapers and gradients, plus a Gradient Lab that exports PNG or MP4. Free and paid. Same rule as Grainient: one as the signature moment.
 - [uberdesigner](https://uberdesigner.ai): website templates and UI components, each with a prompt for Claude, Codex or Cursor, the project and a Figma file. Free prompts with an account, paid for more. A template is everyone's starting point: change the direction before you ship it.
+
+## Tools for visuals
+
+- [animos](https://animos.app): animation templates for showing a design. Drop in images or video, tweak, and export MP4 or WebM in the browser.
+- [Ditther](https://ditther.com): photo and video effects (dithering, halftone, pixel art, ASCII and 160+ more), up to 4K. Free and paid. Its MCP server for Claude comes with Pro.
+- [Ultramock](https://www.ultramock.io): app and site screens turned into 3D mockups and launch videos, with a Chrome extension that captures a tab. Free and paid. Its MCP server, in beta, comes with Pro.
 
 ## Guidelines
 
 - [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines) ([repo](https://github.com/vercel-labs/web-interface-guidelines)).
+- [Interfaces](https://interfaces.dev): a design engineering magazine by Jakub Krehel on animation, typography, layout and color. Some issues are free. Its skills are in [skills.md](skills.md).
