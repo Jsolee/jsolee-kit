@@ -21,6 +21,20 @@ What the kit points to and where it comes from. `install.sh` installs the core s
 | liquid-glass-design | affaan-m/ECC | iOS 26 Liquid Glass in SwiftUI |
 | ★ frontend-slides | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | Slide decks as web pages |
 
+## Interfaces
+
+By Jakub Krehel, who writes the [Interfaces](https://interfaces.dev) magazine. `install.sh` installs all sixteen.
+
+| Skill | Repo | Use |
+|---|---|---|
+| ★ better-interface | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | One ranked review across accessibility, layout, writing, typography, color, UI polish and motion |
+| ★ better-accessibility, better-colors, better-layout, better-motion, better-typography, better-ui, better-writing | same repo | The same review one area at a time, with exact values |
+| ★ interface-review | same repo | Reviews a branch or pull request for the interface problems it introduced |
+| ★ explain-interface | same repo | How a site, an effect or an animation was built, from a URL or a screenshot |
+| ★ build-design | same repo | UI from a Figma file or an image, with the project's own tokens and components |
+| ★ state-machine, break, variant | same repo | Every state of a component on a throwaway page, a stress test, and variants to pick from |
+| ★ afk, upskill | same repo | Only when you ask: `afk` works on a local branch while you're away and never pushes; `upskill` studies your past sessions and proposes skills and hooks |
+
 ## Email
 
 | Skill | Repo | Use |

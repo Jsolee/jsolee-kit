@@ -27,6 +27,9 @@ How we build interfaces: direction first, real references, one signature moment,
 | Scroll, timelines, text/SVG animation | `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react` |
 | Component and page transitions in React | `motion-foundations`, `motion-patterns` |
 | Accessibility | `frontend-a11y` |
+| One ranked review of a screen, a flow or a PR | `better-interface`, `interface-review` (Interfaces) |
+| How a site, effect or animation was built | `explain-interface` |
+| Every state of a component, a stress test, variants | `state-machine`, `break`, `variant` |
 | React / Next.js code and perf | `react-patterns`, `vercel-react-best-practices` |
 | Prisma schema and queries | `prisma-patterns` |
 | Expo / React Native | `react-native-patterns` |

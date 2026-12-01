@@ -8,8 +8,8 @@
 <p align="center">
   <a href="https://github.com/Jsolee/jsolee-kit/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Jsolee/jsolee-kit?style=flat-square&labelColor=0E0E0E&color=E5482D"></a>
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-skill_%2B_mods-F2EEE6?style=flat-square&labelColor=0E0E0E">
-  <img alt="38 skills" src="https://img.shields.io/badge/skills-38-F2EEE6?style=flat-square&labelColor=0E0E0E">
-  <img alt="42 references" src="https://img.shields.io/badge/references-42-F2EEE6?style=flat-square&labelColor=0E0E0E">
+  <img alt="54 skills" src="https://img.shields.io/badge/skills-54-F2EEE6?style=flat-square&labelColor=0E0E0E">
+  <img alt="47 references" src="https://img.shields.io/badge/references-47-F2EEE6?style=flat-square&labelColor=0E0E0E">
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-F2EEE6?style=flat-square&labelColor=0E0E0E"></a>
   <a href="#contributing"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-F2EEE6?style=flat-square&labelColor=0E0E0E"></a>
 </p>
@@ -31,7 +31,7 @@
 
 Ask Claude Code for six different things and you get one look: a warm off-white page, a serif headline with a phrase in italics, tiny mono captions, a vermilion accent, Geist. It's good. It's also what everyone else's agent shipped this morning.
 
-**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 42 reference sites and libraries sorted by section, guides for emails and for logo and brand work, and a map of the 38 skills it points to, each linked to its source. It also ships the mod I built to watch Claude's subagents work.
+**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 47 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 54 skills it points to, each linked to its source. It also ships the mod I built to watch Claude's subagents work.
 
 It's opinionated on purpose. Fork it and make the rules yours.
 
@@ -56,7 +56,7 @@ Pick one. All three take under a minute.
 npx skills add Jsolee/jsolee-kit --skill jsolee-kit -g -a claude-code
 ```
 
-**2 · Both skills of the kit plus the 38 they point to**: impeccable, taste, Emil Kowalski's design engineering, the official GSAP skills, Vercel's guidelines, Resend's email skills, logo and brand skills, React / Prisma / Expo patterns from ECC, superpowers…
+**2 · Both skills of the kit plus the 54 they point to**: impeccable, Jakub Krehel's Interfaces skills, taste, Emil Kowalski's design engineering, the official GSAP skills, Vercel's guidelines, Resend's email skills, logo and brand skills, React / Prisma / Expo patterns from ECC, superpowers…
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Jsolee/jsolee-kit/main/install.sh | bash
@@ -214,7 +214,7 @@ jsolee-kit/
 ├── skills/jsolee-kit/
 │   ├── SKILL.md                 workflow, skill map, house rules, ship checklist, motion tokens
 │   └── references/
-│       ├── inspiration.md       42 reference sites and libraries, sorted by section
+│       ├── inspiration.md       47 reference sites, libraries and tools, sorted by section
 │       ├── email.md             how to build emails that survive real inboxes
 │       ├── brand.md             from a name to a logo and a one-page brand system
 │       ├── slop.md              the 20 slop signals step 06 checks for
@@ -224,7 +224,7 @@ jsolee-kit/
 │   └── kit/                     scenes, narration, render and packaging scripts, copied into each project
 ├── plugins/comunitat/           the mod: subagents drawn as crabs, plus a map of the repo
 ├── examples/                    six projects, each built with and without the kit
-├── install.sh                   both skills and the 38 they point to, in one go
+├── install.sh                   both skills and the 54 they point to, in one go
 └── .claude-plugin/              the marketplace behind /plugin install
 ```
 
@@ -405,9 +405,18 @@ Take one component, background or texture into a page you've already designed. D
 | [Aceternity UI](https://ui.aceternity.com) | 200+ copy-paste React components, blocks and templates with Tailwind and Motion. Free and paid. Many effects (aurora, spotlight, background beams, glowing borders) are the gradient-and-glow look the house rules ban: take the mechanics, not the look. |
 | [ObsidianUI](https://obsidianui.dev) | Open source React and Tailwind components, blocks and landing templates. |
 | [Jiro](https://jiro.build) | 1,500+ real designs, each with a prompt and its source code. Free and paid. |
+| [Backgrounds Supply](https://backgrounds.supply) | Backgrounds, wallpapers and gradients, plus a Gradient Lab that exports PNG or MP4. Free and paid. Use one as the signature moment, not behind every section. |
 | [uberdesigner](https://uberdesigner.ai) | Website templates and UI components, each with a prompt for Claude, Codex or Cursor, the project and a Figma file. Free prompts with an account. A template is everyone's starting point: change the direction before you ship. |
 
-**Guidelines**: [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines), the checklist behind step 05.
+**Tools for visuals**
+
+| Where | What it gives you |
+|---|---|
+| [animos](https://animos.app) | Animation templates for showing a design: drop in images or video, export MP4 or WebM in the browser. |
+| [Ditther](https://ditther.com) | Photo and video effects (dithering, halftone, pixel art, ASCII and 160+ more), up to 4K. Free and paid; its MCP server for Claude comes with Pro. |
+| [Ultramock](https://www.ultramock.io) | Screens turned into 3D mockups and launch videos, with a Chrome extension that captures a tab. Free and paid; its MCP server, in beta, comes with Pro. |
+
+**Guidelines**: [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines), the checklist behind step 05. **Reading**: [Interfaces](https://interfaces.dev), Jakub Krehel's design engineering magazine on animation, typography, layout and color.
 
 <br>
 
@@ -424,6 +433,9 @@ When you need something, this is the skill to reach for.
 | Scroll, timelines, text and SVG animation | [`gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`](https://github.com/greensock/gsap-skills) |
 | Component and page transitions in React | `motion-foundations`, `motion-patterns` ([ECC](https://github.com/affaan-m/ECC)) |
 | Accessibility | `frontend-a11y` ([ECC](https://github.com/affaan-m/ECC)) |
+| One ranked review of a screen, a flow or a PR | [`better-interface`, `interface-review`](https://github.com/jakubkrehel/skills) |
+| How a site, effect or animation was built | [`explain-interface`](https://github.com/jakubkrehel/skills) |
+| Every state of a component, a stress test, variants | [`state-machine`, `break`, `variant`](https://github.com/jakubkrehel/skills) |
 | React and Next.js code and performance | `react-patterns` ([ECC](https://github.com/affaan-m/ECC)), [`vercel-react-best-practices`](https://github.com/vercel-labs/agent-skills) |
 | Prisma schemas and queries | `prisma-patterns` ([ECC](https://github.com/affaan-m/ECC)) |
 | Expo and React Native | `react-native-patterns` ([ECC](https://github.com/affaan-m/ECC)) |
@@ -459,6 +471,18 @@ When you need something, this is the skill to reach for.
 | ★ frontend-a11y · accessibility | affaan-m/ECC | WCAG 2.2 for React, Next.js and native |
 | liquid-glass-design | affaan-m/ECC | iOS 26 Liquid Glass in SwiftUI |
 | ★ frontend-slides | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | Slide decks as web pages |
+
+**Interfaces**, by Jakub Krehel
+
+| Skill | Repo | Use |
+|---|---|---|
+| ★ better-interface | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | One ranked review across accessibility, layout, writing, typography, color, UI polish and motion |
+| ★ better-accessibility · better-colors · better-layout · better-motion · better-typography · better-ui · better-writing | same repo | The same review one area at a time, with exact values |
+| ★ interface-review | same repo | Reviews a branch or pull request for the interface problems it introduced |
+| ★ explain-interface | same repo | How a site, an effect or an animation was built, from a URL or a screenshot |
+| ★ build-design | same repo | UI from a Figma file or an image, with the project's own tokens and components |
+| ★ state-machine · break · variant | same repo | Every state of a component, a stress test, and variants to pick from |
+| ★ afk · upskill | same repo | Only when you ask: `afk` works on a local branch while you're away and never pushes; `upskill` studies your past sessions and proposes skills and hooks |
 
 **Email**
 
@@ -621,7 +645,7 @@ The skill does: `SKILL.md` is plain Markdown, and the `skills` CLI installs it i
 </details>
 
 <details>
-<summary><b>Why not copy the 38 skills into this repo?</b></summary>
+<summary><b>Why not copy the 54 skills into this repo?</b></summary>
 <br>
 
 Licenses, and freshness. Each skill installs from its author's repo, keeps its license, and stays current with `npx skills update`. This repo only holds what's mine.
@@ -676,7 +700,7 @@ Keep `SKILL.md` short: if it grows past 100 lines, the extra goes into `referenc
 
 ## Credits
 
-The skills this kit points to belong to their authors: [Paul Bakaus](https://github.com/pbakaus/impeccable), [Leonxlnx](https://github.com/Leonxlnx/taste-skill), [Emil Kowalski](https://github.com/emilkowalski/skills), [nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [GreenSock](https://github.com/greensock/gsap-skills), [HeyGen](https://github.com/heygen-com/hyperframes), [Vercel](https://github.com/vercel-labs/agent-skills), [Resend](https://github.com/resend/resend-skills), [affaan-m](https://github.com/affaan-m/ECC), [obra](https://github.com/obra/superpowers), [zarazhangrui](https://github.com/zarazhangrui/frontend-slides), [Jeffallan](https://github.com/Jeffallan/claude-skills), [glittercowboy](https://github.com/glittercowboy/taches-cc-resources), [kepano](https://github.com/kepano/obsidian-skills) and [Anthropic](https://github.com/anthropics/skills). comunitat's pixel crab and its costumes come from [savvy-progress](https://github.com/JohnnyVizz/claude-kit) by johnnyvizz (MIT; the notice is in [`crab.ts`](plugins/comunitat/hooks/crab.ts)). The demo film uses "Happy Beats / Business Moves Vol. 1" from [ende.app](https://ende.app/en) and sound effects by [Kenney](https://kenney.nl) (CC0).
+The skills this kit points to belong to their authors: [Paul Bakaus](https://github.com/pbakaus/impeccable), [Jakub Krehel](https://github.com/jakubkrehel/skills), [Leonxlnx](https://github.com/Leonxlnx/taste-skill), [Emil Kowalski](https://github.com/emilkowalski/skills), [nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [GreenSock](https://github.com/greensock/gsap-skills), [HeyGen](https://github.com/heygen-com/hyperframes), [Vercel](https://github.com/vercel-labs/agent-skills), [Resend](https://github.com/resend/resend-skills), [affaan-m](https://github.com/affaan-m/ECC), [obra](https://github.com/obra/superpowers), [zarazhangrui](https://github.com/zarazhangrui/frontend-slides), [Jeffallan](https://github.com/Jeffallan/claude-skills), [glittercowboy](https://github.com/glittercowboy/taches-cc-resources), [kepano](https://github.com/kepano/obsidian-skills) and [Anthropic](https://github.com/anthropics/skills). comunitat's pixel crab and its costumes come from [savvy-progress](https://github.com/JohnnyVizz/claude-kit) by johnnyvizz (MIT; the notice is in [`crab.ts`](plugins/comunitat/hooks/crab.ts)). The demo film uses "Happy Beats / Business Moves Vol. 1" from [ende.app](https://ende.app/en) and sound effects by [Kenney](https://kenney.nl) (CC0).
 
 <br>
 
