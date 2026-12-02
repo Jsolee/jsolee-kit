@@ -9,7 +9,7 @@
   <a href="https://github.com/Jsolee/jsolee-kit/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Jsolee/jsolee-kit?style=flat-square&labelColor=0E0E0E&color=E5482D"></a>
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-skill_%2B_mods-F2EEE6?style=flat-square&labelColor=0E0E0E">
   <img alt="54 skills" src="https://img.shields.io/badge/skills-54-F2EEE6?style=flat-square&labelColor=0E0E0E">
-  <img alt="47 references" src="https://img.shields.io/badge/references-47-F2EEE6?style=flat-square&labelColor=0E0E0E">
+  <img alt="48 references" src="https://img.shields.io/badge/references-48-F2EEE6?style=flat-square&labelColor=0E0E0E">
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-F2EEE6?style=flat-square&labelColor=0E0E0E"></a>
   <a href="#contributing"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-F2EEE6?style=flat-square&labelColor=0E0E0E"></a>
 </p>
@@ -31,7 +31,7 @@
 
 Ask Claude Code for six different things and you get one look: a warm off-white page, a serif headline with a phrase in italics, tiny mono captions, a vermilion accent, Geist. It's good. It's also what everyone else's agent shipped this morning.
 
-**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 47 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 54 skills it points to, each linked to its source. It also ships the mod I built to watch Claude's subagents work.
+**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 48 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 54 skills it points to, each linked to its source. It also ships the mod I built to watch Claude's subagents work.
 
 It's opinionated on purpose. Fork it and make the rules yours.
 
@@ -214,7 +214,7 @@ jsolee-kit/
 ├── skills/jsolee-kit/
 │   ├── SKILL.md                 workflow, skill map, house rules, ship checklist, motion tokens
 │   └── references/
-│       ├── inspiration.md       47 reference sites, libraries and tools, sorted by section
+│       ├── inspiration.md       48 reference sites, libraries and tools, sorted by section
 │       ├── email.md             how to build emails that survive real inboxes
 │       ├── brand.md             from a name to a logo and a one-page brand system
 │       ├── slop.md              the 20 slop signals step 06 checks for
@@ -412,6 +412,7 @@ Take one component, background or texture into a page you've already designed. D
 
 | Where | What it gives you |
 |---|---|
+| [Fresnel](https://fresnel.jsolee.workers.dev) | **The first choice for mockup videos.** My own Mac app: real screenshots and 60 fps recordings of your live app in 3D devices, lit like a product and cut into a film, directed from Claude through its MCP server. |
 | [animos](https://animos.app) | Animation templates for showing a design: drop in images or video, export MP4 or WebM in the browser. |
 | [Ditther](https://ditther.com) | Photo and video effects (dithering, halftone, pixel art, ASCII and 160+ more), up to 4K. Free and paid; its MCP server for Claude comes with Pro. |
 | [Ultramock](https://www.ultramock.io) | Screens turned into 3D mockups and launch videos, with a Chrome extension that captures a tab. Free and paid; its MCP server, in beta, comes with Pro. |
@@ -440,6 +441,7 @@ When you need something, this is the skill to reach for.
 | Prisma schemas and queries | `prisma-patterns` ([ECC](https://github.com/affaan-m/ECC)) |
 | Expo and React Native | `react-native-patterns` ([ECC](https://github.com/affaan-m/ECC)) |
 | A launch video from HTML | [`hyperframes`](https://github.com/heygen-com/hyperframes); [`onetake`](https://github.com/feitangyuan/onetake) for one continuous take (noncommercial licence) |
+| 3D device mockups and product films of a live app | [Fresnel](https://fresnel.jsolee.workers.dev), my own Mac app, through its `fresnel` MCP server |
 | A narrated explainer on any topic, 3Blue1Brown style | [`manim-explainer-video`](skills/manim-explainer-video/SKILL.md), in this repo |
 | A short film in a ready-made style | [`lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) |
 | A slide deck in the browser | [`frontend-slides`](https://github.com/zarazhangrui/frontend-slides) |
@@ -504,6 +506,7 @@ When you need something, this is the skill to reach for.
 | lemo-opuscar | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 66 film styles made in code (watercolor, ukiyo-e, satellite briefing, documentary), narrated and scored, with no video model. A plugin: `claude plugin marketplace add lemomo-ai/lemo-opuscar`, then `claude plugin install lemo-opuscar@lemolab`. It keeps its library in `~/lemo-opuscar` and updates it from GitHub on every run |
 | onetake | [feitangyuan/onetake](https://github.com/feitangyuan/onetake) | Launch films and feature demos in one continuous take, with a script that fails any beat that just replaces the last. **Noncommercial licence**: a film for a client or a business needs onetake Pro. Install: `git clone https://github.com/feitangyuan/onetake ~/.claude/skills/onetake` |
 | gbro-collage-broll | [pyang5166/gbro-collage-broll](https://github.com/pyang5166/gbro-collage-broll) | 5-second halftone paper-collage B-roll for vertical reels, approved in three steps: the idea in words, a still, then the video. Built for Codex: the still needs Codex's `image_gen` and the video a billed `GEMINI_API_KEY`. Docs in Chinese |
+| fresnel (MCP server) | [Fresnel](https://fresnel.jsolee.workers.dev) | My own Mac app: 3D device mockups and product films of a live app, directed from Claude. The first choice for mockup videos |
 | ★ manim-explainer-video | this repo | Narrated 3Blue1Brown-style explainers on any topic, 6 to 20 minutes: storyboard, Manim scenes in 2D and 3D, ElevenLabs narration synced word by word, 4K render and a YouTube package |
 
 **Stack**
@@ -626,6 +629,11 @@ one at 16 px, then write the one-page brand system into DESIGN.md.
 ```text
 Make a 10-minute explainer on how public-key cryptography works, for undergraduates.
 Use manim-explainer-video and start with the grilling session.
+```
+
+```text
+Make a 16-second film of yourapp.com with Fresnel: record the sign-up flow, cut to the music
+and end on the logo.
 ```
 
 ```text

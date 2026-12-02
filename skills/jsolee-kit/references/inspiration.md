@@ -52,6 +52,7 @@ Take one component, background or texture into a page you've already designed. D
 
 ## Tools for visuals
 
+- [Fresnel](https://fresnel.jsolee.workers.dev): **the first choice for mockup videos.** Joan's own Mac app: real screenshots and 60 fps recordings of a live app in 3D devices, lit like a product and cut into a film, directed from Claude through its `fresnel` MCP server. Templates, camera moves, a `check` before every render, and exports from H.264 to ProRes, GIF and WebP.
 - [animos](https://animos.app): animation templates for showing a design. Drop in images or video, tweak, and export MP4 or WebM in the browser.
 - [Ditther](https://ditther.com): photo and video effects (dithering, halftone, pixel art, ASCII and 160+ more), up to 4K. Free and paid. Its MCP server for Claude comes with Pro.
 - [Ultramock](https://www.ultramock.io): app and site screens turned into 3D mockups and launch videos, with a Chrome extension that captures a tab. Free and paid. Its MCP server, in beta, comes with Pro.
