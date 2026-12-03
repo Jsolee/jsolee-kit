@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forn Mirall, identity</title>
+<meta name="description" content="Identity for Forn Mirall, a sourdough bakery in Sant Antoni, Barcelona, open since 1962.">
+<meta name="theme-color" content="#1e4b44">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1649985396968-094ecbf96076?w=2800&q=80&auto=format">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&family=Trochut:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vidre: #1e4b44;
+    --plata: #dfe5e1;
+    --farina: #f8f5ee;
+    --crosta: #a9532b;
+    --sutge: #1a1f1c;
+    --muted: #4d5650;
+    --muted-d: #b9c3bd;
+    --line: #c3ccc6;
+    --g: clamp(20px, 4.4vw, 64px);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--farina); color: var(--sutge); font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif; overflow-x: clip; }
+  img { display: block; }
+  p, h1, h2, h3, dl, dd, figure { margin: 0; }
+  p { text-wrap: pretty; }
+  a { color: inherit; text-decoration-thickness: from-font; text-underline-offset: 0.22em; transition: text-decoration-color 0.2s var(--ease), color 0.2s var(--ease); }
+  a:hover { text-decoration-color: var(--crosta); }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  ::selection { background: var(--vidre); color: var(--farina); }
+  .wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--g); }
+  .d { font-family: Trochut, Georgia, serif; font-weight: 700; }
+  .tn { font-variant-numeric: tabular-nums; }
+  .skip { position: absolute; left: 16px; top: 16px; z-index: 60; background: var(--farina); color: var(--sutge); padding: 10px 14px; transform: translateY(-160%); transition: transform 0.2s var(--ease); }
+  .skip:focus { transform: none; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Type roles */
+  .h-xl { font: 700 clamp(3rem, 6.4vw, 6rem)/0.98 Trochut, Georgia, serif; letter-spacing: -0.01em; text-wrap: balance; }
+  .h-l { font: 700 clamp(2.25rem, 4.2vw, 4rem)/1 Trochut, Georgia, serif; text-wrap: balance; }
+  .lead { font-size: clamp(1.125rem, 1.35vw, 1.3125rem); line-height: 1.5; max-width: 40ch; }
+  .small { font-size: 0.9375rem; line-height: 1.5; }
+  .muted { color: var(--muted); }
+
+  /* Photo composites: a stage in photo pixels, cover-fitted on a crop rectangle */
+  .comp { position: relative; overflow: hidden; background: #2b2a27; isolation: isolate; }
+  .mover { position: absolute; inset: 0; transform-origin: 50% 50%; }
+  .stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .stage > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .stage > svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .plane { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; backface-visibility: hidden; }
+  .plane > svg { display: block; width: 100%; height: 100%; }
+  .bl-color { mix-blend-mode: color; }
+  .bl-mul { mix-blend-mode: multiply; }
+  .bl-screen { mix-blend-mode: screen; }
+  .bl-soft { mix-blend-mode: soft-light; }
+  .grain { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; opacity: 0.42;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+  /* Cover */
+  .cover { position: relative; height: 100svh; min-height: 620px; max-height: 1400px; background: var(--vidre); overflow: hidden; }
+  .cover .comp { position: absolute; inset: 0; }
+  .cover-bar { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 26px var(--g) 0; color: var(--sutge); }
+  .cover-bar .bar-l { text-align: left; }
+  .cover-bar .bar-l b { font-weight: 600; margin-right: 10px; }
+  .cover-bar p { font-size: 0.9375rem; line-height: 1.45; max-width: 30ch; text-align: right; }
+  .intro { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .intro-field { position: absolute; inset: 0; background: var(--vidre); }
+  .intro-mark { position: absolute; inset: 0; margin: auto; width: min(44vh, 58vw); height: min(44vh, 58vw); color: var(--farina); }
+  .no-intro .intro { display: none; }
+
+  /* Statement */
+  .statement { padding: clamp(88px, 11vw, 168px) 0 clamp(72px, 9vw, 136px); }
+  .statement .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; align-items: end; }
+  .statement-text { grid-column: 1 / span 9; font: 400 clamp(2rem, 3.7vw, 3.5rem)/1.12 Trochut, Georgia, serif; text-wrap: balance; color: var(--vidre); }
+  .statement-text b { font-weight: 700; }
+  .facts { grid-column: 10 / span 3; display: grid; gap: 22px; padding-bottom: 6px; }
+  .facts dt { font-weight: 600; }
+  .facts dd { margin: 4px 0 0; color: var(--muted); font-size: 0.9375rem; }
+
+  /* The mark */
+  .mark-sec { background: var(--vidre); color: var(--farina); padding: clamp(80px, 9vw, 140px) 0; overflow: hidden; }
+  .mark-sec .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; align-items: end; }
+  .mark-copy { grid-column: 1 / span 5; display: grid; gap: 28px; padding-bottom: 12px; }
+  .mark-copy p { color: var(--plata); max-width: 36ch; }
+  .mark-copy i { font-style: normal; font-family: Trochut, Georgia, serif; font-weight: 700; color: var(--farina); }
+  .mark-hero { grid-column: 6 / span 7; justify-self: end; width: min(100%, 76vh, 700px); aspect-ratio: 1; color: var(--farina); }
+  .mark-hero svg { width: 100%; height: 100%; display: block; }
+
+  /* Construction */
+  .build { background: var(--plata); padding: clamp(88px, 10vw, 152px) 0 clamp(80px, 9vw, 140px); }
+  .build-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; }
+  .build-head h2 { grid-column: 1 / span 6; color: var(--vidre); }
+  .build-head p { grid-column: 8 / span 5; }
+  .build-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; margin-top: clamp(40px, 5vw, 72px); align-items: start; }
+  .diagram { grid-column: 1 / span 7; aspect-ratio: 1; display: grid; place-items: center; margin: -4% 0 -2% -3%; }
+  .diagram svg { width: 100%; height: auto; overflow: visible; }
+  .diagram text { font: 500 7px Archivo, sans-serif; fill: var(--sutge); font-variant-numeric: tabular-nums; }
+  .diagram .lb-c { fill: var(--crosta); font-weight: 600; }
+  .specs { grid-column: 9 / span 4; display: grid; gap: 26px; align-content: start; }
+  .specs dt { font-weight: 600; }
+  .specs dd { margin: 4px 0 0; color: var(--muted); font-size: 0.9375rem; }
+  .lockups { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; margin-top: 24px; }
+  .lockups figure { background: var(--farina); display: grid; place-items: center; padding: clamp(40px, 5vw, 72px) 24px; position: relative; }
+  .lockups figcaption { position: absolute; left: 18px; bottom: 14px; font-size: 0.875rem; color: var(--muted); }
+  .clear { position: relative; display: inline-block; color: var(--vidre); }
+  .clear::after { content: ""; position: absolute; inset: calc(var(--c) * -1); outline: 1px dashed #9aa79f; }
+  .sizes { display: flex; align-items: flex-end; gap: clamp(20px, 3.6vw, 56px); flex-wrap: wrap; margin-top: 56px; color: var(--sutge); }
+  .sizes figure { display: grid; justify-items: center; gap: 12px; }
+  .sizes figcaption { font-size: 0.875rem; color: var(--muted); }
+
+  /* Mirror */
+  .mirror { position: relative; background: var(--sutge); }
+  .mirror .comp { height: 112svh; min-height: 640px; max-height: 1300px; }
+  .mirror-label { position: absolute; left: var(--g); bottom: var(--g); z-index: 4; width: min(400px, calc(100% - 2 * var(--g))); background: var(--sutge); color: var(--farina); padding: 26px 28px 28px; display: grid; gap: 12px; }
+  .mirror-label h2 { font: 700 2rem/1.05 Trochut, Georgia, serif; }
+  .mirror-label p { color: var(--muted-d); font-size: 0.9375rem; }
+
+  /* Type */
+  .type-sec { padding: clamp(72px, 8vw, 120px) 0 clamp(88px, 10vw, 152px); overflow: hidden; }
+  .poster-word { font: 700 clamp(3rem, 19.6vw, 21rem)/0.82 Trochut, Georgia, serif; letter-spacing: -0.015em; color: var(--vidre); white-space: nowrap; text-align: center; margin: 0 -1vw; }
+  .type-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; margin-top: clamp(48px, 6vw, 96px); align-items: start; }
+  .type-intro { grid-column: 1 / span 4; display: grid; gap: 20px; }
+  .type-intro h2 { color: var(--vidre); }
+  .spec-tro { grid-column: 6 / span 4; display: grid; gap: 22px; }
+  .glyphs { font: 700 clamp(2.5rem, 4.2vw, 4.25rem)/1.08 Trochut, Georgia, serif; color: var(--sutge); overflow-wrap: anywhere; }
+  .spec-arc { grid-column: 10 / span 3; display: grid; gap: 18px; }
+  .price-big { font: 800 clamp(4.5rem, 8.6vw, 8.5rem)/0.84 Archivo, sans-serif; font-stretch: 62%; color: var(--crosta); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .spec-tro p:not(.glyphs), .spec-arc p:not(.price-big) { font-size: 0.9375rem; color: var(--muted); }
+  .spec-tro b, .spec-arc b { color: var(--sutge); font-weight: 600; }
+
+  /* Color */
+  .color-sec h2 { color: var(--farina); max-width: 22ch; }
+  .band { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; align-items: end; padding: 28px var(--g) 30px; max-width: none; }
+  .band .nm { grid-column: 1 / span 6; font: 700 clamp(3.25rem, 8.4vw, 8.5rem)/0.86 Trochut, Georgia, serif; }
+  .band .role { grid-column: 7 / span 4; font-size: 0.9375rem; line-height: 1.45; padding-bottom: 6px; }
+  .band .role b { display: block; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .band .pc { grid-column: 11 / span 2; justify-self: end; font: 800 clamp(2rem, 3.2vw, 3rem)/0.9 Archivo, sans-serif; font-stretch: 62%; font-variant-numeric: tabular-nums; padding-bottom: 4px; }
+  .b-vidre { background: var(--vidre); color: var(--farina); min-height: 46svh; align-content: space-between; padding-top: clamp(64px, 7vw, 104px); row-gap: 56px; }
+  .b-vidre h2 { grid-column: 1 / span 7; }
+  .b-vidre .role { color: var(--plata); }
+  .b-plata { background: var(--plata); min-height: 27svh; }
+  .b-farina { background: var(--farina); min-height: 23svh; }
+  .b-sutge { background: var(--sutge); color: var(--farina); min-height: 15svh; }
+  .b-sutge .role { color: var(--muted-d); }
+  .b-crosta { background: var(--crosta); color: var(--farina); min-height: 11svh; padding-top: 18px; padding-bottom: 20px; }
+  .b-crosta .nm, .b-sutge .nm { font-size: clamp(2.5rem, 5.2vw, 5rem); }
+  .b-plata .role, .b-farina .role { color: var(--muted); }
+
+  /* In use */
+  .use { padding: clamp(96px, 11vw, 168px) 0 clamp(96px, 10vw, 160px); background: var(--farina); }
+  .use-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; margin-bottom: clamp(48px, 6vw, 88px); }
+  .use-head h2 { grid-column: 1 / span 7; color: var(--vidre); }
+  .use-head p { grid-column: 9 / span 4; }
+  figcaption.cap { margin-top: 16px; font-size: 0.9375rem; line-height: 1.45; color: var(--muted); max-width: 46ch; }
+  figcaption.cap b { display: block; color: var(--sutge); font-weight: 600; }
+  .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; margin-top: clamp(64px, 8vw, 128px); align-items: start; }
+  .full { margin-top: 0; }
+  .full .comp { width: 100%; aspect-ratio: 2.55; }
+  .full .cap { padding: 0 var(--g); max-width: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .full .cap span { grid-column: 1 / span 5; }
+  .c-tote { grid-column: 1 / span 7; }
+  .c-tote .comp { aspect-ratio: 4 / 5; }
+  .c-bag { grid-column: 9 / span 4; margin-top: clamp(120px, 18vw, 300px); }
+  .c-bag .comp { aspect-ratio: 4 / 5; }
+  .c-apron { grid-column: 1 / span 5; }
+  .c-apron .comp { aspect-ratio: 3 / 4; }
+  .c-card { grid-column: 6 / span 7; margin-top: clamp(80px, 12vw, 200px); }
+  .c-card .comp { aspect-ratio: 3 / 2; }
+  .c-box { grid-column: 2 / span 8; }
+  .c-box .comp { aspect-ratio: 16 / 10; }
+  .note-box { grid-column: 10 / span 3; align-self: end; display: grid; gap: 12px; padding-bottom: 64px; }
+  .note-h { font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1; color: var(--vidre); }
+  .c-phone { grid-column: 1 / span 5; }
+  .c-phone .comp { aspect-ratio: 4 / 5; background: var(--farina); }
+  .c-phone .stage { background: var(--farina); }
+  .c-phone .stage > img { mix-blend-mode: multiply; filter: brightness(1.05) contrast(1.02); }
+  .c-laptop { grid-column: 6 / span 7; margin-top: clamp(60px, 9vw, 150px); }
+  .c-laptop .comp { aspect-ratio: 16 / 10; }
+
+  /* Price label (shelf) */
+  .label { width: 300px; height: 470px; background: var(--farina); color: var(--sutge); display: flex; flex-direction: column; position: relative; }
+  .label-top { background: var(--vidre); height: 104px; display: grid; place-items: center; flex: none; color: var(--farina); }
+  .label-top svg { width: 206px; height: auto; overflow: visible; }
+  .label-body { padding: 26px 26px 24px; display: flex; flex-direction: column; flex: 1; }
+  .label-name { font: 700 56px/0.96 Trochut, Georgia, serif; letter-spacing: -0.01em; }
+  .label-meta { font: 500 22px/1.3 Archivo, sans-serif; margin-top: 12px; }
+  .label-price { margin-top: auto; font: 800 98px/0.88 Archivo, sans-serif; font-stretch: 62%; color: var(--crosta); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .warm { position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; }
+
+  /* Instagram (inside the phone) */
+  .ig { width: 390px; height: 828px; background: #fff; color: #111; font: 400 13px/1.35 Archivo, sans-serif; position: relative; overflow: hidden; }
+  .ig-status { height: 46px; display: flex; justify-content: space-between; align-items: center; padding: 6px 28px 0 30px; font: 600 15px Archivo, sans-serif; }
+  .ig-top { height: 44px; display: flex; align-items: center; justify-content: center; font: 700 17px Archivo, sans-serif; }
+  .ig-prof { display: flex; gap: 16px; align-items: center; padding: 8px 16px 0; }
+  .ig-av { width: 84px; height: 84px; border-radius: 50%; background: var(--vidre); display: grid; place-items: center; flex: none; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--crosta); }
+  .ig-av svg { width: 56px; color: var(--farina); }
+  .ig-name { font: 700 22px/1 Trochut, Georgia, serif; color: var(--vidre); }
+  .ig-bio { padding: 12px 16px 0; font-size: 13.5px; line-height: 1.4; }
+  .ig-bio b { font-weight: 600; }
+  .ig-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 12px 16px 14px; }
+  .ig-btns span { background: #efefef; border-radius: 8px; height: 32px; display: grid; place-items: center; font-weight: 600; }
+  .ig-btns span:first-child { background: var(--vidre); color: #fff; }
+  .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .ig-grid > * { aspect-ratio: 4 / 5; overflow: hidden; position: relative; }
+  .ig-grid img { width: 100%; height: 100%; object-fit: cover; }
+  .t-vidre { background: var(--vidre); color: var(--farina); }
+  .t-crosta { background: var(--crosta); color: var(--farina); }
+  .t-farina { background: var(--farina); color: var(--vidre); }
+  .tile { display: flex; flex-direction: column; justify-content: space-between; padding: 12px 11px; }
+  .tile .tt { font: 700 23px/0.96 Trochut, Georgia, serif; }
+  .tile .ts { font: 500 10.5px/1.25 Archivo, sans-serif; }
+  .tile svg { width: 34px; }
+
+  /* Website (inside the laptop) */
+  .web { width: 1280px; height: 800px; background: var(--farina); color: var(--sutge); position: relative; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+  .web-nav { position: absolute; left: 0; right: 0; top: 0; height: 88px; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; z-index: 2; }
+  .web-nav svg { width: 230px; color: var(--vidre); }
+  .web-nav ul { display: flex; gap: 40px; list-style: none; margin: 0; padding: 0; font: 500 19px Archivo, sans-serif; }
+  .web-left { padding: 196px 56px 56px; display: flex; flex-direction: column; }
+  .web-h { font: 700 112px/0.92 Trochut, Georgia, serif; color: var(--vidre); letter-spacing: -0.01em; }
+  .web-p { font: 400 23px/1.45 Archivo, sans-serif; margin-top: 28px; max-width: 24ch; }
+  .web-cta { margin-top: auto; display: flex; gap: 18px; align-items: center; }
+  .web-cta span { background: var(--vidre); color: var(--farina); font: 600 21px Archivo, sans-serif; padding: 18px 28px; }
+  .web-cta i { font: 800 46px/1 Archivo, sans-serif; font-stretch: 62%; color: var(--crosta); font-style: normal; }
+  .web-right { position: relative; }
+  .web-right img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Footer */
+  footer { background: var(--vidre); color: var(--farina); padding: clamp(88px, 10vw, 160px) 0 48px; }
+  .foot-big { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; align-items: end; }
+  .foot-big svg { grid-column: 1 / -1; width: 100%; height: auto; color: var(--farina); }
+  .foot-big p { grid-column: 1 / span 7; font: 700 clamp(2rem, 3.6vw, 3.5rem)/1.05 Trochut, Georgia, serif; color: var(--farina); text-wrap: balance; }
+  .foot-big .foot-en { grid-column: 9 / span 4; font: 400 1.0625rem/1.5 Archivo, sans-serif; color: var(--plata); max-width: 32ch; }
+  .foot-small { margin-top: clamp(72px, 9vw, 128px); padding-top: 24px; border-top: 1px solid #3a6159; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; font-size: 0.875rem; line-height: 1.6; color: var(--plata); }
+  .foot-small p:first-child { grid-column: 1 / span 4; }
+  .foot-small p:last-child { grid-column: 6 / span 7; }
+  .foot-small a { color: var(--farina); }
+
+  /* Reveal (once) */
+  .rv { opacity: 0; transform: translateY(28px); }
+  .rv.in { opacity: 1; transform: none; transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+  .no-motion .rv { opacity: 1; transform: none; }
+
+  @media (max-width: 1000px) {
+    .statement .wrap, .mark-sec .wrap, .build-head, .build-body, .type-grid, .use-head, .row, .foot-big, .foot-small { grid-template-columns: minmax(0, 1fr); }
+    .band { column-gap: 12px; }
+    .statement-text { grid-column: 1 / -1; }
+    .facts { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; margin-top: 40px; }
+    .mark-copy { grid-column: 1 / -1; order: 2; margin-top: 40px; }
+    .mark-hero { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); }
+    .build-head h2, .build-head p, .diagram, .specs { grid-column: 1 / -1; }
+    .type-intro, .spec-tro, .spec-arc { grid-column: 1 / -1; }
+    .type-grid { gap: 40px; }
+    .band .nm { grid-column: 1 / -1; }
+    .band .role { grid-column: 1 / span 9; margin-top: 14px; }
+    .band .pc { grid-column: 10 / span 3; }
+    .b-vidre h2 { grid-column: 1 / -1; }
+    .use-head h2, .use-head p { grid-column: 1 / -1; }
+    .c-tote, .c-bag, .c-apron, .c-card, .c-box, .note-box, .c-phone, .c-laptop { grid-column: 1 / -1; margin-top: 0; }
+    .note-box { padding-bottom: 0; }
+    .row { row-gap: 56px; }
+    .foot-big svg, .foot-big p, .foot-big .foot-en { grid-column: 1 / -1; }
+    .full .cap { grid-template-columns: minmax(0, 1fr); }
+    .full .cap span { grid-column: 1 / -1; }
+    .foot-small p:first-child, .foot-small p:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 1rem; }
+    .cover-bar { flex-direction: column; gap: 10px; padding-top: 18px; }
+    .cover-bar p { text-align: left; font-size: 0.875rem; max-width: 34ch; }
+    .cover-bar p:last-child { display: none; }
+    .lockups { grid-template-columns: 1fr; }
+    .lockups figure { padding-bottom: 64px; }
+    .lockups svg { max-width: 100%; }
+    .facts { grid-template-columns: 1fr; }
+    .mirror .comp { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+    .mirror-label { position: static; width: auto; padding: 28px var(--g) 36px; }
+    .full .comp { aspect-ratio: 4 / 3; }
+    .c-tote .comp, .c-bag .comp { aspect-ratio: 4 / 5; }
+    .b-vidre { min-height: 0; }
+    .band { padding-top: 22px; padding-bottom: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rv { opacity: 1; transform: none; }
+    .intro { display: none; }
+    * { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the identity</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- The mark: a round loaf with two cuts, which are also the two strokes a sign painter uses for light on glass -->
+    <symbol id="mark" viewBox="0 0 100 100">
+      <path fill="currentColor" fill-rule="evenodd" d="M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM29.5 74.81Q59.66 54.43 74.5 21.19Q50.47 46.71 29.5 74.81ZM20.79 48.55Q39.13 39.14 45.21 19.45Q31.85 33.04 20.79 48.55Z"/>
+    </symbol>
+    <symbol id="wm" viewBox="3 -73 485 75">
+      <text x="0" y="0" font-family="Trochut, Georgia, serif" font-weight="700" font-size="100" fill="currentColor">Forn Mirall</text>
+    </symbol>
+    <!-- Horizontal lockup: mark diameter = 1.28 × the wordmark height, gap = 0.29 of the mark -->
+    <symbol id="lockup-h" viewBox="0 -86 612 100" overflow="visible">
+      <use href="#mark" x="0" y="-84" width="96" height="96"/>
+      <use href="#wm" x="124" y="-73" width="485" height="75"/>
+    </symbol>
+    <symbol id="lockup-v" viewBox="0 0 485 336">
+      <use href="#mark" x="140" y="0" width="204" height="204"/>
+      <use href="#wm" x="0" y="260" width="485" height="75"/>
+    </symbol>
+    <filter id="soft6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="soft10" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="thread" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="2.2 0.12" numOctaves="1" seed="3" result="t"/>
+      <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 0.55" result="tm"/>
+      <feComposite in="tm" in2="SourceGraphic" operator="in" result="tex"/>
+      <feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="tex"/></feMerge>
+      <feDropShadow in="m" dx=".8" dy="1.4" stdDeviation=".9" flood-color="#000" flood-opacity=".55"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="cover" id="top">
+  <figure class="comp" data-w="1400" data-h="2100" data-crop="0,572,1400,875" data-crop-sm="250,520,800,1580">
+    <div class="mover">
+      <div class="stage">
+        <img src="https://images.unsplash.com/photo-1649985396968-094ecbf96076?w=2800&q=80&auto=format" alt="The Forn Mirall shopfront: the awning painted in Vidre with the logo, today’s prices framed by the window, bakers at work inside" width="1400" height="2100" fetchpriority="high" decoding="async">
+        <!-- Awning repainted in Vidre: color blend keeps the fabric's light, a multiply brings it down to Vidre's value -->
+        <svg class="bl-color" width="1400" height="2100" viewBox="0 0 1400 2100"><polygon fill="#1e4b44" points="118,671 1163,671 1204,1036 1203,1199 99,1202 93,1036"/></svg>
+        <svg class="bl-mul" width="1400" height="2100" viewBox="0 0 1400 2100"><polygon fill="#a9b7b1" points="118,671 1163,671 1204,1036 1203,1199 99,1202 93,1036"/></svg>
+        <!-- Lettering painted on the slope -->
+        <div aria-hidden="true" class="plane paint" data-w="1100" data-h="370" data-quad="119,668 1161,668 1201,1038 99,1038" style="opacity:.95">
+          <svg viewBox="0 0 1100 370" aria-hidden="true" style="color:#f4f0e6"><use href="#lockup-h" x="214" y="130" width="672" height="110"/></svg>
+        </div>
+        <!-- Valance plaque, where the old one hung -->
+        <div aria-hidden="true" class="plane" data-w="300" data-h="78" data-quad="499,1075 801,1075 801,1155 499,1155">
+          <svg viewBox="0 0 300 78" aria-hidden="true">
+            <path fill="#efebe1" d="M10 0H290A10 10 0 0 0 300 10V68A10 10 0 0 0 290 78H10A10 10 0 0 0 0 68V10A10 10 0 0 0 10 0Z"/>
+            <path fill="none" stroke="#1e4b44" stroke-width="1.6" d="M14 5H286A9 9 0 0 0 295 14V64A9 9 0 0 0 286 73H14A9 9 0 0 0 5 64V14A9 9 0 0 0 14 5Z"/>
+            <text x="150" y="48" text-anchor="middle" font-family="Trochut, Georgia, serif" font-weight="700" font-size="26" fill="#1e4b44">Forn de pa des de 1962</text>
+          </svg>
+        </div>
+        <!-- Today's list in the frame by the window -->
+        <div aria-hidden="true" class="plane" data-w="300" data-h="372" data-quad="1138,1136 1440,1136 1440,1508 1138,1508" style="clip-path:polygon(64px 0,100% 0,100% 100%,0 100%,0 61px,64px 61px)">
+          <svg viewBox="0 0 300 372" aria-hidden="true">
+            <rect width="300" height="372" fill="#f1ede3"/>
+            <rect width="300" height="96" fill="#1e4b44"/>
+            <use href="#mark" x="78" y="24" width="46" height="46" color="#f1ede3"/>
+            <text x="134" y="57" font-family="Trochut, Georgia, serif" font-weight="700" font-size="29" fill="#f1ede3">Avui</text>
+            <g font-family="Trochut, Georgia, serif" font-weight="700" font-size="22" fill="#1a1f1c">
+              <text x="26" y="140">Pa de pagès</text>
+              <text x="26" y="194">Pa de sègol</text>
+              <text x="26" y="248">Coca</text>
+              <text x="26" y="302">Croissants</text>
+            </g>
+            <g font-family="Archivo, sans-serif" font-weight="800" font-stretch="62%" font-size="25" fill="#a9532b" text-anchor="end">
+              <text x="246" y="141">4,80</text>
+              <text x="246" y="195">5,20</text>
+              <text x="246" y="249">3,60</text>
+            </g>
+            <text x="26" y="324" font-family="Archivo, sans-serif" font-size="13" fill="#4d5650">dissabte i diumenge</text>
+            <path d="M26 158H246M26 212H246M26 266H246" stroke="#c9c1b2" stroke-width="1"/>
+          </svg>
+          <div class="warm" style="background:linear-gradient(170deg,#fff 0%,#f1e6da 60%,#d9cbbd 100%)"></div>
+        </div>
+        <!-- Top row of the window: frosted glass, gilded by the sign painter one pane at a time -->
+        <svg width="1400" height="2100" viewBox="0 0 1400 2100" aria-hidden="true">
+          <defs>
+            <clipPath id="panes"><rect x="199" y="1271" width="69" height="112"/><rect x="302" y="1271" width="119" height="112"/><rect x="447" y="1271" width="121" height="112"/><rect x="592" y="1271" width="119" height="112"/><rect x="735" y="1271" width="120" height="112"/><rect x="879" y="1271" width="119" height="112"/><rect x="1032" y="1271" width="69" height="112"/></clipPath>
+            <filter id="frost" filterUnits="userSpaceOnUse" x="180" y="1250" width="940" height="150">
+              <feGaussianBlur stdDeviation="9"/>
+              <feComponentTransfer><feFuncR type="linear" slope=".62" intercept=".33"/><feFuncG type="linear" slope=".6" intercept=".27"/><feFuncB type="linear" slope=".56" intercept=".2"/></feComponentTransfer>
+            </filter>
+            <linearGradient id="gold-w" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f2dc98"/><stop offset=".45" stop-color="#c79c45"/><stop offset=".6" stop-color="#a87e30"/><stop offset="1" stop-color="#e6c674"/>
+            </linearGradient>
+          </defs>
+          <g clip-path="url(#panes)"><image href="https://images.unsplash.com/photo-1649985396968-094ecbf96076?w=2800&amp;q=80&amp;auto=format" width="1400" height="2100" filter="url(#frost)"/></g>
+          <g font-family="Trochut, Georgia, serif" font-weight="700" text-anchor="middle" fill="url(#gold-w)" stroke="#1a1f1c" stroke-width="1.5" paint-order="stroke" stroke-linejoin="round">
+            <text x="361.5" y="1322" font-size="28">Forn</text><text x="361.5" y="1353" font-size="28">de pa</text>
+            <text x="507.5" y="1322" font-size="28">Pa de</text><text x="507.5" y="1353" font-size="28">pagès</text>
+            <path transform="translate(622.5 1298) scale(.58)" fill-rule="evenodd" stroke-width="2.6" d="M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM29.5 74.81Q59.66 54.43 74.5 21.19Q50.47 46.71 29.5 74.81ZM20.79 48.55Q39.13 39.14 45.21 19.45Q31.85 33.04 20.79 48.55Z"/>
+            <text x="795" y="1338" font-size="32">Sègol</text>
+            <text x="938.5" y="1338" font-size="32">Coca</text>
+            <text x="1066.5" y="1323" font-size="17">Des de</text><text x="1066.5" y="1351" font-size="24">1962</text>
+          </g>
+          <!-- the shop's own sticker, low on the glass -->
+          <rect x="297" y="1615" width="44" height="46" fill="#1e4b44"/>
+          <path transform="translate(303 1622) scale(.32)" fill="#efebe1" fill-rule="evenodd" d="M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM29.5 74.81Q59.66 54.43 74.5 21.19Q50.47 46.71 29.5 74.81ZM20.79 48.55Q39.13 39.14 45.21 19.45Q31.85 33.04 20.79 48.55Z"/>
+        </svg>
+        <!-- Notice taped inside the window -->
+        <div aria-hidden="true" class="plane" data-w="194" data-h="276" data-quad="873,1396 971,1396 971,1534 873,1534">
+          <svg viewBox="0 0 194 276" aria-hidden="true">
+            <rect width="194" height="276" fill="#e9e2d6"/>
+            <use href="#mark" x="79" y="30" width="36" height="36" color="#1e4b44"/>
+            <g font-family="Trochut, Georgia, serif" font-weight="700" fill="#1a1f1c" text-anchor="middle">
+              <text x="97" y="116" font-size="26">Croissants</text>
+              <text x="97" y="146" font-size="17">dissabte</text>
+              <text x="97" y="168" font-size="17">i diumenge</text>
+            </g>
+          </svg>
+          <div class="warm" style="background:linear-gradient(180deg,#fff2e6,#f2d8bf)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+  </figure>
+  <div class="cover-bar">
+    <p class="bar-l"><b translate="no">Forn Mirall</b> Brand identity</p>
+    <p>A sourdough bakery in Sant Antoni, Barcelona, open since 1962</p>
+  </div>
+  <div class="intro" aria-hidden="true">
+    <div class="intro-field"></div>
+    <svg class="intro-mark" viewBox="0 0 100 100">
+      <defs>
+        <mask id="im1" maskUnits="userSpaceOnUse" x="-5" y="-5" width="110" height="110"><path class="draw" pathLength="1" d="M74.5 21.19Q55.07 50.57 29.5 74.81" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="butt"/></mask>
+        <mask id="im2" maskUnits="userSpaceOnUse" x="-5" y="-5" width="110" height="110"><path class="draw" pathLength="1" d="M45.21 19.45Q35.49 36.09 20.79 48.55" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="butt"/></mask>
+      </defs>
+      <circle class="disc" cx="50" cy="50" r="50" fill="currentColor"/>
+      <path d="M29.5 74.81Q59.66 54.43 74.5 21.19Q50.47 46.71 29.5 74.81Z" fill="#1e4b44" mask="url(#im1)"/>
+      <path d="M20.79 48.55Q39.13 39.14 45.21 19.45Q31.85 33.04 20.79 48.55Z" fill="#1e4b44" mask="url(#im2)"/>
+    </svg>
+  </div>
+</header>
+
+<main id="main">
+  <section class="statement" aria-label="About the bakery">
+    <div class="wrap">
+      <p class="statement-text rv">A sourdough bakery in Sant Antoni, open since 1962 and now run by the founder’s granddaughter. Long ferments, a wood-fired oven and a short list.</p>
+      <dl class="facts rv">
+        <div><dt>On the list</dt><dd><span lang="ca" translate="no">Pa de pagès</span>, a rye loaf and coca. Croissants on weekends.</dd></div>
+        <div><dt>The work</dt><dd>Mark and wordmark, color and type, the awning and the mirror, bags, boxes, labels, the apron, Instagram and the website.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="mark-sec" aria-labelledby="mark-h">
+    <div class="wrap">
+      <div class="mark-copy">
+        <h2 id="mark-h" class="h-xl rv">Two cuts on a round loaf</h2>
+        <p class="lead rv">A baker scores the dough so the loaf opens in the oven. A sign painter puts the same two strokes on a window to say the glass shines. In Catalan, <i lang="ca" translate="no">mirall</i> means mirror.</p>
+      </div>
+      <div class="mark-hero">
+        <svg viewBox="0 0 100 100" role="img" aria-label="The Forn Mirall mark: a round loaf with two parallel cuts">
+          <defs>
+            <mask id="mm1" maskUnits="userSpaceOnUse" x="-5" y="-5" width="110" height="110"><path class="draw" pathLength="1" d="M74.5 21.19Q55.07 50.57 29.5 74.81" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="butt"/></mask>
+            <mask id="mm2" maskUnits="userSpaceOnUse" x="-5" y="-5" width="110" height="110"><path class="draw" pathLength="1" d="M45.21 19.45Q35.49 36.09 20.79 48.55" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="butt"/></mask>
+          </defs>
+          <circle cx="50" cy="50" r="50" fill="currentColor"/>
+          <path d="M29.5 74.81Q59.66 54.43 74.5 21.19Q50.47 46.71 29.5 74.81Z" fill="#1e4b44" mask="url(#mm1)"/>
+          <path d="M20.79 48.55Q39.13 39.14 45.21 19.45Q31.85 33.04 20.79 48.55Z" fill="#1e4b44" mask="url(#mm2)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="build" aria-labelledby="build-h">
+    <div class="wrap">
+      <div class="build-head">
+        <h2 id="build-h" class="h-l rv">Drawn to measure</h2>
+        <p class="lead rv">Both cuts run at 50°, parallel. The long one passes through the middle of the loaf; the short one sits above it, like the second, shorter stroke of a highlight.</p>
+      </div>
+      <div class="build-body">
+        <figure class="diagram rv" aria-label="Construction of the mark: two parallel cuts at 50 degrees, their lengths and the clear space">
+          <svg viewBox="-24 -24 248 248" aria-hidden="true">
+            <!-- clear space and bounds -->
+            <rect class="fade" x="0" y="0" width="200" height="200" fill="none" stroke="#8d9a93" stroke-width=".5" stroke-dasharray="2 2"/>
+            <rect class="fade" x="50" y="50" width="100" height="100" fill="none" stroke="#a3aea8" stroke-width=".4"/>
+            <!-- the loaf, drawn: flour disc, cuts in Vidre -->
+            <circle cx="100" cy="100" r="50" fill="#f8f5ee" stroke="#1a1f1c" stroke-width=".5"/>
+            <path transform="translate(50 50)" d="M29.5 74.81Q59.66 54.43 74.5 21.19Q50.47 46.71 29.5 74.81Z" fill="#1e4b44"/>
+            <path transform="translate(50 50)" d="M20.79 48.55Q39.13 39.14 45.21 19.45Q31.85 33.04 20.79 48.55Z" fill="#1e4b44"/>
+            <!-- axes of the cuts, extended -->
+            <path class="ln" pathLength="1" d="M47.4 162.9L156.6 32.8" stroke="#a9532b" stroke-width=".55" fill="none"/>
+            <path class="ln" pathLength="1" d="M42.9 133.1L120.9 40.2" stroke="#a9532b" stroke-width=".55" fill="none"/>
+            <!-- centre: the long cut passes through it -->
+            <path class="ln" pathLength="1" d="M96 100H104M100 96V104" stroke="#1a1f1c" stroke-width=".45" fill="none"/>
+            <!-- angle, measured where the long cut's axis leaves the loaf -->
+            <path class="ln" pathLength="1" d="M53.3 156H86" stroke="#1a1f1c" stroke-width=".45" fill="none"/>
+            <path class="ln" pathLength="1" d="M73.3 156A20 20 0 0 0 66.16 140.68" stroke="#a9532b" stroke-width=".6" fill="none"/>
+            <text class="lb-c fade" x="70" y="164.5">50°</text>
+            <!-- long cut length -->
+            <path class="ln" pathLength="1" d="M94.8 137.7L139.8 84.1M92.1 135.4L97.5 140M137.1 81.8L142.5 86.4" stroke="#1a1f1c" stroke-width=".45" fill="none"/>
+            <text class="fade" transform="translate(123.5 116.5) rotate(-50)" text-anchor="middle">0.70 D</text>
+            <!-- short cut length -->
+            <path class="ln" pathLength="1" d="M60.1 89.5L84.5 60.4M57.4 87.2L62.8 91.8M81.8 58.1L87.2 62.7" stroke="#1a1f1c" stroke-width=".45" fill="none"/>
+            <text class="fade" transform="translate(66 70) rotate(-50)" text-anchor="middle">0.38 D</text>
+            <!-- spacing between the cuts, beyond the loaf -->
+            <path class="ln" pathLength="1" d="M119 42.3L137 57.4M117.1 44.6L120.9 40M135.1 59.7L138.9 55.1" stroke="#1a1f1c" stroke-width=".45" fill="none"/>
+            <text class="fade" x="140" y="47">0.24 D</text>
+            <!-- diameter -->
+            <path class="ln" pathLength="1" d="M50 166H150M50 162.5V169.5M150 162.5V169.5" stroke="#1a1f1c" stroke-width=".45" fill="none"/>
+            <text class="fade" x="100" y="177" text-anchor="middle">D</text>
+            <!-- clear space -->
+            <text class="fade" x="100" y="28" text-anchor="middle">½ D</text>
+            <text class="fade" x="25" y="102.5" text-anchor="middle">½ D</text>
+            <text class="fade" x="175" y="102.5" text-anchor="middle">½ D</text>
+          </svg>
+        </figure>
+        <dl class="specs">
+          <div class="rv"><dt>Angle</dt><dd>50° for both cuts. Never rotate, mirror or straighten them.</dd></div>
+          <div class="rv"><dt>Lengths</dt><dd>The long cut is 0.70 of the loaf’s diameter, the short one 0.38, and they sit 0.24 apart.</dd></div>
+          <div class="rv"><dt>Clear space</dt><dd>Half the mark on every side, in every lockup.</dd></div>
+          <div class="rv"><dt>Smallest size</dt><dd>The mark alone at 16&nbsp;px, the lockup at 24&nbsp;px tall.</dd></div>
+          <div class="rv"><dt>Color</dt><dd>One color at a time. On green and on soot the loaf is Farina, on paper it is Vidre.</dd></div>
+        </dl>
+      </div>
+      <div class="lockups">
+        <figure class="rv">
+          <span class="clear" style="--c:24px"><svg viewBox="0 0 612 100" style="width:min(420px,62vw);display:block;overflow:visible" role="img" aria-label="Horizontal lockup"><use href="#lockup-h"/></svg></span>
+          <figcaption>Horizontal, for the awning, labels and anything wide</figcaption>
+        </figure>
+        <figure class="rv">
+          <span class="clear" style="--c:22px"><svg viewBox="0 0 485 336" style="width:min(210px,50vw);display:block" role="img" aria-label="Stacked lockup"><use href="#lockup-v"/></svg></span>
+          <figcaption>Stacked, for the mirror and square spaces</figcaption>
+        </figure>
+      </div>
+      <div class="sizes" aria-label="The mark at its working sizes">
+        <figure><svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><figcaption class="tn">96 px</figcaption></figure>
+        <figure><svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><figcaption class="tn">48 px</figcaption></figure>
+        <figure><svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><figcaption class="tn">32 px</figcaption></figure>
+        <figure><svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><figcaption class="tn">24 px</figcaption></figure>
+        <figure><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><figcaption class="tn">16 px</figcaption></figure>
+        <figure><svg height="24" viewBox="0 0 612 100" style="width:auto;overflow:visible" aria-hidden="true"><use href="#lockup-h"/></svg><figcaption class="tn">Lockup, 24 px</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="mirror" aria-labelledby="mirror-h">
+    <figure class="comp" data-w="1400" data-h="933" data-crop="40,40,1320,853" data-crop-sm="410,0,780,933">
+      <div class="mover">
+        <div class="stage">
+          <img src="https://images.unsplash.com/photo-1720414575129-6326f61acf62?w=2800&q=80&auto=format" alt="The old mirror behind the counter, its foxed glass gilded with Forn Mirall, the bread and 1962" width="1400" height="933" loading="lazy" decoding="async">
+          <svg class="gild" width="1400" height="933" viewBox="0 0 1400 933" aria-hidden="true">
+            <defs>
+              <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f2dc98"/>
+                <stop offset=".28" stop-color="#d6b05a"/>
+                <stop offset=".5" stop-color="#a87e30"/>
+                <stop offset=".62" stop-color="#c49a45"/>
+                <stop offset=".82" stop-color="#ebcd7d"/>
+                <stop offset="1" stop-color="#b08637"/>
+              </linearGradient>
+              <pattern id="leaf" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-2)">
+                <path d="M0 .5H64M.5 0V64" stroke="#6b4a14" stroke-width="1.1" fill="none" opacity=".55"/>
+              </pattern>
+              <path id="arc" d="M478 352A980 980 0 0 1 1106 352"/>
+              <clipPath id="letters">
+                <text font-family="Trochut, Georgia, serif" font-weight="700" font-size="124" text-anchor="middle"><textPath href="#arc" startOffset="50%">Forn Mirall</textPath></text>
+                <path transform="translate(749 397) scale(.86)" d="M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM29.5 74.81Q59.66 54.43 74.5 21.19Q50.47 46.71 29.5 74.81ZM20.79 48.55Q39.13 39.14 45.21 19.45Q31.85 33.04 20.79 48.55Z" clip-rule="evenodd"/>
+                <text x="792" y="570" font-family="Trochut, Georgia, serif" font-weight="700" font-size="46" text-anchor="middle">Pa de pagès · Sègol · Coca</text>
+                <text x="792" y="666" font-family="Trochut, Georgia, serif" font-weight="700" font-size="70" text-anchor="middle">Des de 1962</text>
+                <rect x="566" y="437" width="160" height="5"/><rect x="858" y="437" width="160" height="5"/>
+              </clipPath>
+              <clipPath id="glass"><rect x="400" y="0" width="790" height="933"/></clipPath>
+              <g id="beams">
+                <rect x="-60" y="-700" width="58" height="2400"/>
+                <rect x="40" y="-700" width="22" height="2400"/>
+              </g>
+            </defs>
+            <!-- shade, outline, leaf -->
+            <g fill="#1a1f1c" stroke="#1a1f1c" stroke-width="8" stroke-linejoin="round" transform="translate(3 4)" opacity=".5">
+              <text font-family="Trochut, Georgia, serif" font-weight="700" font-size="124" text-anchor="middle"><textPath href="#arc" startOffset="50%">Forn Mirall</textPath></text>
+              <path transform="translate(749 397) scale(.86)" stroke-width="11" d="M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z"/>
+              <text x="792" y="570" font-family="Trochut, Georgia, serif" font-weight="700" font-size="46" text-anchor="middle">Pa de pagès · Sègol · Coca</text>
+              <text x="792" y="666" font-family="Trochut, Georgia, serif" font-weight="700" font-size="70" text-anchor="middle">Des de 1962</text>
+              <rect x="566" y="437" width="160" height="5"/><rect x="858" y="437" width="160" height="5"/>
+            </g>
+            <g fill="none" stroke="#1a1f1c" stroke-width="5" stroke-linejoin="round">
+              <text font-family="Trochut, Georgia, serif" font-weight="700" font-size="124" text-anchor="middle"><textPath href="#arc" startOffset="50%">Forn Mirall</textPath></text>
+              <path transform="translate(749 397) scale(.86)" stroke-width="6" d="M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM29.5 74.81Q59.66 54.43 74.5 21.19Q50.47 46.71 29.5 74.81ZM20.79 48.55Q39.13 39.14 45.21 19.45Q31.85 33.04 20.79 48.55Z"/>
+              <text x="792" y="570" font-family="Trochut, Georgia, serif" font-weight="700" font-size="46" text-anchor="middle">Pa de pagès · Sègol · Coca</text>
+              <text x="792" y="666" font-family="Trochut, Georgia, serif" font-weight="700" font-size="70" text-anchor="middle">Des de 1962</text>
+              <rect x="566" y="437" width="160" height="5"/><rect x="858" y="437" width="160" height="5"/>
+            </g>
+            <g clip-path="url(#letters)">
+              <rect x="400" y="200" width="800" height="200" fill="url(#gold)"/>
+              <rect x="400" y="390" width="800" height="70" fill="url(#gold)"/>
+              <rect x="400" y="520" width="800" height="64" fill="url(#gold)"/>
+              <rect x="400" y="600" width="800" height="80" fill="url(#gold)"/>
+              <rect x="400" y="200" width="800" height="500" fill="url(#leaf)"/>
+              <g class="bl-screen" filter="url(#soft6)" fill="#ffeec2" opacity=".62"><use href="#beams" class="beam-use"/></g>
+            </g>
+            <!-- light on the glass: two strokes -->
+            <g clip-path="url(#glass)">
+              <g class="bl-screen" filter="url(#soft10)" fill="#fffaf0" opacity=".3"><use href="#beams" class="beam-use"/></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </figure>
+    <div class="mirror-label">
+      <h2 id="mirror-h">Gilded on the old mirror</h2>
+      <p>Behind the counter, reverse-gilded the way sign painters do it: the silvering is scraped away where the letters go, gold leaf is laid on the back of the glass and the outline is painted in Sutge.</p>
+    </div>
+  </section>
+
+  <section class="type-sec" aria-labelledby="type-h">
+    <p class="poster-word rv" aria-hidden="true" translate="no">Forn Mirall</p>
+    <div class="wrap type-grid">
+      <div class="type-intro">
+        <h2 id="type-h" class="h-l rv">Type from a Barcelona print shop</h2>
+        <p class="rv">A display face for the name and the bread, a plain grotesk for prices and everything else.</p>
+      </div>
+      <div class="spec-tro rv">
+        <p class="glyphs" lang="ca" translate="no">Aa Bb Çç Èè l·l Òò Ññ 1962</p>
+        <p><b>Trochut</b>, bold. Andreu Balius’s revival of Super Veloz, the type system Joan Trochut made for Barcelona printers in the 1940s. For the name, the bread and anything read from across the street, at 40&nbsp;px and up.</p>
+      </div>
+      <div class="spec-arc rv">
+        <p class="price-big">4,80 €</p>
+        <p><b>Archivo</b>, by Omnibus-Type. ExtraBold at its narrowest width with tabular figures for prices, Regular and SemiBold at 15 to 18&nbsp;px for text.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="color-sec" aria-labelledby="color-h">
+    <div class="band b-vidre">
+      <h2 id="color-h" class="h-l rv">Two colors from the mirror, two from the bread, one from the oven</h2>
+      <p class="nm" translate="no">Vidre</p>
+      <p class="role"><b>#1E4B44</b>Glass green, from the edge of the old mirror. The awning, the bag ink, big fields.</p>
+      <p class="pc">40%</p>
+    </div>
+    <div class="band b-plata">
+      <p class="nm" translate="no">Plata</p>
+      <p class="role"><b>#DFE5E1</b>The silver behind the glass. Backgrounds and quiet panels.</p>
+      <p class="pc">24%</p>
+    </div>
+    <div class="band b-farina">
+      <p class="nm" translate="no" style="color:var(--vidre)">Farina</p>
+      <p class="role"><b>#F8F5EE</b>Flour. Lettering on green, labels, paper.</p>
+      <p class="pc">20%</p>
+    </div>
+    <div class="band b-sutge">
+      <p class="nm" translate="no">Sutge</p>
+      <p class="role"><b>#1A1F1C</b>Soot from the wood oven. Text and outlines.</p>
+      <p class="pc">10%</p>
+    </div>
+    <div class="band b-crosta">
+      <p class="nm" translate="no">Crosta</p>
+      <p class="role" style="color:#f3dccd"><b>#A9532B</b>Crust. Prices, and at most one other thing per piece.</p>
+      <p class="pc">6%</p>
+    </div>
+  </section>
+
+  <section class="use" aria-labelledby="use-h">
+    <div class="wrap use-head">
+      <h2 id="use-h" class="h-xl rv">On the shop, and on everything that leaves it</h2>
+      <p class="lead rv">One ink on paper and cloth, flour white on green outside, and the price always in crust.</p>
+    </div>
+
+    <figure class="full">
+      <div class="comp" data-w="1400" data-h="2487" data-crop="40,1040,1360,520" data-crop-sm="220,1060,700,440">
+        <div class="mover">
+          <div class="stage">
+            <img src="https://images.unsplash.com/photo-1780409903258-6e44752cb616?w=2800&q=80&auto=format" alt="Sourdough loaves on a lit shelf with Forn Mirall price labels for pa de pagès and sègol" width="1400" height="2487" loading="lazy" decoding="async">
+            <div aria-hidden="true" class="plane" data-w="300" data-h="470" data-quad="343,1138 487,1128 470,1355 322,1356">
+              <div class="label">
+                <div class="label-top"><svg viewBox="0 0 612 100" aria-hidden="true"><use href="#lockup-h"/></svg></div>
+                <div class="label-body">
+                  <p class="label-name" lang="ca" translate="no">Pa de pagès</p>
+                  <p class="label-meta" lang="ca">1&nbsp;kg, forn de llenya</p>
+                  <p class="label-price">4,80 €</p>
+                </div>
+                <div class="warm" style="background:linear-gradient(200deg,#fbeedd 0%,#ecd2ad 70%,#d9b98f 100%)"></div>
+              </div>
+            </div>
+            <div aria-hidden="true" class="plane" data-w="300" data-h="460" data-quad="1018,1138 1184,1137 1184,1392 1018,1393">
+              <div class="label" style="height:460px">
+                <div class="label-top"><svg viewBox="0 0 612 100" aria-hidden="true"><use href="#lockup-h"/></svg></div>
+                <div class="label-body">
+                  <p class="label-name" lang="ca" translate="no">Pa de sègol</p>
+                  <p class="label-meta" lang="ca">750&nbsp;g, sègol i blat</p>
+                  <p class="label-price">5,20 €</p>
+                </div>
+                <div class="warm" style="background:linear-gradient(160deg,#fff1df 0%,#efd6b2 65%,#dcc09a 100%)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><span><b>Price labels</b>Card stands on the shelf: the bread’s name in Trochut, its weight in Archivo, the price in Crosta.</span></figcaption>
+    </figure>
+
+    <div class="wrap">
+      <div class="row">
+        <figure class="c-tote">
+          <div class="comp" data-w="1400" data-h="933" data-crop="330,0,740,925" data-crop-sm="330,0,740,925">
+            <div class="mover"><div class="stage">
+              <img src="https://images.unsplash.com/photo-1630381260512-e3fe55c11973?w=2000&q=80&auto=format" alt="A cotton tote printed with the Forn Mirall mark, carried against a concrete wall" width="1400" height="933" loading="lazy" decoding="async">
+              <div aria-hidden="true" class="plane bl-mul" data-w="320" data-h="350" data-quad="550,378 863,385 859,724 538,716">
+                <svg viewBox="0 0 320 350" aria-hidden="true" style="color:#1e4b44">
+                  <use href="#mark" x="88" y="66" width="144" height="144"/>
+                  <use href="#wm" x="58" y="238" width="204" height="31.5"/>
+                  <text x="160" y="296" text-anchor="middle" font-family="Archivo, sans-serif" font-size="11.5" font-weight="500" fill="currentColor">Sant Antoni, Barcelona, des de 1962</text>
+                </svg>
+              </div>
+            </div></div>
+          </div>
+          <figcaption class="cap"><b>Tote</b>Natural cotton printed in one color, Vidre, with the mark at the size of a hand.</figcaption>
+        </figure>
+        <figure class="c-bag">
+          <div class="comp" data-w="1400" data-h="933" data-crop="190,80,1150,853" data-crop-sm="190,80,1150,853">
+            <div class="mover"><div class="stage">
+              <img src="https://images.unsplash.com/photo-1726853725551-83b9f9a1329d?w=2400&q=80&auto=format" alt="Fresh bread in a kraft bag printed with the Forn Mirall logo" width="1400" height="933" loading="lazy" decoding="async">
+              <div aria-hidden="true" class="plane bl-mul" data-w="1000" data-h="150" data-quad="320,792 1322,780 1336,934 318,934" style="opacity:.92">
+                <svg viewBox="0 0 1000 150" aria-hidden="true" style="color:#1e4b44"><use href="#lockup-h" x="250" y="34" width="500" height="81.7"/></svg>
+              </div>
+            </div></div>
+          </div>
+          <figcaption class="cap"><b>Bread bag</b>Kraft paper, one ink. The logo runs across the top, just under the serrated edge.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row">
+        <figure class="c-apron">
+          <div class="comp" data-w="1400" data-h="2100" data-crop="0,430,1400,1670" data-crop-sm="0,430,1400,1670">
+            <div class="mover"><div class="stage">
+              <img src="https://images.unsplash.com/photo-1732565674273-44e3ba2823bc?w=2000&q=80&auto=format" alt="A baker in a striped apron embroidered with the Forn Mirall mark, holding a torn sourdough loaf" width="1400" height="2100" loading="lazy" decoding="async">
+              <div aria-hidden="true" class="plane" data-w="200" data-h="240" data-quad="566,584 836,598 828,902 558,888">
+                <svg viewBox="0 0 200 240" aria-hidden="true" style="overflow:visible">
+                  <g filter="url(#thread)">
+                    <use href="#mark" x="40" y="22" width="120" height="120" color="#ece6d8"/>
+                    <use href="#wm" x="14" y="166" width="172" height="26.6" color="#ece6d8"/>
+                  </g>
+                </svg>
+              </div>
+            </div></div>
+          </div>
+          <figcaption class="cap"><b>Apron</b>The mark embroidered in Farina thread on the bakers’ striped aprons.</figcaption>
+        </figure>
+        <figure class="c-card">
+          <div class="comp" data-w="1400" data-h="933" data-crop="120,60,1160,800" data-crop-sm="250,120,900,700">
+            <div class="mover"><div class="stage">
+              <img src="https://images.unsplash.com/photo-1778567148288-233997494476?w=2400&q=80&auto=format" alt="A Forn Mirall card on white linen: green, with the mark and the address" width="1400" height="933" loading="lazy" decoding="async">
+              <div aria-hidden="true" class="plane bl-mul" data-w="850" data-h="550" data-quad="553,205 972,485 797,740 385,468">
+                <svg viewBox="0 0 850 550" aria-hidden="true">
+                  <rect width="850" height="550" fill="#1e4b44"/>
+                  <use href="#mark" x="64" y="64" width="128" height="128" color="#f8f5ee"/>
+                  <use href="#wm" x="64" y="404" width="420" height="65" color="#f8f5ee"/>
+                  <g font-family="Archivo, sans-serif" font-size="25" fill="#f8f5ee" text-anchor="end">
+                    <text x="786" y="96">Sant Antoni</text>
+                    <text x="786" y="130">Barcelona</text>
+                    <text x="786" y="468" font-family="Trochut, Georgia, serif" font-weight="700" font-size="32">des de 1962</text>
+                  </g>
+                </svg>
+              </div>
+            </div></div>
+          </div>
+          <figcaption class="cap"><b>Card</b>Vidre on uncoated board, the mark and the name in Farina.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row">
+        <figure class="c-box">
+          <div class="comp" data-w="1400" data-h="933" data-crop="150,10,1150,860" data-crop-sm="200,40,1080,780">
+            <div class="mover"><div class="stage">
+              <img src="https://images.unsplash.com/photo-1771848194068-169d817a1d6f?w=2400&q=80&auto=format" alt="A white coca box wrapped in a Vidre paper band with the mark and the word Coca" width="1400" height="933" loading="lazy" decoding="async">
+              <div aria-hidden="true" class="plane bl-mul" data-w="1000" data-h="600" data-quad="297,262 898,70 1147,350 447,670">
+                <svg viewBox="0 0 1000 600" aria-hidden="true">
+                  <use href="#wm" x="70" y="470" width="300" height="46.4" color="#1e4b44"/>
+                  <rect x="620" y="0" width="190" height="600" fill="#1e4b44"/>
+                  <use href="#mark" x="665" y="120" width="100" height="100" color="#f8f5ee"/>
+                  <text x="715" y="330" text-anchor="middle" font-family="Trochut, Georgia, serif" font-weight="700" font-size="62" fill="#f8f5ee">Coca</text>
+                  <text x="715" y="372" text-anchor="middle" font-family="Archivo, sans-serif" font-size="18" fill="#f8f5ee">Forn Mirall</text>
+                </svg>
+              </div>
+              <div aria-hidden="true" class="plane bl-mul" data-w="190" data-h="40" data-quad="881,469 954,436 958,468 887,503">
+                <svg viewBox="0 0 190 40" aria-hidden="true"><rect width="190" height="40" fill="#1e4b44"/></svg>
+              </div>
+            </div></div>
+          </div>
+          <figcaption class="cap"><b>Coca box</b>A plain white box with a Vidre paper band: the mark, and the name of what’s inside.</figcaption>
+        </figure>
+        <div class="note-box rv">
+          <p class="d note-h">One ink</p>
+          <p class="small muted">Vidre on white board, kraft and cotton. Farina only ever appears out of a Vidre field, and Crosta is kept for the price.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <figure class="c-phone">
+          <div class="comp" data-w="1400" data-h="1400" data-crop="250,40,930,1160" data-crop-sm="250,40,930,1160">
+            <div class="mover"><div class="stage">
+              <img src="https://images.unsplash.com/photo-1691256676376-357c3aa66c89?w=2000&q=80&auto=format" alt="A hand holding a phone open on the Forn Mirall Instagram profile" width="1400" height="1400" loading="lazy" decoding="async">
+              <div aria-hidden="true" class="plane" data-w="390" data-h="828" data-quad="462,133 966,136 964,1205 460,1203" style="border-radius:22px">
+                <div class="ig">
+                  <div class="ig-status"><span class="tn">9:41</span></div>
+                  <div class="ig-top" translate="no">fornmirall</div>
+                  <div class="ig-prof">
+                    <div class="ig-av"><svg viewBox="0 0 100 100"><use href="#mark"/></svg></div>
+                    <div><p class="ig-name" translate="no">Forn Mirall</p><p style="margin-top:6px;color:#555">Forn de pa</p></div>
+                  </div>
+                  <p class="ig-bio" lang="ca">Pa de pagès, sègol i coca. Croissants dissabte i diumenge. <b>Sant Antoni, Barcelona, des de 1962.</b></p>
+                  <div class="ig-btns"><span>Segueix</span><span>Missatge</span></div>
+                  <div class="ig-grid">
+                    <div><img src="https://images.unsplash.com/photo-1638788449271-9bb9121c1bfc?w=300&q=70&auto=format" alt=""></div>
+                    <div class="tile t-vidre"><svg viewBox="0 0 100 100" style="color:var(--farina)"><use href="#mark"/></svg><span class="tt" lang="ca">Pa de pagès</span></div>
+                    <div><img src="https://images.unsplash.com/photo-1656945731569-d621bfce4ca3?w=300&q=70&auto=format" alt=""></div>
+                    <div class="tile t-crosta"><span class="ts" lang="ca">Aquest cap de setmana</span><span class="tt">Crois&shy;sants</span></div>
+                    <div><img src="https://images.unsplash.com/photo-1686154596696-d6f594a98af9?w=300&q=70&auto=format" alt=""></div>
+                    <div class="tile t-farina"><span class="ts" lang="ca">Forn de llenya</span><span class="tt">Sègol</span></div>
+                    <div><img src="https://images.unsplash.com/photo-1726853725551-83b9f9a1329d?w=300&q=70&auto=format" alt="" style="object-position:40% 50%"></div>
+                    <div><img src="https://images.unsplash.com/photo-1732565674273-44e3ba2823bc?w=400&q=70&auto=format" alt="" style="object-position:50% 72%;transform:scale(1.5);transform-origin:50% 72%"></div>
+                    <div class="tile t-vidre"><span class="ts" lang="ca">Des de</span><span class="tt tn" style="font-size:30px">1962</span></div>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+          <figcaption class="cap"><b>Instagram</b>The bread first, then the day’s news in Trochut on Vidre, Crosta and Farina tiles.</figcaption>
+        </figure>
+        <figure class="c-laptop">
+          <div class="comp" data-w="1400" data-h="871" data-crop="250,140,1000,625" data-crop-sm="380,180,740,560">
+            <div class="mover"><div class="stage">
+              <img src="https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=2400&q=80&auto=format" alt="A laptop on a café table showing the first screen of the Forn Mirall website" width="1400" height="871" loading="lazy" decoding="async">
+              <div aria-hidden="true" class="plane" data-w="1280" data-h="800" data-quad="468,231 993,231 993,570 468,570">
+                <div class="web">
+                  <div class="web-nav"><svg viewBox="0 0 612 100" style="overflow:visible"><use href="#lockup-h"/></svg><ul lang="ca"><li>El forn</li><li>El pa</li><li>On som</li></ul></div>
+                  <div class="web-left">
+                    <p class="web-h" lang="ca">Pa de pagès, cada matí</p>
+                    <p class="web-p" lang="ca">Forn de pa a Sant Antoni des de 1962. Fermentacions llargues i forn de llenya.</p>
+                    <div class="web-cta"><span lang="ca">El pa d’avui</span><i class="tn">4,80 €</i></div>
+                  </div>
+                  <div class="web-right"><img src="https://images.unsplash.com/photo-1638788449271-9bb9121c1bfc?w=900&q=75&auto=format" alt=""></div>
+                </div>
+              </div>
+              <svg class="bl-screen" width="1400" height="871" viewBox="0 0 1400 871" style="opacity:.1"><polygon points="468,231 760,231 560,570 468,570" fill="#fff"/></svg>
+            </div></div>
+          </div>
+          <figcaption class="cap"><b>Website</b>The first screen: the bread, what it costs today and where the shop is.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-big">
+      <svg viewBox="0 0 612 100" role="img" aria-label="Forn Mirall" style="overflow:visible"><use href="#lockup-h"/></svg>
+      <p lang="ca">Forn de pa a Sant Antoni, des de 1962</p>
+      <p class="foot-en">Pa de pagès, a rye loaf and coca, every day. Croissants on weekends.</p>
+    </div>
+    <div class="foot-small">
+      <p><span translate="no">Forn Mirall</span> is a fictional bakery, made for the jsolee-kit examples. Type: Trochut by Andreu Balius and Archivo by Omnibus-Type.</p>
+      <p>Photos from Unsplash: <a href="https://unsplash.com/photos/xr-zwOL-alM">shopfront</a> by Se. Tsuchiya, <a href="https://unsplash.com/photos/_NaHtuLyEnM">mirror</a> by Jason Leung, <a href="https://unsplash.com/photos/jOVCr-bxZlI">shelf</a> by wenbin sia, <a href="https://unsplash.com/photos/PENodSVsL1s">tote</a> by Mediamodifier, <a href="https://unsplash.com/photos/CsEQS4PyKo8">bread bag</a> by Gabre Cameron, <a href="https://unsplash.com/photos/admbIJdOxUs">apron</a> by Maite Paternain, <a href="https://unsplash.com/photos/UfKsb8GF4FA">card</a> by Avtar Singh, <a href="https://unsplash.com/photos/73rC6UnE4Ko">box</a> by Egor Komarov, <a href="https://unsplash.com/photos/u1b6E6IkSGQ">phone</a> by personalgraphic.com, <a href="https://unsplash.com/photos/j4uuKnN43_M">laptop</a> by Alex Knight, <a href="https://unsplash.com/photos/i43GqebrlbY">scored loaf</a> by Jens Meyers, <a href="https://unsplash.com/photos/hhTv305D4kw">cut loaf</a> by Yael Hofnung, <a href="https://unsplash.com/photos/NPYmhef4kX4">loaf on a counter</a> by Ben Stein.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  if (reduce) root.classList.add('no-motion');
+
+  // Homography: map a w×h rectangle onto a quad, so the identity sits on the photographed surfaces.
+  function homography(w, h, q) {
+    const src = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+    for (let i = 0; i < 4; i++) {
+      const [x, y] = src[i], [X, Y] = q[i];
+      A.push([x, y, 1, 0, 0, 0, -x * X, -y * X]); b.push(X);
+      A.push([0, 0, 0, x, y, 1, -x * Y, -y * Y]); b.push(Y);
+    }
+    for (let c = 0; c < 8; c++) {
+      let p = c;
+      for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+      [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
+      for (let r = 0; r < 8; r++) {
+        if (r === c) continue;
+        const f = A[r][c] / A[c][c];
+        for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k];
+        b[r] -= f * b[c];
+      }
+    }
+    return b.map((v, i) => v / A[i][i]);
+  }
+  const project = (H, x, y) => { const d = H[6] * x + H[7] * y + 1; return [(H[0] * x + H[1] * y + H[2]) / d, (H[3] * x + H[4] * y + H[5]) / d]; };
+  document.querySelectorAll('.plane').forEach(el => {
+    const w = +el.dataset.w, h = +el.dataset.h;
+    const q = el.dataset.quad.split(' ').map(p => p.split(',').map(Number));
+    const H = homography(w, h, q);
+    el._H = H;
+    el.style.width = w + 'px'; el.style.height = h + 'px';
+    el.style.transform = `matrix3d(${H[0]},${H[3]},0,${H[6]},${H[1]},${H[4]},0,${H[7]},0,0,1,0,${H[2]},${H[5]},0,1)`;
+  });
+
+  // Cover-fit each stage on its crop rectangle, never leaving the photo.
+  const comps = [...document.querySelectorAll('.comp[data-crop]')];
+  function fit() {
+    const small = innerWidth < 700;
+    comps.forEach(c => {
+      const [x, y, w, h] = ((small && c.dataset.cropSm) || c.dataset.crop).split(',').map(Number);
+      const st = c.querySelector('.stage'), iw = +c.dataset.w, ih = +c.dataset.h;
+      st.style.width = iw + 'px'; st.style.height = ih + 'px';
+      const W = c.clientWidth, Hh = c.clientHeight;
+      const s = Math.max(W / w, Hh / h, W / iw, Hh / ih);
+      let tx = W / 2 - (x + w / 2) * s, ty = Hh / 2 - (y + h / 2) * s;
+      tx = Math.min(0, Math.max(W - iw * s, tx)); ty = Math.min(0, Math.max(Hh - ih * s, ty));
+      st.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+      c._fit = { tx, ty, s };
+    });
+  }
+  fit();
+  new ResizeObserver(fit).observe(document.body);
+
+  const hasGsap = !!window.gsap;
+  const cover = document.querySelector('.cover');
+  const intro = cover.querySelector('.intro');
+
+  // Reveals, once
+  const rvs = [...document.querySelectorAll('.rv')];
+  if (reduce || !('IntersectionObserver' in window)) rvs.forEach(e => e.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -80px 0px' });
+    rvs.forEach(e => io.observe(e));
+  }
+
+  if (!hasGsap || reduce) {
+    cover.classList.add('no-intro');
+    document.getElementById('beams').setAttribute('transform', 'translate(860 0) rotate(40 0 466)');
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Load: the cuts draw themselves in on a Vidre field, then the field folds into the awning and the mark lands on it.
+  const coverComp = cover.querySelector('.comp');
+  const slope = cover.querySelector('.plane.paint');
+  const coverImg = coverComp.querySelector('img');
+  const bar = cover.querySelector('.cover-bar');
+  if (scrollY > 40) { cover.classList.add('no-intro'); }
+  else {
+    const draws = intro.querySelectorAll('.draw');
+    gsap.set(draws, { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set(bar, { autoAlpha: 0, y: -8 });
+    gsap.set(coverComp.querySelector('.mover'), { scale: 1.06 });
+    const imgReady = Promise.race([coverImg.decode ? coverImg.decode().catch(() => {}) : Promise.resolve(), new Promise(r => setTimeout(r, 2600))]);
+    const mark = intro.querySelector('.intro-mark');
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    tl.from(mark, { scale: 0.9, autoAlpha: 0, duration: 0.5 })
+      .to(draws[0], { strokeDashoffset: 0, duration: 0.42, ease: 'power2.inOut' }, 0.22)
+      .to(draws[1], { strokeDashoffset: 0, duration: 0.32, ease: 'power2.inOut' }, 0.5);
+    Promise.all([new Promise(r => tl.eventCallback('onComplete', r)), imgReady]).then(() => {
+      const { tx, ty, s } = coverComp._fit;
+      const toScreen = ([x, y]) => [tx + x * s, ty + y * s];
+      const quad = slope.dataset.quad.split(' ').map(p => toScreen(p.split(',').map(Number)));
+      const W = cover.clientWidth, Hh = cover.clientHeight;
+      const poly = pts => `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
+      // Mark centre and size on the painted lockup (local coords of the slope plane)
+      const c = toScreen(project(slope._H, 266.7, 184.9));
+      const l = toScreen(project(slope._H, 214, 184.9)), r = toScreen(project(slope._H, 319.4, 184.9));
+      const mb = mark.getBoundingClientRect(), cb = cover.getBoundingClientRect();
+      const mx = mb.left - cb.left + mb.width / 2, my = mb.top - cb.top + mb.height / 2;
+      const d = Math.hypot(r[0] - l[0], r[1] - l[1]);
+      const field = intro.querySelector('.intro-field');
+      gsap.set(field, { clipPath: poly([[0, 0], [W, 0], [W, Hh], [0, Hh]]) });
+      const t2 = gsap.timeline({ defaults: { ease: 'expo.inOut' }, onComplete: () => { intro.remove(); } });
+      t2.to(field, { clipPath: poly(quad), duration: 0.72 }, 0)
+        .to(mark, { x: c[0] - mx, y: c[1] - my, scale: d / mb.width, duration: 0.72 }, 0)
+        .to(coverComp.querySelector('.mover'), { scale: 1, duration: 1.1, ease: 'expo.out' }, 0)
+        .to(intro, { autoAlpha: 0, duration: 0.26, ease: 'power1.out' }, 0.66)
+        .to(bar, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out' }, 0.6);
+    });
+  }
+
+  // The big mark draws its cuts once, when it comes into view.
+  const bigDraws = document.querySelectorAll('.mark-hero .draw');
+  gsap.set(bigDraws, { strokeDasharray: 1, strokeDashoffset: 1 });
+  ScrollTrigger.create({ trigger: '.mark-hero', start: 'top 75%', once: true, onEnter: () => {
+    gsap.timeline().to(bigDraws[0], { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }).to(bigDraws[1], { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' }, 0.3);
+  } });
+
+  // Construction lines draw in once.
+  const lns = document.querySelectorAll('.diagram .ln'), fades = document.querySelectorAll('.diagram .fade');
+  gsap.set(lns, { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.set(fades, { opacity: 0 });
+  ScrollTrigger.create({ trigger: '.diagram', start: 'top 70%', once: true, onEnter: () => {
+    gsap.to(lns, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut', stagger: 0.05 });
+    gsap.to(fades, { opacity: 1, duration: 0.5, ease: 'power1.out', stagger: 0.03, delay: 0.35 });
+  } });
+
+  // The scroll scene: two strokes of light cross the mirror, and flare on the gold.
+  const beams = document.getElementById('beams');
+  const mirror = document.querySelector('.mirror');
+  gsap.set(beams, { attr: { transform: 'translate(250 0) rotate(40 0 466)' } });
+  const st = { x: 250 };
+  gsap.timeline({ scrollTrigger: { trigger: mirror, start: 'top bottom', end: 'bottom top', scrub: 0.8 } })
+    .to(st, { x: 1350, ease: 'none', onUpdate: () => beams.setAttribute('transform', `translate(${st.x.toFixed(1)} 0) rotate(40 0 466)`) }, 0)
+    .fromTo(mirror.querySelector('.mover'), { scale: 1.12, yPercent: -3 }, { scale: 1, yPercent: 3, ease: 'none' }, 0);
+
+  // Photos drift a little inside their frames.
+  document.querySelectorAll('.use .mover').forEach(m => {
+    gsap.fromTo(m, { yPercent: -2.5, scale: 1.05 }, { yPercent: 2.5, scale: 1.05, ease: 'none', scrollTrigger: { trigger: m.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+  });
+
+  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

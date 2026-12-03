@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fibra Gràcia — Pricing</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:linear-gradient(160deg,#0f0c29,#302b63 55%,#24243e);color:#fff;text-align:center;overflow-x:hidden;min-height:100vh}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);z-index:0}
+.b1{width:600px;height:600px;background:#6366f1;opacity:.5;top:-180px;left:-100px}
+.b2{width:520px;height:520px;background:#ec4899;opacity:.35;top:100px;right:-160px}
+.w{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:36px 24px}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:21px}.logo span{margin-right:8px;background:linear-gradient(135deg,#06b6d4,#8b5cf6);padding:6px 9px;border-radius:12px}
+nav ul{display:flex;gap:30px;list-style:none;color:rgba(255,255,255,.7);font-size:15px}
+.pill{display:inline-block;margin-top:34px;padding:8px 18px;border-radius:999px;background:rgba(99,102,241,.2);border:1px solid rgba(165,180,252,.4);font-size:14px;color:#c7d2fe}
+h1{font-size:68px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:20px 0 16px}
+.g{background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:20px;color:rgba(255,255,255,.65);max-width:640px;margin:0 auto 26px;line-height:1.55}
+.tog{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-size:14px;align-items:center}
+.tog button{border:0;background:none;color:rgba(255,255,255,.7);padding:9px 22px;border-radius:999px;font:600 14px Inter;cursor:pointer}
+.tog button.on{background:linear-gradient(90deg,#6366f1,#a855f7);color:#fff;box-shadow:0 0 24px rgba(139,92,246,.6)}
+.tog em{font-style:normal;font-size:12px;color:#86efac;padding-right:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px;align-items:stretch}
+.bd{padding:2px;border-radius:28px;background:linear-gradient(135deg,#22d3ee,#6366f1,#ec4899);position:relative}
+.bd.pop{transform:scale(1.04);box-shadow:0 0 70px rgba(168,85,247,.5)}
+.in{background:rgba(20,16,50,.92);border-radius:26px;padding:36px 30px;height:100%}
+.badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#f97316,#ec4899);padding:7px 18px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.ic{width:56px;height:56px;border-radius:18px;margin:0 auto 18px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,rgba(99,102,241,.5),rgba(34,211,238,.3))}
+.in h3{font-size:22px}.price{font-size:56px;font-weight:800;margin:14px 0 2px}.price small{font-size:17px;color:rgba(255,255,255,.5);font-weight:500}
+.in p{color:rgba(255,255,255,.55);font-size:14px}
+ul.f{list-style:none;margin:24px 0;text-align:left}ul.f li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px;color:rgba(255,255,255,.8)}
+.cta{width:100%;padding:15px;border-radius:14px;border:0;background:linear-gradient(90deg,#6366f1,#a855f7);color:#fff;font:700 16px Inter;box-shadow:0 0 30px rgba(139,92,246,.55)}
+.cta.o{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);box-shadow:none}
+.glass{max-width:760px;margin:90px auto 0;padding:44px;border-radius:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(24px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.eye{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:#a5b4fc;margin-bottom:12px}
+h2{font-size:42px;font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
+.form{display:flex;gap:12px;margin-top:26px}
+.form input{flex:1;padding:16px 20px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:16px Inter}
+.form input::placeholder{color:rgba(255,255,255,.45)}.form .cta{width:auto;padding:0 30px}
+.stats{display:flex;justify-content:center;gap:70px;margin:80px 0;padding:34px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.stats b{display:block;font-size:42px;font-weight:800}.stats span{font-size:14px;color:rgba(255,255,255,.55)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.c{padding:30px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#6366f1);display:grid;place-items:center;font-weight:700;margin:16px auto 0}
+.c p{color:rgba(255,255,255,.7);line-height:1.6;font-size:15px}
+footer{padding:60px 0 20px;color:rgba(255,255,255,.4);font-size:14px}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="w">
+<nav><div class="logo"><span>🌐</span>Fibra Gràcia</div><ul><li>Plans</li><li>Coverage</li><li>Co-op</li><li>Assembly</li></ul><button class="cta o" style="width:auto;padding:10px 22px">Join now</button></nav>
+<div class="pill">✨ New — Prices only change by member vote</div>
+<h1>Blazing-fast fibre,<br><span class="g">powered by community.</span> 🚀</h1>
+<p class="sub">Unlock seamless gigabit internet owned by 2,140 member households in Gràcia. No contract, no installation fee, no surprises.</p>
+<div class="tog"><button class="on" id="m" onclick="t(0)">Monthly</button><button id="y" onclick="t(1)">Yearly</button><em>Save 2 months 🎉</em></div>
+<div class="cards">
+<div class="bd"><div class="in"><div class="ic">🐢</div><h3>Essential.</h3><p>300 Mb — perfect for small homes</p><div class="price"><span class="p" data-m="24" data-y="240">€24</span><small>/mo</small></div><ul class="f"><li>✅ 300 Mb symmetric</li><li>✅ No contract term</li><li>✅ No installation fee</li></ul><button class="cta o">Choose Plan</button></div></div>
+<div class="bd pop"><div class="badge">Most Popular 🔥</div><div class="in"><div class="ic">⚡</div><h3>Gigabit.</h3><p>1 Gb — the favourite of most members</p><div class="price"><span class="p" data-m="32" data-y="320">€32</span><small>/mo</small></div><ul class="f"><li>✅ 1 Gb symmetric</li><li>✅ No contract term</li><li>✅ No installation fee</li></ul><button class="cta">Get Started →</button></div></div>
+<div class="bd"><div class="in"><div class="ic">🚀</div><h3>Gigabit + Voice.</h3><p>1 Gb plus a landline</p><div class="price"><span class="p" data-m="38" data-y="380">€38</span><small>/mo</small></div><ul class="f"><li>✅ 1 Gb symmetric</li><li>✅ Landline included</li><li>✅ No installation fee</li></ul><button class="cta o">Choose Plan</button></div></div>
+</div>
+<p style="margin-top:28px;color:rgba(255,255,255,.5);font-size:14px">One-off €50 member share — returned if you leave ✨</p>
+<div class="glass"><div class="eye">Availability checker</div><h2>Is fibre at <span class="g">your door?</span> 📍</h2><p class="sub" style="font-size:16px;margin:0">Enter your street and number to check coverage in seconds.</p>
+<div class="form"><input placeholder="Street, e.g. Carrer de Verdi"><input placeholder="No." style="flex:.25"><button class="cta">Check →</button></div></div>
+<div class="stats"><div><b class="g">2,140</b><span>member households</span></div><div><b class="g">4.9★</b><span>satisfaction</span></div><div><b class="g">€0</b><span>installation fee</span></div></div>
+<div class="eye">01 — What members say</div><h2>Loved by <span class="g">neighbours.</span></h2>
+<div class="g3"><div class="c"><p>"Seamless setup and rock-solid speeds. A true game-changer! 🙌"</p><div class="av">MR</div></div><div class="c"><p>"Finally an ISP that puts people first. Highly recommend! 💜"</p><div class="av">JP</div></div><div class="c"><p>"Transparent, fair and lightning fast. Five stars! ⭐"</p><div class="av">AC</div></div></div>
+<div class="glass" style="margin-top:70px;padding:34px"><div class="eye">02 — Next assembly</div><h2 style="font-size:32px">Thursday 21 January 2027 🗓️</h2><p class="sub" style="margin:0 auto;font-size:16px">Casal del Barri — every member has a vote. Elevate your voice.</p></div>
+<footer>© 2026 Fibra Gràcia — Made with 💜 in Barcelona</footer>
+</div>
+<script>function t(y){document.getElementById('m').className=y?'':'on';document.getElementById('y').className=y?'on':'';document.querySelectorAll('.p').forEach(e=>e.textContent='€'+e.dataset[y?'y':'m']);document.querySelectorAll('small').forEach(s=>{if(s.textContent.startsWith('/'))s.textContent=y?'/yr':'/mo'})}</script>
+</body></html>

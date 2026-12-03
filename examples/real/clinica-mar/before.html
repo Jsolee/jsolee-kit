@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Clínica Dental Mar — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#0a0a1a;color:#fff;width:1440px;height:900px;overflow:hidden;position:relative;display:flex}
+.blob{position:absolute;border-radius:50%;filter:blur(100px)}
+.b1{width:520px;height:520px;background:#7c3aed;opacity:.5;top:-160px;left:200px}
+.b2{width:460px;height:460px;background:#06b6d4;opacity:.35;bottom:-160px;right:100px}
+.b3{width:340px;height:340px;background:#ec4899;opacity:.3;top:300px;right:-80px}
+.gl{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px);border-radius:22px}
+aside{position:relative;z-index:2;width:230px;margin:16px;padding:22px 14px;height:868px}
+.logo{font-weight:800;font-size:19px;padding:0 10px 22px;display:flex;gap:10px;align-items:center}
+.logo i{font-style:normal;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#06b6d4,#8b5cf6);display:grid;place-items:center}
+.nav div{padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.6);font-size:15px;margin-bottom:4px}
+.nav div.on{background:linear-gradient(90deg,rgba(139,92,246,.5),rgba(6,182,212,.25));color:#fff;border:1px solid rgba(255,255,255,.18)}
+.upg{position:absolute;left:14px;right:14px;bottom:16px;padding:18px;border-radius:18px;background:linear-gradient(135deg,rgba(139,92,246,.5),rgba(236,72,153,.4));text-align:center;font-size:13px}
+.upg b{display:block;margin-bottom:6px;font-size:15px}
+main{position:relative;z-index:2;flex:1;padding:16px 20px 16px 0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.g{background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:3px}
+.tr{display:flex;gap:10px;align-items:center}
+.sr{padding:11px 18px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.5);width:200px}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#8b5cf6);display:grid;place-items:center;font-weight:700;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.k{padding:18px;border-radius:22px;position:relative;overflow:hidden}
+.k1{background:linear-gradient(135deg,#7c3aed,#4f46e5)}.k2{background:linear-gradient(135deg,#0891b2,#06b6d4)}.k3{background:linear-gradient(135deg,#db2777,#f472b6)}.k4{background:linear-gradient(135deg,#ea580c,#f59e0b)}
+.k{box-shadow:0 0 40px rgba(139,92,246,.3)}
+.k .ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:19px}
+.k .bg{position:absolute;top:18px;right:16px;background:rgba(255,255,255,.22);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.k b{display:block;font-size:36px;font-weight:800;margin-top:12px}.k span{font-size:13px;opacity:.85}
+.row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+.p{padding:20px;height:372px}.p.s2{height:226px;overflow:hidden}.row2{margin-top:14px}.p h3{font-size:16px;margin-bottom:14px;display:flex;justify-content:space-between}
+.eye{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.ap{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+.ap .t{font:500 12px 'JetBrains Mono',monospace;color:#a78bfa;width:44px}
+.ap .a{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:linear-gradient(135deg,#8b5cf6,#06b6d4)}
+.ap small{margin-left:auto;padding:4px 10px;border-radius:999px;font-size:11px;background:rgba(34,197,94,.2);color:#86efac}
+.ap small.w{background:rgba(245,158,11,.2);color:#fcd34d}
+.donut{width:190px;height:190px;border-radius:50%;margin:8px auto 16px;background:conic-gradient(#8b5cf6 0 40%,#06b6d4 40% 68%,#ec4899 68% 88%,#f59e0b 88% 100%);display:grid;place-items:center;box-shadow:0 0 50px rgba(139,92,246,.4)}
+.donut div{width:120px;height:120px;border-radius:50%;background:#14112e;display:grid;place-items:center;text-align:center;font-size:12px;color:rgba(255,255,255,.6)}
+.donut b{display:block;font-size:28px;color:#fff}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:rgba(255,255,255,.7)}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);margin:6px 0 14px}.bar div{height:100%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<aside class="gl"><div class="logo"><i>🦷</i>Clínica Mar</div>
+<div class="nav"><div class="on">🏠 &nbsp;Dashboard</div><div>📅 &nbsp;Appointments</div><div>👥 &nbsp;Patients</div><div>🪥 &nbsp;Treatments</div><div>💳 &nbsp;Billing</div><div>📊 &nbsp;Analytics</div><div>💬 &nbsp;Messages</div><div>⚙️ &nbsp;Settings</div></div>
+<div class="upg"><b>✨ Upgrade to Pro</b>Unlock AI insights and elevate your clinic</div></aside>
+<main>
+<div class="top"><div><h1>Good morning, <span class="g">Dr. Puig</span> 👋</h1><div class="sub">Thursday 3 December 2026 — 10:40 · Here's what's happening at your clinic today ✨</div></div>
+<div class="tr"><div class="sr">🔍 Search anything...</div><div class="av" style="background:rgba(255,255,255,.1)">🔔</div><div class="av">DP</div></div></div>
+<div class="kpis">
+<div class="k k1"><div class="ic">📅</div><div class="bg">+12%</div><b>18</b><span>Appointments today</span></div>
+<div class="k k2"><div class="ic">🪑</div><div class="bg">+8%</div><b>3/3</b><span>Chairs in use</span></div>
+<div class="k k3"><div class="ic">📞</div><div class="bg">+24%</div><b>7</b><span>Recalls due</span></div>
+<div class="k k4"><div class="ic">💰</div><div class="bg">+12%</div><b>€1,240</b><span>Unpaid balances</span></div></div>
+<div class="row">
+<div class="gl p"><h3>📋 Today's Schedule <span class="eye">18 appts</span></h3>
+<div class="ap"><span class="t">10:30</span><span class="a">MG</span>Marta Giménez — Cleaning<small>Chair 1</small></div>
+<div class="ap"><span class="t">10:40</span><span class="a">PF</span>Pere Font — Filling<small class="w">+10 min</small></div>
+<div class="ap"><span class="t">11:00</span><span class="a">LS</span>Laia Serra — Check-up<small>Waiting</small></div>
+<div class="ap"><span class="t">11:20</span><span class="a">AR</span>Andreu Roca — Crown<small>Chair 3</small></div>
+<div class="ap"><span class="t">11:45</span><span class="a">CV</span>Carla Vidal — Whitening<small>Booked</small></div>
+<div class="ap"><span class="t">12:15</span><span class="a">JB</span>Jordi Bosch — Extraction<small>Booked</small></div></div>
+<div class="gl p"><h3>🍩 Treatments <span class="eye">This month</span></h3><div class="donut"><div><span><b>248</b>total</span></div></div>
+<div class="lg"><span><i style="background:#8b5cf6"></i>Cleaning 40%</span><span><i style="background:#06b6d4"></i>Fillings 28%</span><span><i style="background:#ec4899"></i>Crowns 20%</span><span><i style="background:#f59e0b"></i>Other 12%</span></div></div>
+<div class="gl p"><h3>👩‍⚕️ Team <span class="eye">Live</span></h3>
+<div style="font-size:13px;color:rgba(255,255,255,.7)">Dra. Puig — Chair 1<div class="bar"><div style="width:78%"></div></div>Dr. Ferrer — Chair 2<div class="bar"><div style="width:62%;background:linear-gradient(90deg,#ec4899,#f59e0b)"></div></div>Laia (Hygienist) — Chair 3<div class="bar"><div style="width:90%;background:linear-gradient(90deg,#06b6d4,#22d3ee)"></div></div></div>
+<div style="margin-top:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(236,72,153,.25));font-size:13px;line-height:1.5">💡 <b>AI Insight:</b> Your clinic is performing <b>12% better</b> than last week. Keep it up! 🚀</div></div>
+</div><div class="row row2">
+<div class="gl p s2"><h3>🪑 Waiting Room <span class="eye">2 waiting</span></h3><div class="ap"><span class="a">LS</span>Laia Serra<small class="w">12 min</small></div><div class="ap"><span class="a">CV</span>Carla Vidal<small>3 min</small></div></div>
+<div class="gl p s2"><h3>📞 Recalls Due <span class="eye">7 patients</span></h3><div class="ap"><span class="a">RM</span>Rosa Mas — 6-month check<small class="w">Call</small></div><div class="ap"><span class="a">TP</span>Toni Pons — Hygiene<small class="w">Call</small></div></div>
+<div class="gl p s2"><h3>💳 Unpaid Balances <span class="eye">€1,240</span></h3><div class="ap"><span class="a">PF</span>Pere Font<small class="w">€180</small></div><div class="ap"><span class="a">AR</span>Andreu Roca<small class="w">€420</small></div></div>
+</div></main></body></html>
