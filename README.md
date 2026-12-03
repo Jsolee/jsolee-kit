@@ -1,12 +1,9 @@
 <a href="#quick-start">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img alt="jsolee-kit: workflow, house rules, references and mods so Claude stops shipping the AI-made look" src="assets/banner-light.svg" width="100%">
-  </picture>
+  <img alt="jsolee-kit, a Claude Code skill and mods: interfaces that fit the business, not the default AI look. Beside the title, the six example pages on a tilted wall: a bakery's awning, an invoicing app, a wine bar, a fibre co-op's map and a dental front desk" src="assets/banner.jpg" width="100%">
 </a>
 
 <p align="center">
-  <a href="https://github.com/Jsolee/jsolee-kit/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Jsolee/jsolee-kit?style=flat-square&labelColor=0E0E0E&color=E5482D"></a>
+  <a href="https://github.com/Jsolee/jsolee-kit/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Jsolee/jsolee-kit?style=flat-square&labelColor=0E0E0E&color=F2EEE6"></a>
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-skill_%2B_mods-F2EEE6?style=flat-square&labelColor=0E0E0E">
   <img alt="54 skills" src="https://img.shields.io/badge/skills-54-F2EEE6?style=flat-square&labelColor=0E0E0E">
   <img alt="48 references" src="https://img.shields.io/badge/references-48-F2EEE6?style=flat-square&labelColor=0E0E0E">
