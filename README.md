@@ -1,5 +1,5 @@
 <a href="#quick-start">
-  <img alt="jsolee-kit, a Claude Code skill and mods: interfaces that fit the business, not the default AI look. Beside the title, the six example pages on a tilted wall: a bakery's awning, an invoicing app, a wine bar, a fibre co-op's map and a dental front desk" src="assets/banner.jpg" width="100%">
+  <img alt="jsolee-kit, a Claude Code skill and mods: interfaces that fit the business, not the default AI look. Below the install command, six of comunitat's pixel crabs in costume: Claude's subagents at work. Beside the title, the six example pages on a tilted wall: a bakery's awning, an invoicing app, a wine bar, a fibre co-op's map and a dental front desk" src="assets/banner.jpg" width="100%">
 </a>
 
 <p align="center">
