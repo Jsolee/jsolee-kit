@@ -32,7 +32,7 @@ Ask an AI for a website and you get the page everyone else got: a purple gradien
 
 It's opinionated on purpose. Fork it and make the rules yours.
 
-https://github.com/user-attachments/assets/fb0953a3-7588-49ae-afc5-a3f2f40580af
+https://github.com/user-attachments/assets/19045482-570b-427d-b8f8-fcce59630b8a
 
 <p align="center"><sub>40 seconds, with sound. The first six seconds are staged AI slop; the rest is the kit, each page doing its signature moment. <a href="https://github.com/Jsolee/jsolee-kit/releases/download/v1.5.0/real-situations.mp4"><b>Download it in 1080p60</b></a>.</sub></p>
 
