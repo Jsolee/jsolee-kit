@@ -32,10 +32,9 @@ Ask an AI for a website and you get the page everyone else got: a purple gradien
 
 It's opinionated on purpose. Fork it and make the rules yours.
 
-<a href="assets/real-situations.mp4">
-  <img alt="Film: three staged AI-slop pages on a laptop under purple light, then the same briefs built with jsolee-kit on laptops and phones in a warm studio: a wine bar whose glass changes colour with each wine, an invoicing app where the quarter files itself, a fibre co-op whose streets light up, a dental clinic sending a patient into a chair, a booking email shaped like a ticket, and a bakery's identity painted on its awning" src="assets/real-situations.webp" width="100%">
-</a>
-<p align="center"><sub>40 seconds. The first six seconds are staged AI slop; the rest is the kit, each page doing its signature moment. <a href="assets/real-situations.mp4"><b>Open the video</b></a>.</sub></p>
+https://github.com/user-attachments/assets/fb0953a3-7588-49ae-afc5-a3f2f40580af
+
+<p align="center"><sub>40 seconds, with sound. The first six seconds are staged AI slop; the rest is the kit, each page doing its signature moment. <a href="https://github.com/Jsolee/jsolee-kit/releases/download/v1.5.0/real-situations.mp4"><b>Download it in 1080p60</b></a>.</sub></p>
 
 <a href="#six-real-situations">
   <img alt="Six pages built with jsolee-kit: an invoicing landing page with its headline on a window and a paper invoice, a fibre co-op whose first screen is the street map of Gràcia, a dental front desk with a big clock and the day as a timeline, a wine bar with its name huge over glasses of wine, a booking email with 21:00 in amber, and a bakery identity painted on a green awning" src="assets/real-six.jpg" width="100%">
