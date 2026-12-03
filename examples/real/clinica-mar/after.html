@@ -1,0 +1,1176 @@
+<!doctype html>
+<!--
+  Clínica Dental Mar, front desk. v2.
+
+  Scene: Sílvia runs the front desk of a three-chair clinic in Barceloneta. The monitor
+  stands beside the phone, a metre from where she greets people, in bright street light
+  from nine to eight. She reads it in glances: between calls, while someone signs a form,
+  when a dentist leans out of a door and asks who's next.
+
+  The idea, in five words: three chairs, one now line.
+  The screen still runs from the door to the desk (waiting room, three chairs, the desk),
+  and under the chairs the day becomes a tide chart: one lane per chair, a line at 10:40,
+  the morning behind it washed up like sand and the rest still in the water.
+
+  Colour, "Barceloneta at 10:40":
+  - Posidònia, the seagrass that grows off the beach: a deep green, only where someone is in
+    a chair (the chair panels and their blocks) and on the things you press.
+  - Vidre, sea glass: the ground. Escuma, foam: the surfaces.
+  - Sorra, sand: what's done. Finished appointments wash up in it.
+  - Ambre: only for running late. A day that runs on time shows none of it.
+  From across the room an occupied chair is dark and a free chair is pale, so the free one
+  finds you.
+
+  Type: Atkinson Hyperlegible Next, drawn for the Braille Institute so that letters readers
+  with low vision confuse (I l 1, O 0) stay apart. Its slashed zero stays: this screen is
+  read from a metre. 300 only for the clock, at 88 px; 400 and 600 for everything else.
+  Tabular figures on every time and amount.
+
+  Studied for this version (captured at 1440 px):
+  - Notion Calendar (Cron): the now line with its time tag, and events as soft filled
+    blocks you read by shape before you read their names.
+  - Linear: hierarchy from contrast, not boxes; one deep surface, quiet chrome around it.
+  - Things: the completion is the reward. Here that is a payment settling: the check draws,
+    the total rolls down.
+  - Dribbble "schedule timeline" (the most-viewed shots): lanes of rounded bars on a light
+    field. Taken: the lanes. Left: the rainbow.
+
+  Free time is striped wherever it shows: the gaps in the day and the empty chair.
+  Point at anyone (waiting room, chair, desk) and their block in the day is outlined.
+
+  Motion is state change only, nothing plays on load:
+  - The clock rolls its changed digit; waits, totals and late minutes roll the same way.
+  - Send Marc in: his name travels from the waiting room into chair 2, the chair fills with
+    posidonia from the bottom like a tide, the waiting room closes the gap, his block in
+    the timeline darkens and slides to the minute he went in.
+  - Book the walk-in: her block grows into the 11:15 gap.
+  - Take a payment: the check draws, the total rolls down; Undo rolls it back.
+  - Running late is computed: a chair that overruns turns its minutes amber on its own,
+    its block grows an amber tail and the next patient's block moves.
+  The clock runs from 10:40 (?speed=60 runs it sixty times faster).
+
+  Slop check (references/slop.md): one signal, by choice: the small ink tag on the now
+  line is a label in a box (1). It stays because it ties the line to the clock.
+  No italics, serif display, opacity ladders, mono, caps or eyebrows. The stripes are
+  gradients used as a pattern, which the list allows; the one rule inside each chair
+  separates now from next.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f0f5f3">
+<title>Today · Clínica Dental Mar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Barceloneta at 10:40 */
+  --vidre: oklch(.956 .010 172);
+  --escuma: oklch(.994 .004 170);
+  --line: oklch(.902 .012 172);
+  --line-2: oklch(.86 .014 172);
+  --ink: oklch(.245 .028 172);
+  --ink-2: oklch(.45 .022 172);
+  --ink-3: oklch(.555 .016 172);
+  --posidonia: oklch(.335 .058 168);
+  --posidonia-press: oklch(.29 .052 168);
+  --posidonia-hover: oklch(.385 .064 166);
+  --on-deep: oklch(.968 .012 160);
+  --on-deep-2: oklch(.81 .034 162);
+  --deep-track: oklch(.425 .05 166);
+  --alga: oklch(.912 .034 160);
+  --alga-ink: oklch(.36 .05 165);
+  --sorra: oklch(.928 .017 82);
+  --sorra-2: oklch(.895 .022 80);
+  --sorra-ink: oklch(.5 .03 72);
+  --ambre: oklch(.815 .135 76);
+  --ambre-deep: oklch(.72 .145 66);
+  --ambre-ink: oklch(.5 .12 58);
+
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 10px;
+
+  --shadow: 0 1px 2px oklch(.25 .03 172 / .05), 0 0 0 1px oklch(.25 .03 172 / .035);
+  --shadow-up: 0 8px 28px oklch(.25 .03 172 / .08), 0 0 0 1px oklch(.25 .03 172 / .04);
+
+  --out: cubic-bezier(.22, 1, .36, 1);
+  --in-out: cubic-bezier(.65, 0, .35, 1);
+  --bar-h: 3.75rem;
+
+  /* timeline */
+  --lane-h: 5.125rem;
+  --label-w: 7.5rem;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+}
+body {
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--ink);
+  background: var(--vidre);
+  min-height: 100dvh;
+  font-variant-numeric: tabular-nums;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+ol, ul { list-style: none; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+b { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--posidonia); outline-offset: 2px; }
+::selection { background: var(--alga); color: var(--ink); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip {
+  position: absolute; inset-inline-start: 1rem; top: -3rem; z-index: 20;
+  background: var(--ink); color: var(--escuma); padding: .5rem .875rem; border-radius: 8px;
+  text-decoration: none;
+}
+.skip:focus { top: .75rem; }
+
+/* Rolling figures: each character sits in its own cell so a change rolls only that digit */
+.roll { display: inline-flex; white-space: nowrap; }
+.roll .ch { display: inline-grid; overflow: hidden; }
+.roll .ch > span { grid-area: 1 / 1; display: block; }
+
+/* ---------- Top bar ---------- */
+.bar {
+  height: var(--bar-h);
+  display: flex; align-items: center; gap: 2rem;
+  padding-inline: 2rem;
+}
+.brand { display: flex; align-items: center; gap: .625rem; white-space: nowrap; font-size: 1.0625rem; }
+.brand b { font-weight: 600; }
+.brand span { color: var(--ink-2); }
+.mark { width: 22px; height: 22px; flex: none; }
+.tabs { display: flex; gap: .125rem; }
+.tabs a {
+  text-decoration: none; color: var(--ink-2);
+  padding: .4375rem .75rem; border-radius: 9px; white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.tabs a[aria-current="page"] { background: var(--escuma); color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
+.bar-end { margin-inline-start: auto; display: flex; align-items: center; gap: .625rem; }
+.search {
+  display: flex; align-items: center; gap: .5rem;
+  width: 15.5rem; height: 2.5rem; padding-inline: .75rem;
+  background: var(--escuma); border-radius: var(--r-sm); color: var(--ink-2); box-shadow: var(--shadow);
+}
+.search input { border: 0; background: none; outline: none; width: 100%; color: var(--ink); }
+.search input::placeholder { color: var(--ink-2); }
+.search:focus-within { outline: 2px solid var(--posidonia); outline-offset: 2px; }
+.search svg { flex: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  height: 2.5rem; padding-inline: 1rem; border-radius: var(--r-sm);
+  background: var(--escuma); color: var(--ink); font-weight: 600; white-space: nowrap;
+  box-shadow: var(--shadow);
+  transition: transform 150ms var(--out), box-shadow 150ms ease, background-color 150ms ease;
+}
+.btn.primary { background: var(--posidonia); color: var(--on-deep); box-shadow: none; }
+.btn.big { height: 3rem; font-size: 1.0625rem; padding-inline: 1.25rem; border-radius: 12px; }
+.btn.quiet { background: none; box-shadow: none; color: var(--ink-2); padding-inline: .5rem; height: 2rem; font-weight: 400; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: from-font; }
+.btn:not(:disabled):active { transform: scale(.96); }
+.btn.primary:not(:disabled):active { background: var(--posidonia-press); }
+@media (hover: hover) and (pointer: fine) {
+  .tabs a:not([aria-current]):hover { background: oklch(.925 .012 172); color: var(--ink); }
+  .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-up); }
+  .btn.primary:hover { background: var(--posidonia-hover); box-shadow: 0 6px 18px oklch(.3 .05 168 / .22); }
+  .btn.quiet:hover { color: var(--ink); transform: none; box-shadow: none; }
+  .btn:not(:disabled):active { transform: scale(.96); }
+}
+
+/* ---------- Board ---------- */
+.board {
+  display: grid;
+  grid-template-columns: 16.5rem repeat(3, minmax(0, 1fr)) 21rem;
+  grid-template-rows: auto 20rem minmax(0, 1fr);
+  column-gap: 1rem;
+  height: calc(100dvh - var(--bar-h));
+  min-height: 46rem;
+  padding: .5rem 2rem 1.5rem;
+}
+
+/* Masthead: the clock and the one thing that matters this minute */
+.mast {
+  grid-column: 1 / 5; grid-row: 1;
+  display: flex; align-items: flex-end; gap: 1.75rem;
+  padding-block: 0 1.5rem;
+  min-width: 0; min-height: 7.125rem; /* two headline lines, so a one-line headline never moves the board */
+}
+.clock {
+  font-size: 5.5rem; font-weight: 300; line-height: .84; letter-spacing: -.02em;
+  color: var(--ink);
+  margin-block-end: -.02em;
+}
+.clock .ch:nth-child(3) { padding-inline: .02em; }
+.mast-text { min-width: 0; padding-block-end: .125rem; }
+.mast .date { color: var(--ink-2); font-size: 1rem; margin-block-end: .25rem; }
+.headline {
+  font-size: 1.625rem; line-height: 1.2; text-wrap: balance;
+  transition: opacity 200ms ease, filter 200ms ease;
+}
+.headline .late { color: var(--ambre-ink); font-weight: 600; }
+.headline .then { display: block; color: var(--ink-2); }
+.headline.swapping { opacity: 0; filter: blur(3px); }
+
+/* Section heads */
+.head {
+  display: flex; align-items: baseline; gap: .5rem;
+  font-size: 1rem; font-weight: 600;
+  padding-block-end: .75rem; min-height: 2.125rem;
+  white-space: nowrap;
+}
+.head .count { font-weight: 400; color: var(--ink-2); }
+.head .end { margin-inline-start: auto; }
+.head .total { font-size: 1.125rem; }
+
+/* ---------- Waiting room ---------- */
+.wait { grid-column: 1; grid-row: 2; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.people { display: grid; gap: .5rem; align-content: start; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: -.25rem -.5rem; padding: .25rem .5rem; }
+.person {
+  position: relative;
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: .75rem;
+  padding: .8125rem 1rem .875rem .875rem;
+  background: var(--escuma); border-radius: var(--r-md); box-shadow: var(--shadow);
+}
+.waited { grid-row: 1 / span 3; text-align: center; padding-block-start: .125rem; }
+.waited .num { display: block; font-size: 1.75rem; font-weight: 300; line-height: 1; }
+.waited small { display: block; font-size: .8125rem; color: var(--ink-2); margin-block-start: .125rem; }
+.person .name { font-size: 1.1875rem; font-weight: 600; line-height: 1.2; }
+.person .what { color: var(--ink-2); font-size: .875rem; margin-block-start: .125rem; text-wrap: pretty; }
+.person .what .late { color: var(--ambre-ink); font-weight: 600; }
+.block-line { display: block; }
+.text-btn {
+  justify-self: start; display: inline-flex; align-items: center; gap: .3rem;
+  min-height: 2rem; margin-block: .375rem -.375rem; margin-inline-start: -.125rem; padding-inline: .125rem;
+  color: var(--posidonia); font-size: .875rem; font-weight: 600; border-radius: 6px; white-space: nowrap;
+  transition: color 150ms ease, transform 150ms var(--out);
+}
+.text-btn svg { transition: transform 200ms var(--out); }
+.text-btn:active { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) {
+  .text-btn:hover { color: var(--posidonia-hover); }
+  .text-btn:hover svg { transform: translateX(2px); }
+}
+.empty-wait { color: var(--ink-2); font-size: .9375rem; padding: .875rem 0; }
+
+/* ---------- Chairs ---------- */
+.chair-col { grid-row: 2; min-width: 0; display: flex; flex-direction: column; }
+.chair {
+  position: relative; isolation: isolate;
+  flex: 1; min-height: 0;
+  border-radius: var(--r-lg);
+  background: var(--escuma);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  transition: color 400ms ease;
+}
+.chair::before { /* the empty chair's outline */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -2;
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
+}
+.flood {
+  position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--posidonia);
+  clip-path: inset(100% 0 0 0 round var(--r-lg));
+  transition: clip-path 720ms var(--in-out);
+}
+.chair[data-state="free"] { /* free time is striped, here and in the day */
+  background: repeating-linear-gradient(135deg, oklch(.968 .008 172) 0 6px, var(--escuma) 6px 12px);
+}
+.chair[data-state="in"] { color: var(--on-deep); box-shadow: 0 10px 30px oklch(.3 .05 168 / .14); }
+.flood::after { /* a lit top edge, like light on water */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 0 1px 0 oklch(.62 .06 165 / .55);
+}
+.chair[data-state="in"] .flood { clip-path: inset(0 0 0 0 round var(--r-lg)); }
+.chair-body { display: flex; flex-direction: column; height: 100%; padding: 1.125rem 1.25rem 1.125rem; }
+
+.status { display: flex; align-items: center; gap: .5rem; font-size: 1.0625rem; font-weight: 600; }
+.status .dot { width: .5625rem; height: .5625rem; border-radius: 50%; background: currentColor; flex: none; }
+.chair[data-state="in"] .status { color: var(--on-deep-2); }
+.chair[data-state="in"] .status.late { color: var(--ambre); }
+.chair[data-state="free"] .status { color: var(--ink-2); }
+.chair[data-state="free"] .status .dot { background: none; box-shadow: inset 0 0 0 2px currentColor; }
+
+.patient {
+  font-size: 1.875rem; font-weight: 600; line-height: 1.08; text-wrap: balance;
+  margin-block-start: .75rem; min-height: 2.16em;
+  transform-origin: 0 0;
+}
+.chair .proc { font-size: .9375rem; margin-block: .375rem .875rem; }
+.chair[data-state="in"] .proc { color: var(--on-deep-2); }
+.free-word { color: var(--ink-3); font-weight: 400; }
+.free-next { color: var(--ink-2); font-size: .9375rem; margin-block: .25rem 1rem; text-wrap: pretty; }
+.free-next b { color: var(--ink); }
+.chair .send { margin-block-start: auto; width: 100%; }
+
+.meter {
+  position: relative; height: .375rem; margin-block-start: auto;
+  border-radius: 3px; background: var(--deep-track);
+}
+.meter .fill, .meter .over {
+  position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 3px;
+  transform-origin: left; transition: transform 600ms var(--out);
+}
+.meter .fill { width: 100%; background: var(--on-deep); }
+.meter .over { background: var(--ambre); }
+.times { display: flex; justify-content: space-between; gap: .5rem; margin-block-start: .75rem; color: var(--on-deep-2); font-size: .875rem; line-height: 1.2; }
+.times > span { display: flex; flex-direction: column; gap: .125rem; }
+.times > span:last-child { text-align: end; align-items: flex-end; }
+.times b { color: var(--on-deep); font-size: 1.375rem; line-height: 1.1; }
+.chair .out-late b { color: var(--ambre); }
+.next {
+  display: flex; align-items: baseline; gap: .5rem; white-space: nowrap; overflow: hidden;
+  margin-block-start: .875rem; padding-block-start: .75rem;
+  box-shadow: 0 -1px 0 var(--deep-track);
+  color: var(--on-deep-2); font-size: .9375rem;
+}
+.next b { color: var(--on-deep); font-size: 1rem; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.next .at { margin-inline-start: auto; }
+.next .here-dot { background: var(--on-deep); }
+
+.enter { animation: enter 380ms var(--out) both; animation-delay: var(--d, 0ms); }
+.chair-body.leaving { position: absolute; inset: 0; pointer-events: none; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
+
+/* ---------- The day ---------- */
+.day {
+  grid-column: 1 / 5; grid-row: 3;
+  min-height: 0; margin-block-start: 1.5rem;
+  display: grid; grid-template-columns: var(--label-w) minmax(0, 1fr); grid-template-rows: auto 1fr;
+  background: var(--escuma); border-radius: var(--r-lg); box-shadow: var(--shadow);
+  padding: .875rem 0 1rem;
+  position: relative;
+}
+.day-head {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem;
+  padding: 0 1rem .25rem 1.25rem;
+}
+.day-head h2 { font-size: 1rem; font-weight: 600; display: flex; gap: .5rem; align-items: baseline; }
+.day-head h2 .count { font-weight: 400; color: var(--ink-2); }
+.block.lit { outline: 2px solid var(--ink); outline-offset: 1px; }
+.legend { display: flex; gap: 1.125rem; color: var(--ink-2); font-size: .8125rem; margin-inline-start: auto; }
+.legend span { display: inline-flex; align-items: center; gap: .375rem; white-space: nowrap; }
+.legend i { width: .875rem; height: .625rem; border-radius: 3px; display: inline-block; }
+.legend .k-done { background: var(--sorra-2); }
+.legend .k-in { background: var(--posidonia); }
+.legend .k-here { background: var(--alga); box-shadow: inset 0 0 0 1px oklch(.8 .05 162); }
+.legend .k-next { background: var(--escuma); box-shadow: inset 0 0 0 1px var(--line-2); }
+.legend .k-late { background: repeating-linear-gradient(135deg, var(--ambre) 0 1.5px, var(--posidonia) 1.5px 4.5px); }
+.to-now {
+  height: 2rem; padding-inline: .75rem; font-size: .875rem; border-radius: 8px;
+  opacity: 0; pointer-events: none; transform: translateY(2px);
+  transition: opacity 150ms ease, transform 150ms var(--out), box-shadow 150ms ease;
+}
+.to-now.show { opacity: 1; pointer-events: auto; transform: none; }
+
+.lanes-labels { grid-column: 1; grid-row: 2; padding-block-start: 1.75rem; }
+.lane-label { height: var(--lane-h); display: flex; flex-direction: column; justify-content: center; padding-inline-start: 1.25rem; }
+.lane-label b { font-size: .9375rem; }
+.lane-label span { color: var(--ink-2); font-size: .8125rem; }
+
+.scroller {
+  grid-column: 2; grid-row: 2; min-width: 0;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 1.5rem, #000 calc(100% - 3.5rem), transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 1.5rem, #000 calc(100% - 3.5rem), transparent 100%);
+}
+.track { position: relative; height: calc(1.75rem + var(--lane-h) * 3); }
+.axis { position: absolute; inset: 0 0 auto 0; height: 1.75rem; }
+.tick { position: absolute; top: .125rem; font-size: .8125rem; color: var(--ink-3); transform: translateX(-50%); white-space: nowrap; }
+.tick.hour { color: var(--ink-2); }
+.grid-line { position: absolute; top: 1.75rem; bottom: 0; width: 1px; background: var(--line); }
+.grid-line.half { background: oklch(.94 .008 172); }
+.lane { position: absolute; left: 0; right: 0; height: var(--lane-h); }
+.lane-tag { display: none; }
+.band {
+  position: absolute; top: 1.75rem; bottom: 0;
+  background: repeating-linear-gradient(135deg, var(--sorra) 0 6px, oklch(.955 .012 82) 6px 12px);
+  border-radius: 8px;
+}
+.band-label {
+  position: absolute; top: .125rem; font-size: .8125rem; color: var(--sorra-ink); white-space: nowrap;
+}
+.off span { position: sticky; left: 1.25rem; }
+.off {
+  position: absolute; border-radius: var(--r-sm);
+  background: repeating-linear-gradient(135deg, oklch(.95 .008 172) 0 6px, var(--escuma) 6px 12px);
+  color: var(--ink-3); font-size: .8125rem; display: flex; align-items: center; padding-inline: .75rem; white-space: nowrap;
+}
+
+.block {
+  position: absolute; top: .3125rem; bottom: .3125rem;
+  border-radius: var(--r-sm);
+  padding: .4375rem .625rem;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  font-size: .8125rem; line-height: 1.25;
+  background: var(--escuma); color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: background-color 450ms ease, color 450ms ease, box-shadow 450ms ease;
+}
+.block .bn { font-size: .875rem; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 450ms ease; }
+.block .bw, .block .bt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.block .bt { margin-block-start: auto; }
+.block .note { color: var(--ink); font-weight: 600; }
+.block[data-state="done"] { background: var(--sorra); color: var(--sorra-ink); box-shadow: none; }
+.block[data-state="done"] .bn { color: var(--sorra-ink); }
+.block[data-state="here"] { background: var(--alga); color: var(--alga-ink); box-shadow: inset 0 0 0 1px oklch(.84 .045 162); }
+.block[data-state="here"] .bn { color: var(--ink); }
+.block[data-state="in"] { background: var(--posidonia); color: var(--on-deep-2); box-shadow: none; }
+.block[data-state="in"] .bn { color: var(--on-deep); }
+.block[data-state="free"] {
+  background: repeating-linear-gradient(135deg, oklch(.955 .01 172) 0 5px, var(--escuma) 5px 10px);
+  box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-3); justify-content: center;
+}
+.block > * { position: relative; }
+.block > .tail { /* overrun past the planned end, dark enough to keep the name readable */
+  position: absolute; inset-block: 0; right: 0;
+  background: repeating-linear-gradient(135deg, oklch(.64 .12 70) 0 1.5px, transparent 1.5px 7px);
+  box-shadow: inset 2px 0 0 var(--ambre);
+}
+.block .pushed { color: var(--ambre-ink); font-weight: 600; }
+.block .bi { display: flex; flex-direction: column; gap: .0625rem; min-width: 0; height: 100%; }
+.block[data-state="in"] .bt b { color: var(--on-deep); }
+.block[data-late] .bt b { color: var(--ambre); }
+.block.compact { padding-inline: .375rem; }
+.block.compact .bn { font-size: .8125rem; text-overflow: clip; }
+.here-dot { display: inline-block; width: .4375rem; height: .4375rem; border-radius: 50%; background: var(--posidonia); margin-inline-end: .3125rem; vertical-align: .08em; }
+
+.now {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 0; z-index: 3; pointer-events: none;
+  transition: transform 1000ms linear;
+}
+.now::before {
+  content: ""; position: absolute; top: 1.5rem; bottom: -.25rem; left: -1px; width: 2px; border-radius: 1px;
+  background: var(--ink);
+}
+.now-tag {
+  position: absolute; top: 0; left: 0; transform: translateX(-50%);
+  background: var(--ink); color: var(--escuma);
+  font-size: .8125rem; font-weight: 600; line-height: 1; padding: .3125rem .4375rem; border-radius: 6px;
+}
+
+/* ---------- Desk ---------- */
+.desk {
+  grid-column: 5; grid-row: 1 / 4; min-height: 0;
+  display: flex; flex-direction: column;
+  background: var(--escuma); border-radius: var(--r-lg); box-shadow: var(--shadow);
+  padding: 1.125rem 1.25rem 1rem;
+  margin-block-start: .25rem;
+}
+.at-desk {
+  border-radius: var(--r-md); background: var(--vidre);
+  padding: 1rem 1rem 1rem; margin-block-end: 1.5rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem; align-items: baseline;
+}
+.at-desk .name { font-size: 1.375rem; font-weight: 600; line-height: 1.15; }
+.at-desk .amount { font-size: 1.75rem; font-weight: 300; line-height: 1; transition: color 300ms ease; }
+.at-desk .what { grid-column: 1 / -1; color: var(--ink-2); font-size: .875rem; margin-block-start: .25rem; }
+.pay { grid-column: 1 / -1; display: flex; align-items: center; gap: .5rem; margin-block-start: .875rem; min-height: 3rem; }
+.pay .btn.big { flex: 1; }
+.paid-note { display: flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--posidonia); flex: 1; }
+.paid-note .tick-mark { width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--posidonia); color: var(--on-deep); display: grid; place-items: center; flex: none; }
+.paid-note .tick-mark path { stroke-dasharray: 22; stroke-dashoffset: 0; }
+.paid-note.drawn .tick-mark { animation: pop 360ms var(--out) both; }
+.paid-note.drawn .tick-mark path { animation: draw 420ms 120ms var(--out) both; }
+.paid-note span { color: var(--ink-2); font-weight: 400; }
+@keyframes draw { from { stroke-dashoffset: 22; } }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } }
+.at-desk.paid .amount { color: var(--ink-3); }
+
+.rows { display: grid; }
+.row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem; align-items: baseline;
+  padding: .5rem .625rem; margin-inline: -.625rem; border-radius: var(--r-sm);
+  transition: background-color 150ms ease;
+}
+.row .name { font-weight: 600; }
+.row .what { color: var(--ink-2); font-size: .875rem; }
+.row .amount { font-weight: 600; text-align: end; }
+.row .what .late { color: var(--ambre-ink); }
+.phone {
+  color: var(--ink); text-decoration: none; white-space: nowrap; font-weight: 600;
+  padding: .25rem .375rem; margin: -.25rem -.375rem; border-radius: 6px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .phone:hover { background: var(--alga); color: var(--posidonia); }
+}
+.desk .head.second { padding-block-start: 1.5rem; }
+.recalls { overflow-y: auto; min-height: 0; overscroll-behavior: contain; margin-inline: -.625rem; padding-inline: .625rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flood { transition: opacity 300ms ease; clip-path: inset(0 round var(--r-lg)); opacity: 0; }
+  .chair[data-state="in"] .flood { opacity: 1; }
+  .enter { animation: fade 240ms ease both; }
+  @keyframes fade { from { opacity: 0; } }
+  .now { transition: none; }
+  .meter .fill, .meter .over { transition: none; }
+  .btn, .btn:hover, .text-btn, .text-btn svg { transform: none !important; }
+  .paid-note.drawn .tick-mark, .paid-note.drawn .tick-mark path { animation: fade 240ms ease both; }
+  .headline { transition: opacity 200ms ease; }
+  .headline.swapping { filter: none; }
+}
+
+/* Laptops: the desk moves under the board, the page scrolls */
+@media (max-width: 1399px) {
+  .board {
+    height: auto; min-height: 0;
+    grid-template-columns: 15.5rem repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 20rem auto auto;
+  }
+  .mast { grid-column: 1 / -1; }
+  .day { grid-column: 1 / -1; height: auto; }
+  .desk {
+    grid-column: 1 / -1; grid-row: 4; margin-block-start: 1.5rem;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; align-content: start;
+  }
+  .desk > .desk-a { grid-column: 1; }
+  .desk > .desk-b { grid-column: 2; grid-row: 1 / span 4; }
+  .desk .head.second.first-b { padding-block-start: 0; }
+  .recalls { overflow: visible; }
+}
+@media (max-width: 1099px) {
+  .search { width: 11rem; }
+  .legend { display: none; }
+}
+@media (max-width: 899px) {
+  .tabs a:not([aria-current]) { display: none; }
+  .search { display: none; }
+  .clock { font-size: 4.5rem; }
+  .headline { font-size: 1.375rem; }
+}
+@media (max-width: 759px) {
+  :root { --label-w: 5.5rem; }
+  .bar { padding-inline: 1rem; gap: 1rem; }
+  .brand span { display: none; }
+  .tabs { display: none; }
+  .btn.primary .label-long { display: none; }
+  .board { display: block; padding: .25rem 1rem 2rem; }
+  .mast { flex-direction: column; align-items: flex-start; gap: .75rem; padding-block-end: 1.5rem; }
+  .clock { font-size: 4rem; }
+  .headline { font-size: 1.25rem; }
+  .wait, .chair-col { margin-block-end: 1.75rem; }
+  .chair { min-height: 13rem; }
+  .patient { min-height: 0; }
+  :root { --lane-h: 6.25rem; }
+  .day { margin-block: 0 1.75rem; grid-template-columns: minmax(0, 1fr); }
+  .day-head { padding-inline-start: 1rem; }
+  .lanes-labels { display: none; }
+  .scroller { grid-column: 1; }
+  .lane-tag {
+    display: inline-block; position: sticky; left: 1rem; margin-block-start: .25rem;
+    font-size: .8125rem; font-weight: 600; color: var(--ink-2); white-space: nowrap;
+  }
+  .block { top: 1.5rem; }
+  .desk { display: block; padding: 1.125rem 1rem 1rem; }
+  .desk .head.second.first-b { padding-block-start: 1.5rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#board">Skip to today</a>
+
+<header class="bar">
+  <p class="brand" translate="no">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="oklch(.335 .058 168)"/><path d="M5 14.5c1.6 0 2.4-1.5 3.5-1.5s1.9 1.5 3.5 1.5 2.4-1.5 3.5-1.5 1.9 1.5 3.5 1.5" fill="none" stroke="oklch(.968 .012 160)" stroke-width="1.8" stroke-linecap="round"/><path d="M5 10c1.6 0 2.4-1.5 3.5-1.5S10.4 10 12 10s2.4-1.5 3.5-1.5S17.4 10 19 10" fill="none" stroke="oklch(.81 .034 162)" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <b>Clínica Dental Mar</b> <span>Barceloneta</span>
+  </p>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#" aria-current="page">Today</a>
+    <a href="#">Calendar</a>
+    <a href="#">Patients</a>
+    <a href="#">Billing</a>
+  </nav>
+  <div class="bar-end">
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <span class="sr-only">Find a patient</span>
+      <input type="search" placeholder="Find a patient" autocomplete="off">
+    </label>
+    <button class="btn primary" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>New<span class="label-long"> appointment</span></span>
+    </button>
+  </div>
+</header>
+
+<main class="board" id="board">
+  <h1 class="sr-only">Today at Clínica Dental Mar</h1>
+
+  <div class="mast">
+    <p class="clock roll" id="clock" aria-label="10:40">10:40</p>
+    <div class="mast-text">
+      <p class="date">Thursday 3 December</p>
+      <p class="headline" id="headline" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Waiting room -->
+  <section class="wait" aria-labelledby="h-wait">
+    <h2 class="head" id="h-wait">Waiting room <span class="count roll" id="wait-count">3</span></h2>
+    <ul class="people" id="people">
+      <li class="person" data-arrived="10:31" id="p-jordi" data-who="jordi">
+        <p class="waited"><span class="num roll">9</span><small>min</small></p>
+        <p class="name" translate="no">Jordi Vidal</p>
+        <p class="what">Dra. Puig, 10:45<span data-follows="puig" class="block-line"><span class="late">Likely in at <span class="v">11:00</span></span></span></p>
+      </li>
+      <li class="person" data-arrived="10:36" id="p-pilar" data-who="pilar" tabindex="-1">
+        <p class="waited"><span class="num roll">4</span><small>min</small></p>
+        <p class="name" translate="no">Pilar Ramos</p>
+        <p class="what" id="pilar-what">Walk-in, toothache</p>
+        <button class="text-btn" type="button" id="book-walkin">Book 11:15, Dr. Ferrer <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </li>
+      <li class="person" data-arrived="10:38" id="p-marc" data-who="marc">
+        <p class="waited"><span class="num roll">2</span><small>min</small></p>
+        <p class="name" translate="no">Marc Soler</p>
+        <p class="what">Dr. Ferrer, 10:45</p>
+      </li>
+    </ul>
+    <p class="empty-wait" id="empty-wait" hidden>Nobody waiting. Teresa Gómez is due at 11:00.</p>
+  </section>
+
+  <!-- Chairs -->
+  <section class="chair-col" style="grid-column: 2" aria-labelledby="h-puig">
+    <h2 class="head" id="h-puig">Chair 1 <span class="count" translate="no">Dra. Puig</span></h2>
+    <article class="chair" data-chair="puig" data-state="in" data-who="carmen">
+      <div class="flood" aria-hidden="true"></div>
+      <div class="chair-body">
+        <p class="status"><span class="dot" aria-hidden="true"></span><span class="status-text">15 min late</span></p>
+        <p class="patient" translate="no">Carmen Ortega</p>
+        <p class="proc">Crown fitting, 36</p>
+        <div class="meter" aria-hidden="true"><span class="fill"></span><span class="over"></span></div>
+        <p class="times"><span>In <b>10:15</b></span><span class="out-wrap">Out about <b class="out roll">11:00</b></span></p>
+        <p class="next" data-next="puig"></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="chair-col" style="grid-column: 3" aria-labelledby="h-ferrer">
+    <h2 class="head" id="h-ferrer">Chair 2 <span class="count" translate="no">Dr. Ferrer</span></h2>
+    <article class="chair" data-chair="ferrer" data-state="free" tabindex="-1">
+      <div class="flood" aria-hidden="true"></div>
+      <div class="chair-body">
+        <p class="status"><span class="dot" aria-hidden="true"></span><span class="status-text">Free since 10:35</span></p>
+        <p class="patient free-word">Free</p>
+        <p class="free-next"><b translate="no">Marc Soler</b> is here for 10:45, brace adjustment</p>
+        <button class="btn primary big send" type="button" id="send-in">Send Marc in</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="chair-col" style="grid-column: 4" aria-labelledby="h-laia">
+    <h2 class="head" id="h-laia">Chair 3 <span class="count"><span translate="no">Laia</span>, hygienist</span></h2>
+    <article class="chair" data-chair="laia" data-state="in" data-who="rosa">
+      <div class="flood" aria-hidden="true"></div>
+      <div class="chair-body">
+        <p class="status"><span class="dot" aria-hidden="true"></span><span class="status-text">On time</span></p>
+        <p class="patient" translate="no">Rosa Vila</p>
+        <p class="proc">Cleaning and polish</p>
+        <div class="meter" aria-hidden="true"><span class="fill"></span><span class="over"></span></div>
+        <p class="times"><span>In <b>10:04</b></span><span class="out-wrap">Out about <b class="out roll">10:49</b></span></p>
+        <p class="next" data-next="laia"></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- The day -->
+  <section class="day" aria-labelledby="h-day">
+    <div class="day-head">
+      <h2 id="h-day">The day <span class="count roll" id="day-count">18</span></h2>
+      <button class="btn to-now" type="button" id="to-now">Back to now</button>
+      <p class="legend" aria-hidden="true">
+        <span><i class="k-done"></i>Seen</span>
+        <span><i class="k-in"></i>In the chair</span>
+        <span><i class="k-here"></i>Here</span>
+        <span><i class="k-next"></i>Booked</span>
+        <span><i class="k-late"></i>Overrun</span>
+      </p>
+    </div>
+    <div class="lanes-labels" aria-hidden="true">
+      <div class="lane-label"><b translate="no">Dra. Puig</b><span>Chair 1</span></div>
+      <div class="lane-label"><b translate="no">Dr. Ferrer</b><span>Chair 2</span></div>
+      <div class="lane-label"><b translate="no">Laia</b><span>Chair 3</span></div>
+    </div>
+    <div class="scroller" id="scroller" tabindex="0" aria-label="Today's appointments by chair, scroll for the afternoon">
+      <div class="track" id="track"></div>
+    </div>
+  </section>
+
+  <!-- Desk -->
+  <aside class="desk" aria-labelledby="h-desk">
+    <div class="desk-a">
+      <h2 class="head" id="h-desk">At the desk</h2>
+      <div class="at-desk" id="biel" data-who="biel">
+        <p class="name" translate="no">Biel Sala</p>
+        <p class="amount">€45</p>
+        <p class="what">Brace adjustment, Dr. Ferrer</p>
+        <div class="pay" id="pay"></div>
+      </div>
+    </div>
+    <div class="desk-a">
+      <h2 class="head">To collect today <span class="end total">€<span class="roll" id="total">510</span></span></h2>
+      <ol class="rows">
+        <li class="row" data-who="rosa"><p><span class="name" translate="no">Rosa Vila</span> <span class="what">out <span data-out-of="laia">10:49</span></span></p><p class="amount">€65</p></li>
+        <li class="row" data-who="carmen"><p><span class="name" translate="no">Carmen Ortega</span> <span class="what">out <span data-out-of="puig">11:00</span></span></p><p class="amount">€320</p></li>
+        <li class="row" data-who="nuria"><p><span class="name" translate="no">Núria Casals</span> <span class="what">from 18 Nov</span></p><p class="amount">€80</p></li>
+      </ol>
+    </div>
+    <div class="desk-b">
+      <h2 class="head second first-b">Recalls due <span class="count">6</span></h2>
+      <ol class="rows recalls">
+        <li class="row"><div><p class="name" translate="no">Laura Castells</p><p class="what">Cleaning, due 12 Nov, tried twice</p></div><a class="phone" href="tel:+34612483097">612 483 097</a></li>
+        <li class="row"><div><p class="name" translate="no">Carlos Méndez</p><p class="what">Check-up, due 14 Nov</p></div><a class="phone" href="tel:+34655210763">655 210 763</a></li>
+        <li class="row"><div><p class="name" translate="no">Ramon Font</p><p class="what">Check-up, due 28 Nov</p></div><a class="phone" href="tel:+34609774152">609 774 152</a></li>
+        <li class="row"><div><p class="name" translate="no">Isabel Moreno</p><p class="what">Gum care, due 1 Dec</p></div><a class="phone" href="tel:+34634905218">634 905 218</a></li>
+        <li class="row"><div><p class="name" translate="no">Arnau Roca</p><p class="what">Retainer check, due today</p></div><a class="phone" href="tel:+34678341590">678 341 590</a></li>
+        <li class="row"><div><p class="name" translate="no">Neus Bertran</p><p class="what">Cleaning, due 5 Dec</p></div><a class="phone" href="tel:+34622158406">622 158 406</a></li>
+      </ol>
+    </div>
+  </aside>
+</main>
+
+<script>
+const speed = Number(new URLSearchParams(location.search).get('speed')) || 1
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+const t0 = Date.now()
+const START = 10 * 60 + 40
+const nowExact = () => START + (Date.now() - t0) * speed / 60000
+const nowMin = () => Math.floor(nowExact())
+const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m }
+const fmt = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.round(m) % 60).padStart(2, '0')}`
+const $ = (s, root = document) => root.querySelector(s)
+const $$ = (s, root = document) => [...root.querySelectorAll(s)]
+const OUT = 'cubic-bezier(.22, 1, .36, 1)', IN_OUT = 'cubic-bezier(.65, 0, .35, 1)'
+
+/* ---------- Rolling figures ---------- */
+function roll(el, text) {
+  if (!el) return
+  const prev = el.dataset.v ?? el.textContent
+  const chars = [...text]
+  const built = el.querySelector('.ch')
+  el.dataset.v = text
+  if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', text)
+  if (!built || el.children.length !== chars.length) {
+    el.innerHTML = chars.map(c => `<span class="ch" aria-hidden="true"><span>${c}</span></span>`).join('')
+    if (built && prev !== text && !reduce) el.animate([{ opacity: 0, filter: 'blur(3px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 260, easing: 'ease-out' })
+    return
+  }
+  if (prev === text) return
+  const down = Number(text.replace(/\D/g, '')) < Number(prev.replace(/\D/g, ''))
+  chars.forEach((c, i) => {
+    const cell = el.children[i], cur = cell.lastElementChild
+    if (cur.textContent === c) return
+    const next = document.createElement('span')
+    next.textContent = c
+    cell.append(next)
+    if (reduce) { cur.remove(); return }
+    const d = down ? -1 : 1
+    cur.animate([{ transform: 'none', opacity: 1, filter: 'blur(0)' }, { transform: `translateY(${-62 * d}%)`, opacity: 0, filter: 'blur(2px)' }], { duration: 260, easing: OUT, delay: i * 18 }).onfinish = () => cur.remove()
+    next.animate([{ transform: `translateY(${62 * d}%)`, opacity: 0, filter: 'blur(2px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], { duration: 420, easing: OUT, delay: i * 18, fill: 'backwards' })
+  })
+}
+
+/* ---------- State ---------- */
+const S = { marcIn: null, pilar: false, paid: null }
+const chairs = {
+  puig: { doctor: 'Dra. Puig', patient: 'Carmen Ortega', what: 'Crown fitting, 36', in: '10:15', length: 45, end: '10:45', next: 'jordi' },
+  ferrer: { doctor: 'Dr. Ferrer', patient: null, freeSince: '10:35' },
+  laia: { doctor: 'Laia', patient: 'Rosa Vila', what: 'Cleaning and polish', in: '10:04', length: 45, end: '10:45' },
+}
+function chairTimes(c, now) {
+  const start = toMin(c.in), out = Math.max(start + c.length, now)
+  return { start, out, late: out - toMin(c.end) }
+}
+
+/* ---------- Timeline geometry ---------- */
+const DAY0 = 9 * 60 - 15, LUNCH0 = 14 * 60, LUNCH1 = 16 * 60, DAY1 = 20 * 60
+const LUNCH_W = 64
+let PXM = 4
+const x = m => {
+  if (m <= LUNCH0) return (m - DAY0) * PXM
+  if (m < LUNCH1) return (LUNCH0 - DAY0) * PXM + (m - LUNCH0) / (LUNCH1 - LUNCH0) * LUNCH_W
+  return (LUNCH0 - DAY0) * PXM + LUNCH_W + (m - LUNCH1) * PXM
+}
+const track = $('#track'), scroller = $('#scroller')
+
+function buildTrack() {
+  PXM = innerWidth < 760 ? 3.2 : 4
+  track.style.width = `${x(DAY1) + 24}px`
+  let html = '<div class="axis">'
+  for (let m = 9 * 60; m <= DAY1; m += 30) {
+    if (m > LUNCH0 && m < LUNCH1) continue
+    const hour = m % 60 === 0
+    if (hour) html += `<span class="tick hour" style="left:${x(m)}px">${fmt(m)}</span>`
+  }
+  html += `<span class="band-label" style="left:${x(LUNCH0) + 10}px">Lunch</span></div>`
+  for (let m = 9 * 60; m <= DAY1; m += 30) {
+    if (m >= LUNCH0 && m <= LUNCH1) continue
+    html += `<span class="grid-line${m % 60 ? ' half' : ''}" style="left:${x(m)}px"></span>`
+  }
+  html += `<span class="band" style="left:${x(LUNCH0) + 4}px;width:${LUNCH_W - 8}px"></span>`
+  ;['puig', 'ferrer', 'laia'].forEach((id, i) => {
+    html += `<div class="lane" data-lane="${id}" style="top:calc(1.75rem + var(--lane-h) * ${i})"><span class="lane-tag" translate="no">${['Dra. Puig, chair 1', 'Dr. Ferrer, chair 2', 'Laia, chair 3'][i]}</span></div>`
+  })
+  html += '<div class="now" id="now" aria-hidden="true"><span class="now-tag roll" id="now-tag">10:40</span></div>'
+  track.innerHTML = html
+  const laia = $('[data-lane="laia"]', track)
+  laia.insertAdjacentHTML('beforeend', `<div class="off" style="left:${x(LUNCH1) + 3}px;width:${x(DAY1) - x(LUNCH1) - 3}px;top:.375rem;bottom:.375rem"><span>Laia leaves at 14:00</span></div>`)
+}
+
+function schedule(now) {
+  const puig = chairTimes(chairs.puig, now), laia = chairTimes(chairs.laia, now)
+  const jordiStart = Math.max(toMin('10:45'), puig.out)
+  const list = [
+    { id: 'montse', lane: 'puig', name: 'Montserrat Riera', what: 'Check-up', s: '09:00', e: '09:30', state: 'done' },
+    { id: 'pau', lane: 'puig', name: 'Pau Gimeno', what: 'Filling, 26', s: '09:30', e: '10:15', state: 'done' },
+    { id: 'carmen', lane: 'puig', name: 'Carmen Ortega', what: 'Crown fitting, 36', s: puig.start, e: puig.out, state: 'in', planEnd: toMin('10:45') },
+    { id: 'jordi', lane: 'puig', name: 'Jordi Vidal', what: 'Filling, 14', s: jordiStart, e: jordiStart + 30, state: 'here', pushed: jordiStart > toMin('10:45') ? '10:45' : null },
+    { id: 'nuria', lane: 'puig', name: 'Núria Casals', what: 'Wisdom tooth out, 38', s: '11:30', e: '12:15', note: 'owes €80' },
+    { id: 'gap-p1', lane: 'puig', s: '12:15', e: '12:30', state: 'free' },
+    { id: 'andres', lane: 'puig', name: 'Andrés Molina', what: 'Implant check', s: '12:30', e: '13:15' },
+    { id: 'gap-p2', lane: 'puig', s: '13:15', e: '14:00', state: 'free' },
+    { id: 'elena', lane: 'puig', name: 'Elena Rovira', what: 'Root canal, 2nd visit', s: '16:30', e: '18:00' },
+
+    { id: 'ona', lane: 'ferrer', name: 'Ona Martí', what: 'Aligner check', s: '09:30', e: '10:00', state: 'done' },
+    { id: 'biel', lane: 'ferrer', name: 'Biel Sala', what: 'Brace adjustment', s: '10:00', e: '10:35', state: 'done' },
+    S.marcIn
+      ? { id: 'marc', lane: 'ferrer', name: 'Marc Soler', what: 'Brace adjustment', s: toMin(S.marcIn), e: Math.max(toMin(S.marcIn) + 30, now), state: 'in' }
+      : { id: 'marc', lane: 'ferrer', name: 'Marc Soler', what: 'Brace adjustment', s: '10:45', e: '11:15', state: 'here' },
+    S.pilar
+      ? { id: 'pilar', lane: 'ferrer', name: 'Pilar Ramos', what: 'Toothache', s: '11:15', e: '11:30', state: 'here' }
+      : { id: 'gap-f1', lane: 'ferrer', s: '11:15', e: '11:30', state: 'free' },
+    { id: 'sofia', lane: 'ferrer', name: 'Sofía Herrera', what: 'Consultation', s: '11:30', e: '12:15', note: 'new patient' },
+    { id: 'ruben', lane: 'ferrer', name: 'Rubén Castro', what: 'Retainer check', s: '12:15', e: '12:45' },
+    { id: 'gap-f2', lane: 'ferrer', s: '12:45', e: '14:00', state: 'free' },
+    { id: 'iker', lane: 'ferrer', name: 'Iker Navarro', what: 'Aligners, first fitting', s: '17:00', e: '18:00' },
+
+    { id: 'joan', lane: 'laia', name: 'Joan Pujol', what: 'Cleaning', s: '09:00', e: '09:45', state: 'done' },
+    { id: 'rosa', lane: 'laia', name: 'Rosa Vila', what: 'Cleaning and polish', s: laia.start, e: laia.out, state: 'in', planEnd: toMin('10:45') },
+    { id: 'teresa', lane: 'laia', name: 'Teresa Gómez', what: 'Cleaning', s: '11:00', e: '11:45' },
+    { id: 'alba', lane: 'laia', name: 'Alba Serra', what: 'Gum care', s: '12:00', e: '12:45' },
+    { id: 'hugo', lane: 'laia', name: 'Hugo Domínguez', what: 'Cleaning', s: '13:00', e: '13:45', note: 'first visit' },
+  ]
+  for (const a of list) { a.s = typeof a.s === 'string' ? toMin(a.s) : a.s; a.e = typeof a.e === 'string' ? toMin(a.e) : a.e; a.state ??= 'next' }
+  return list
+}
+
+function blockHTML(a) {
+  if (a.state === 'free') {
+    const mins = a.e - a.s
+    return mins >= 40 ? `<span class="bw">Free ${fmt(a.s)}–${fmt(a.e)}</span>` : ''
+  }
+  const range = `${fmt(a.s)}–${fmt(a.e)}`
+  const lead0 = a.state === 'here' ? '<span class="here-dot" aria-hidden="true"></span>' : ''
+  if (x(a.e) - x(a.s) < 96) return `<span class="bi"><span class="bn" translate="no">${a.name.split(' ')[0]}</span><span class="bt">${fmt(a.s)}</span></span>`
+  let third = a.note ? `${fmt(a.s)}, <span class="note">${a.note}</span>` : range
+  if (a.state === 'in') third = `Out <b>${fmt(a.e)}</b>`
+  if (a.pushed) third = `<span class="pushed">${range}</span>`
+  const lead = a.state === 'here' ? '<span class="here-dot" aria-hidden="true"></span>' : ''
+  const what = a.what
+  const tail = a.planEnd && a.e - a.planEnd > 5 ? `<span class="tail" style="width:${x(a.e) - x(a.planEnd)}px"></span>` : ''
+  return `${tail}<span class="bi"><span class="bn" translate="no">${lead}${a.name}</span><span class="bw">${what}</span><span class="bt">${third}</span></span>`
+}
+
+function syncBlocks(nowM, animate) {
+  const now = nowExact()
+  const list = schedule(nowM)
+  const before = new Map()
+  if (animate) for (const el of $$('.block', track)) before.set(el.dataset.id, el.getBoundingClientRect())
+  const keep = new Set()
+  for (const a of list) {
+    keep.add(a.id)
+    const lane = $(`[data-lane="${a.lane}"]`, track)
+    let el = $(`.block[data-id="${a.id}"]`, track)
+    const fresh = !el
+    if (fresh) { el = document.createElement('div'); el.className = 'block'; el.dataset.id = a.id; lane.append(el) }
+    el.dataset.state = a.state
+    if (a.state === 'in') {
+      const done = Math.max(0, Math.min(x(now) - x(a.s), x(a.e) - x(a.s)))
+      el.style.backgroundImage = `linear-gradient(90deg, transparent ${done.toFixed(1)}px, oklch(.4 .056 166) ${done.toFixed(1)}px)`
+    } else el.style.backgroundImage = ''
+    el.classList.toggle('compact', x(a.e) - x(a.s) < 96)
+    if (a.planEnd && a.e - a.planEnd > 5) el.dataset.late = ''; else delete el.dataset.late
+    el.style.left = `${x(a.s) + 1.5}px`
+    el.style.width = `${Math.max(x(a.e) - x(a.s) - 3, 8)}px`
+    const html = blockHTML(a)
+    if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html }
+    if (a.state !== 'free') el.setAttribute('aria-label', `${a.name}, ${a.what}, ${fmt(a.s)} to ${fmt(a.e)}${a.pushed ? `, moved from ${a.pushed}` : ''}`)
+    if (animate && !reduce) {
+      const b = before.get(a.id)
+      if (fresh) {
+        el.animate([{ clipPath: 'inset(0 100% 0 0 round 10px)' }, { clipPath: 'inset(0 0 0 0 round 10px)' }], { duration: 520, easing: OUT })
+      } else if (b) {
+        const r = el.getBoundingClientRect()
+        const dx = b.left - r.left
+        if (Math.abs(dx) > .5 || Math.abs(b.width - r.width) > .5) {
+          el.animate([{ transform: `translateX(${dx}px)`, width: `${b.width}px` }, { transform: 'none', width: `${r.width}px` }], { duration: 560, easing: IN_OUT })
+        }
+      }
+    }
+  }
+  lastList = list
+  roll($('#day-count'), String(list.filter(a => a.state !== 'free').length))
+  if (lit) $(`.block[data-id="${lit}"]`, track)?.classList.add('lit')
+  stickLabels()
+  for (const el of $$('.block', track)) {
+    if (!keep.has(el.dataset.id)) {
+      if (animate && !reduce) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-out' }).onfinish = () => el.remove()
+      else el.remove()
+    }
+  }
+}
+
+let lastList = []
+// Blocks cut by the left edge keep their text in view, the way calendars hold an event's title.
+// A sliver of the past at the left edge is dropped (scroll back to see it); a block cut by the
+// right edge keeps its shape and fades out, but never shows clipped text.
+const FADE_L = 24, FADE_R = 56
+function stickLabels() {
+  const left = scroller.scrollLeft + 14
+  const viewL = scroller.scrollLeft + FADE_L, viewR = scroller.scrollLeft + scroller.clientWidth - FADE_R
+  for (const el of $$('.block', track)) {
+    const l = el.offsetLeft, w = el.offsetWidth
+    const visible = Math.min(viewR, l + w) - Math.max(viewL, l)
+    el.style.visibility = l < viewL && visible < 84 ? 'hidden' : ''
+    const text = el.querySelector('.bi') || el.querySelector('.bw')
+    if (!text) continue
+    const clippedRight = l + w > viewR && viewR - l < (el.dataset.state === 'free' ? 140 : 96)
+    text.style.visibility = clippedRight ? 'hidden' : ''
+    if (!text.classList.contains('bi')) continue
+    const shift = Math.max(0, Math.min(left - l, w - 72))
+    text.style.transform = shift > 0 ? `translateX(${shift}px)` : ''
+    text.style.maxWidth = shift > 0 ? `calc(100% - ${shift}px)` : ''
+  }
+}
+function nextFor(lane, now) {
+  return lastList.filter(a => a.lane === lane && (a.state === 'here' || a.state === 'next') && a.e > now).sort((a, b) => a.s - b.s)[0]
+}
+
+function placeNow() {
+  const n = nowExact()
+  $('#now').style.transform = `translateX(${x(n)}px)`
+  roll($('#now-tag'), fmt(Math.floor(n)))
+}
+function nowInView() {
+  const nx = x(nowExact()) - scroller.scrollLeft
+  return nx > 24 && nx < scroller.clientWidth - 24
+}
+function scrollToNow(smooth) {
+  // open the window on the last half hour before now, so blocks start whole at the left edge
+  const n = nowExact()
+  let m = DAY0 + (x(n) - scroller.clientWidth * .26) / PXM
+  m = Math.floor(m / 30) * 30
+  let left = x(Math.max(DAY0, m)) - (m % 60 ? 10 : 40)
+  if (x(n) - left > scroller.clientWidth * .42) left = x(n) - scroller.clientWidth * .3
+  scroller.scrollTo({ left: Math.max(0, left), behavior: smooth && !reduce ? 'smooth' : 'auto' })
+}
+let sticking = 0
+scroller.addEventListener('scroll', () => {
+  $('#to-now').classList.toggle('show', !nowInView())
+  cancelAnimationFrame(sticking)
+  sticking = requestAnimationFrame(stickLabels)
+}, { passive: true })
+$('#to-now').addEventListener('click', () => scrollToNow(true))
+
+/* Point at a person anywhere and their block in the day lights up */
+let lit = null
+function light(who) {
+  if (who === lit) return
+  if (lit) $(`.block[data-id="${lit}"]`, track)?.classList.remove('lit')
+  lit = who
+  if (lit) $(`.block[data-id="${lit}"]`, track)?.classList.add('lit')
+}
+document.addEventListener('pointerover', e => light(e.target.closest('[data-who]')?.dataset.who ?? null))
+document.addEventListener('focusin', e => light(e.target.closest('[data-who]')?.dataset.who ?? null))
+
+/* ---------- Render ---------- */
+let lastHeadline = ''
+function setHeadline(html) {
+  const el = $('#headline')
+  if (html === lastHeadline) return
+  const first = !lastHeadline
+  lastHeadline = html
+  if (first || reduce) { el.innerHTML = html; return }
+  el.classList.add('swapping')
+  setTimeout(() => { el.innerHTML = html; el.classList.remove('swapping') }, 200)
+}
+
+function renderChair(id, now) {
+  const c = chairs[id], card = $(`[data-chair="${id}"]`)
+  if (!c.patient) return
+  const { start, out, late } = chairTimes(c, now)
+  const isLate = late > 5
+  c.late = isLate ? late : 0
+  const status = $('.status', card)
+  status.classList.toggle('late', isLate)
+  const text = $('.status-text', card)
+  const want = isLate ? `${late} min late` : 'On time'
+  if (text.textContent !== want) text.textContent = want
+  const length = Math.max(out - start, c.length)
+  $('.fill', card).style.transform = `scaleX(${Math.min(1, (now - start) / length).toFixed(3)})`
+  const over = $('.over', card)
+  over.style.width = `${Math.max(0, (out - toMin(c.end)) / length * 100).toFixed(2)}%`
+  over.style.left = `${((toMin(c.end) - start) / length * 100).toFixed(2)}%`
+  over.style.transform = `scaleX(${now > toMin(c.end) ? Math.min(1, (now - toMin(c.end)) / Math.max(1, out - toMin(c.end))).toFixed(3) : 0})`
+  $('.out-wrap', card).classList.toggle('out-late', isLate)
+  roll($('.out', card), fmt(out))
+  for (const el of $$(`[data-out-of="${id}"]`)) el.textContent = fmt(out)
+  for (const el of $$(`[data-follows="${id}"]`)) {
+    el.hidden = !isLate
+    $('.v', el).textContent = fmt(out)
+  }
+}
+
+function render(animate = false) {
+  const now = nowMin()
+  roll($('#clock'), fmt(now))
+  for (const p of $$('[data-arrived]')) roll($('.waited .num', p), String(now - toMin(p.dataset.arrived)))
+  for (const id of Object.keys(chairs)) renderChair(id, now)
+  const late = Object.values(chairs).filter(c => c.late)
+  if (!late.length) setHeadline('All three chairs are on time')
+  else if (late.length === 1) {
+    const c = late[0], out = fmt(chairTimes(c, now).out)
+    const follower = c.next === 'jordi' && $('#p-jordi') ? `<span class="then"><span translate="no">Jordi Vidal</span> likely goes in at ${out}, not 10:45</span>` : ''
+    setHeadline(`<span translate="no">${c.doctor}</span> is running <span class="late">${c.late} min late</span>${follower}`)
+  } else setHeadline(`${late.map(c => `<span translate="no">${c.doctor}</span>`).join(' and ')} are <span class="late">running late</span>`)
+  syncBlocks(now, animate)
+  for (const el of $$('[data-next]')) {
+    const n = nextFor(el.dataset.next, now)
+    const html = n ? `<span>Next</span> <b translate="no">${n.state === 'here' ? '<span class="here-dot" aria-hidden="true" title="Here"></span>' : ''}${n.name}</b><span class="at">${fmt(n.s)}</span>` : '<span>Nothing booked until after lunch</span>'
+    if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html }
+  }
+  placeNow()
+}
+
+/* ---------- Send Marc in ---------- */
+function flipList(items, before) {
+  for (const el of items) {
+    const a = before.get(el), b = el.getBoundingClientRect()
+    if (!a || reduce) continue
+    const dy = a.top - b.top
+    if (Math.abs(dy) > .5) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 420, delay: 90, easing: OUT, fill: 'backwards' })
+  }
+}
+
+$('#send-in').addEventListener('click', () => {
+  const li = $('#p-marc'), from = $('.name', li)
+  const fromRect = from.getBoundingClientRect(), fromSize = parseFloat(getComputedStyle(from).fontSize)
+  const others = $$('#people > li').filter(p => p !== li)
+  const before = new Map(others.map(p => [p, p.getBoundingClientRect()]))
+
+  // the rest of Marc's card fades where it stood
+  if (!reduce) {
+    const r = li.getBoundingClientRect(), ghost = li.cloneNode(true)
+    ghost.removeAttribute('id'); $('.name', ghost).style.visibility = 'hidden'
+    Object.assign(ghost.style, { position: 'fixed', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, margin: 0, zIndex: 5, pointerEvents: 'none' })
+    document.body.append(ghost)
+    ghost.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], { duration: 220, easing: 'ease-out', fill: 'forwards' }).onfinish = () => ghost.remove()
+  }
+  li.remove()
+  roll($('#wait-count'), String($$('#people > li').length))
+  flipList(others, before)
+
+  S.marcIn = fmt(nowMin())
+  Object.assign(chairs.ferrer, { patient: 'Marc Soler', what: 'Brace adjustment', in: S.marcIn, length: 30, end: '11:15' })
+  const card = $('[data-chair="ferrer"]')
+  const body = $('.chair-body', card)
+  if (!reduce) {
+    const old = body.cloneNode(true)
+    old.classList.add('leaving')
+    old.querySelector('.patient')?.remove()
+    card.append(old)
+    old.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(4px)' }], { duration: 200, easing: 'ease-out', fill: 'forwards' }).onfinish = () => old.remove()
+  }
+  card.dataset.state = 'in'
+  card.dataset.who = 'marc'
+  body.innerHTML = `
+    <p class="status enter" style="--d:540ms"><span class="dot" aria-hidden="true"></span><span class="status-text">On time</span></p>
+    <p class="patient" translate="no">Marc Soler</p>
+    <p class="proc enter" style="--d:420ms">Brace adjustment</p>
+    <div class="meter enter" style="--d:320ms" aria-hidden="true"><span class="fill" style="transform:scaleX(0)"></span><span class="over"></span></div>
+    <p class="times enter" style="--d:260ms"><span>In <b>${S.marcIn}</b></span><span class="out-wrap">Out about <b class="out roll">${fmt(toMin(S.marcIn) + 30)}</b></span></p>
+    <p class="next enter" style="--d:200ms" data-next="ferrer"></p>`
+
+  const to = $('.patient', card), toRect = to.getBoundingClientRect(), toSize = parseFloat(getComputedStyle(to).fontSize)
+  if (!reduce) {
+    const k = fromSize / toSize
+    to.style.position = 'relative'; to.style.zIndex = 6
+    to.animate([
+      { transform: `translate(${fromRect.left - toRect.left}px, ${fromRect.top - toRect.top}px) scale(${k})`, color: 'oklch(.245 .028 172)' },
+      { transform: `translate(${(fromRect.left - toRect.left) * .4}px, ${(fromRect.top - toRect.top) * .55 - 14}px) scale(${(1 + k) / 2})`, color: 'oklch(.5 .04 168)', offset: .5 },
+      { transform: 'none', color: 'oklch(.968 .012 160)' },
+    ], { duration: 720, easing: IN_OUT })
+  } else to.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240 })
+
+  render(true)
+  setTimeout(() => card.focus({ preventScroll: true }), 40)
+})
+
+/* ---------- Book the walk-in ---------- */
+$('#book-walkin').addEventListener('click', e => {
+  S.pilar = true
+  const card = $('#p-pilar')
+  card.focus({ preventScroll: true })
+  e.currentTarget.remove()
+  const what = $('#pilar-what')
+  what.textContent = 'Dr. Ferrer, 11:15'
+  if (!reduce) what.animate([{ opacity: 0, filter: 'blur(3px)', transform: 'translateY(4px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }], { duration: 300, easing: OUT })
+  render(true)
+})
+
+/* ---------- Take Biel's payment ---------- */
+function renderPay(animate) {
+  const pay = $('#pay'), card = $('#biel')
+  card.classList.toggle('paid', Boolean(S.paid))
+  roll($('#total'), S.paid ? '465' : '510')
+  if (S.paid) {
+    pay.innerHTML = `<p class="paid-note${animate ? ' drawn' : ''}" role="status"><span class="tick-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Paid <span>by ${S.paid.how}, ${S.paid.at}</span></p><button class="btn quiet" type="button" data-act="undo">Undo</button>`
+    $('[data-act="undo"]', pay).focus({ preventScroll: true })
+  } else {
+    pay.innerHTML = '<button class="btn primary big" type="button" data-act="card">Take €45 by card</button><button class="btn big" type="button" data-act="cash">Cash</button>'
+    if (animate) $('[data-act="card"]', pay).focus({ preventScroll: true })
+  }
+  if (animate && !reduce) pay.firstElementChild.animate([{ opacity: 0, filter: 'blur(3px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 260, easing: OUT })
+}
+$('#pay').addEventListener('click', e => {
+  const act = e.target.closest('[data-act]')?.dataset.act
+  if (!act) return
+  S.paid = act === 'undo' ? null : { how: act, at: fmt(nowMin()) }
+  renderPay(true)
+})
+
+/* ---------- Start ---------- */
+buildTrack()
+renderPay(false)
+render(false)
+scrollToNow(false)
+setInterval(() => render(false), 1000)
+document.fonts?.ready.then(() => { placeNow(); scrollToNow(false) })
+let rw = innerWidth
+addEventListener('resize', () => {
+  if ((innerWidth < 760) === (rw < 760)) return
+  rw = innerWidth
+  buildTrack(); render(false); scrollToNow(false)
+})
+</script>
+</body>
+</html>

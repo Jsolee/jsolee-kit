@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="#quick-start"><b>Quick start</b></a> ·
-  <a href="#does-it-make-a-difference">Examples</a> ·
+  <a href="#six-real-situations">Examples</a> ·
   <a href="#the-workflow">Workflow</a> ·
   <a href="#house-rules">House rules</a> ·
   <a href="#ship-checklist">Checklist</a> ·
@@ -29,20 +29,21 @@
 
 <br>
 
-Ask Claude Code for six different things and you get one look: a warm off-white page, a serif headline with a phrase in italics, tiny mono captions, a vermilion accent, Geist. It's good. It's also what everyone else's agent shipped this morning.
+Ask an AI for a website and you get the page everyone else got: a purple gradient, a ✨ pill, emoji in rounded tiles, three feature cards. Newer models traded it for a warm off-white page with a serif headline, tiny mono captions and Geist. Either way, nobody would paint it on their bakery's awning.
 
-**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 48 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 54 skills it points to, each linked to its source. It also ships the mod I built to watch Claude's subagents work.
+**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 48 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 54 skills it points to, each linked to its source. It's tuned for real jobs: a wine bar's website, a clinic's front desk, a bakery's identity. It also ships the mod I built to watch Claude's subagents work.
 
 It's opinionated on purpose. Fork it and make the rules yours.
 
-https://github.com/user-attachments/assets/77bfd2e7-910d-4cd5-9bfd-3f94cfdbc4a2
-
-<p align="center"><sub>22 seconds, with sound. <a href="https://github.com/Jsolee/jsolee-kit/releases/download/v1.3.0/demo.mp4"><b>Download the full 80-second film</b></a>.</sub></p>
-
-<a href="#does-it-make-a-difference">
-  <img alt="The same six prompts: without skills, six cream pages with serif headlines; with jsolee-kit, six pages that look nothing alike" src="assets/six-looks.png" width="100%">
+<a href="assets/real-situations.mp4">
+  <img alt="Film: three staged AI-slop pages on a laptop under purple light, then the same briefs built with jsolee-kit on laptops and phones in a warm studio: a wine bar whose glass changes colour with each wine, an invoicing app where the quarter files itself, a fibre co-op whose streets light up, a dental clinic sending a patient into a chair, a booking email shaped like a ticket, and a bakery's identity painted on its awning" src="assets/real-situations.webp" width="100%">
 </a>
-<p align="center"><sub>Same six prompts, same model, one run per side. <a href="#does-it-make-a-difference">See each pair, and how it was run.</a></sub></p>
+<p align="center"><sub>40 seconds. The first six seconds are staged AI slop; the rest is the kit, each page doing its signature moment. <a href="assets/real-situations.mp4"><b>Open the video</b></a>.</sub></p>
+
+<a href="#six-real-situations">
+  <img alt="Six pages built with jsolee-kit: an invoicing landing page with its headline on a window and a paper invoice, a fibre co-op whose first screen is the street map of Gràcia, a dental front desk with a big clock and the day as a timeline, a wine bar with its name huge over glasses of wine, a booking email with 21:00 in amber, and a bakery identity painted on a green awning" src="assets/real-six.jpg" width="100%">
+</a>
+<p align="center"><sub>Six fictional businesses with real jobs to do, built with the kit. <a href="#six-real-situations">See each one next to its staged AI-slop version.</a></sub></p>
 
 <br>
 
@@ -92,7 +93,71 @@ Everyone who clones the repo gets the same rules, without installing anything.
 
 <br>
 
-## Does it make a difference?
+## Six real situations
+
+Six fictional businesses with real jobs to do, each built by Claude Code with the kit. They're single HTML files in [`examples/real/`](examples/real), and the forms, the invoice and the availability checker work.
+
+**The left side is staged.** I had it built on purpose from the [20 slop signals](skills/jsolee-kit/references/slop.md) and the gradient look AI site builders made famous, with the same facts, to show what the kit steers away from. It isn't Claude without the kit: that honest test is [further down](#the-honest-test).
+
+Before building, I read the 43 sites in the reference library side by side. The pages that sell a real business show real material (the food, the street, the working product), set calm, confident type, keep the palette short and make the ask plain. Then each page went through a second pass with one bar: good enough for Awwwards or Brand New, and still right for the business. Both lessons are now in the kit. The [study](examples/real/README.md) has the briefs, the big idea and signature moment of each page, the sites they studied, and the photo credits.
+
+### Pliego, invoicing for freelancers
+
+<p align="center">
+  <img alt="Pliego landing page. Staged slop on the left: 'Invoicing, Reimagined' with sparkles on a purple glow. Kit on the right: 'Your quarter is already done' set large on a window, with a paper invoice rising from the bottom edge" src="assets/real-pliego.jpg" width="100%">
+</p>
+
+The quarter files itself. The headline sits on the window, and the invoice rises from the bottom edge like a sheet of paper; it works, so switch IRPF between 15% and 7% and the totals follow. Scroll, and eighteen invoices stack up through October, November and December while the Modelo 303 fills itself, ending on "Done before 30 January". Set in Ibarra Real Nova, the type cut for Ibarra's 1780 *Quixote*.
+
+### Fibra Gràcia, a neighbourhood fibre co-op
+
+<p align="center">
+  <img alt="Fibra Gràcia pricing. Staged slop on the left: 'Blazing-fast fibre, powered by community' with a rocket and glowing cards. Kit on the right: 'Fast fibre, owned by the neighbours who use it' in condensed capitals over the street map of Gràcia, connected streets in yellow, prices on a paper strip" src="assets/real-fibra-gracia.jpg" width="100%">
+</p>
+
+The map of Gràcia is the price list. The real street grid fills the first screen, the connected streets lit in lamp yellow, the prices on a strip of paper. Scroll, and a line of light runs down each street until the count reaches 2,140 member households. The checker drops a pin on your building.
+
+### Clínica Dental Mar, the front desk
+
+<p align="center">
+  <img alt="Dental clinic dashboard. Staged slop on the left: dark glass panels, gradient KPI cards and a donut chart. Kit on the right: a big 10:40 clock, the waiting room, three chairs in deep green and the day as a timeline with a now line" src="assets/real-clinica-mar.jpg" width="100%">
+</p>
+
+Three chairs, one now line. The clock, who's late and what it moves, the chairs, and the day as a timeline you can read from a metre away. Send Marc in, and his name travels from the waiting room to chair 2 while his block slides into place.
+
+### Bodega Llum, a natural wine bar
+
+<p align="center">
+  <img alt="Bodega Llum website. Staged slop on the left: 'Experience the Art of Natural Wine' on a pink gradient. Kit on the right: Llum in huge thin letters over a dark photo of glasses of wine in lamp light" src="assets/real-bodega-llum.jpg" width="100%">
+</p>
+
+Light through a glass of wine. The room switches on as the page loads, and lamp light follows the cursor. Down the list of twelve wines, the glass beside it takes the colour of each one, from pale pét-nat to Etna red. The menu is a printed card lying on the table, and the booking a ticket that gets stamped.
+
+### Bodega Llum, the booking email
+
+<p align="center">
+  <img alt="Booking confirmation email. Staged slop on the left: a gradient header with party emoji. Kit on the right: a dark ticket-shaped email with a photo of glasses and 21:00 in large amber type" src="assets/real-bodega-llum-email.jpg" width="100%">
+</p>
+
+A ticket for Thursday night: 21:00 as wide as the column, a tear-off stub for when plans change, and "Fins dijous" to close. Still a real email: tables, a preheader, dark mode, and Georgia wherever Gmail and Outlook drop the web font.
+
+### Forn Mirall, a bakery since 1962
+
+<p align="center">
+  <img alt="Forn Mirall identity. Staged slop on the left: a wheat emoji in a gradient circle over 'Brand Guidelines, Elevating every loaf'. Kit on the right: the loaf mark and wordmark painted on a green awning over the shop, with a price board beside it" src="assets/real-forn-mirall.jpg" width="100%">
+</p>
+
+The identity painted on the real shop. The mark is a round loaf with two cuts, which are also the strokes sign painters use for light on glass (mirall means mirror). On load the cuts draw in and the mark lands on the awning; further down, light crosses the name gilded on the old mirror. Then the bag, tote, box, labels, apron, card, Instagram and website.
+
+<a name="the-honest-test"></a>
+<details>
+<summary><b>The honest test: six prompts, with and without the kit</b></summary>
+
+<br>
+
+<p align="center">
+  <img alt="The same six prompts: without skills, six cream pages with serif headlines; with jsolee-kit, six pages that look nothing alike" src="assets/six-looks.png" width="100%">
+</p>
 
 Six prompts, same model (Claude Opus 5.5), one run per side, every result published. Every page is in [`examples/`](examples): open them, they work. After the [20 slop signals](skills/jsolee-kit/references/slop.md) came out, I edited the kit pages by hand for three of them: no full stop at the end of a title, no negative tracking under 48 px, and mono only for the email's figures. Nothing else changed, and the no-skills pages are untouched.
 
@@ -205,7 +270,11 @@ Design a logo and a one-page brand sheet for Fieldnote, an app that records your
 
 </details>
 
+</details>
+
 <br>
+
+----
 
 ## What's inside
 
@@ -218,12 +287,14 @@ jsolee-kit/
 │       ├── email.md             how to build emails that survive real inboxes
 │       ├── brand.md             from a name to a logo and a one-page brand system
 │       ├── slop.md              the 20 slop signals step 06 checks for
+│       ├── gallery.md           the bar for client-facing pages: from good to gallery level
 │       └── skills.md            every skill and plugin it points to, with its source repo
 ├── skills/manim-explainer-video/
 │   ├── SKILL.md                 narrated Manim explainers, from the first question to the YouTube upload
 │   └── kit/                     scenes, narration, render and packaging scripts, copied into each project
 ├── plugins/comunitat/           the mod: subagents drawn as crabs, plus a map of the repo
-├── examples/                    six projects, each built with and without the kit
+├── examples/real/               six fictional businesses: the kit against staged AI slop
+├── examples/                    the honest test: six prompts, with and without the kit
 ├── install.sh                   both skills and the 54 they point to, in one go
 └── .claude-plugin/              the marketplace behind /plugin install
 ```
@@ -245,7 +316,7 @@ jsolee-kit/
 | **02 References** | Two or three sites per section from the [reference library](#reference-library). Write one line per site about what you're taking: layout, rhythm, type or motion. Never copy a page. | `jsolee-kit` references |
 | **03 Build** | Real product, real data, real copy. Stack skills for the code. | `react-patterns`, `prisma-patterns`, `react-native-patterns` |
 | **04 Motion** | One signature moment, not everything moving. GSAP for scroll and timelines, Motion for component state. | `gsap-scrolltrigger`, `motion-patterns` |
-| **05 Polish** | Hit areas, focus states, optical alignment, text wrapping, the details people feel and can't name. | `emil-design-eng`, `make-interfaces-feel-better`, `web-design-guidelines` |
+| **05 Polish** | Hit areas, focus states, optical alignment, text wrapping, the details people feel and can't name. For a client-facing page, then the [gallery pass](skills/jsolee-kit/references/gallery.md): one big idea, bold photography, a signature moment, three rounds of screenshots. | `emil-design-eng`, `make-interfaces-feel-better`, `web-design-guidelines` |
 | **06 Audit** | Accessibility, a copy pass that removes sentences that sound like AI, every claim checked against the product, and the [20 slop signals](skills/jsolee-kit/references/slop.md). | `impeccable` audit, `frontend-a11y` |
 
 <br>
@@ -672,7 +743,7 @@ Licenses, and freshness. Each skill installs from its author's repo, keeps its l
 <summary><b>This is too loud for my project.</b></summary>
 <br>
 
-Then say so. The kit asks for one move you can see from across the room, and it doesn't have to be a color: it can be a layout, a type choice or a working demo. "Make it quieter" works too, through `impeccable`. Product screens people use all day usually want the smaller move.
+Then say so. The kit asks for one move you can see from across the room, at the volume the business needs, and it doesn't have to be a color: it can be a photo, a layout, a type choice or a working demo. "Make it quieter" works too, through `impeccable`. Product screens people use all day usually want the smaller move: see the clinic's front desk in [Six real situations](#six-real-situations).
 
 </details>
 
@@ -708,7 +779,7 @@ Keep `SKILL.md` short: if it grows past 100 lines, the extra goes into `referenc
 
 ## Credits
 
-The skills this kit points to belong to their authors: [Paul Bakaus](https://github.com/pbakaus/impeccable), [Jakub Krehel](https://github.com/jakubkrehel/skills), [Leonxlnx](https://github.com/Leonxlnx/taste-skill), [Emil Kowalski](https://github.com/emilkowalski/skills), [nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [GreenSock](https://github.com/greensock/gsap-skills), [HeyGen](https://github.com/heygen-com/hyperframes), [Vercel](https://github.com/vercel-labs/agent-skills), [Resend](https://github.com/resend/resend-skills), [affaan-m](https://github.com/affaan-m/ECC), [obra](https://github.com/obra/superpowers), [zarazhangrui](https://github.com/zarazhangrui/frontend-slides), [Jeffallan](https://github.com/Jeffallan/claude-skills), [glittercowboy](https://github.com/glittercowboy/taches-cc-resources), [kepano](https://github.com/kepano/obsidian-skills) and [Anthropic](https://github.com/anthropics/skills). comunitat's pixel crab and its costumes come from [savvy-progress](https://github.com/JohnnyVizz/claude-kit) by johnnyvizz (MIT; the notice is in [`crab.ts`](plugins/comunitat/hooks/crab.ts)). The demo film uses "Happy Beats / Business Moves Vol. 1" from [ende.app](https://ende.app/en) and sound effects by [Kenney](https://kenney.nl) (CC0).
+The skills this kit points to belong to their authors: [Paul Bakaus](https://github.com/pbakaus/impeccable), [Jakub Krehel](https://github.com/jakubkrehel/skills), [Leonxlnx](https://github.com/Leonxlnx/taste-skill), [Emil Kowalski](https://github.com/emilkowalski/skills), [nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [GreenSock](https://github.com/greensock/gsap-skills), [HeyGen](https://github.com/heygen-com/hyperframes), [Vercel](https://github.com/vercel-labs/agent-skills), [Resend](https://github.com/resend/resend-skills), [affaan-m](https://github.com/affaan-m/ECC), [obra](https://github.com/obra/superpowers), [zarazhangrui](https://github.com/zarazhangrui/frontend-slides), [Jeffallan](https://github.com/Jeffallan/claude-skills), [glittercowboy](https://github.com/glittercowboy/taches-cc-resources), [kepano](https://github.com/kepano/obsidian-skills) and [Anthropic](https://github.com/anthropics/skills). comunitat's pixel crab and its costumes come from [savvy-progress](https://github.com/JohnnyVizz/claude-kit) by johnnyvizz (MIT; the notice is in [`crab.ts`](plugins/comunitat/hooks/crab.ts)). The photos in [`examples/real/`](examples/real) come from Unsplash; each photographer is credited in [its README](examples/real/README.md#photos). The film was made with Fresnel. The earlier demo film used "Happy Beats / Business Moves Vol. 1" from [ende.app](https://ende.app/en) and sound effects by [Kenney](https://kenney.nl) (CC0).
 
 <br>
 

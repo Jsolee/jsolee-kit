@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plans and prices · Fibra Gràcia</title>
+<meta name="description" content="Fibre for Gràcia, owned by the 2,140 households that use it. 300 Mb for €24, 1 Gb for €32, 1 Gb with a landline for €38 a month. No contract, no installation fee.">
+<meta name="theme-color" content="#15462e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --shutter: oklch(0.355 0.068 158);
+    --deep: oklch(0.285 0.055 160);
+    --lamp: oklch(0.88 0.15 93);
+    --paper: oklch(0.965 0.014 100);
+    --ink: oklch(0.25 0.045 160);
+    --muted: oklch(0.47 0.03 160);
+    --on-green: oklch(0.82 0.035 150);
+    --coral: oklch(0.83 0.09 40);
+    --danger: oklch(0.52 0.16 30);
+    --street: oklch(0.56 0.05 156);
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --gutter: clamp(20px, 4.4vw, 64px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  [id] { scroll-margin-top: 24px; }
+  ::selection { background: var(--lamp); color: var(--ink); }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: absolute; inset-inline-start: 12px; top: -80px; z-index: 20;
+    padding: 10px 16px; border-radius: 8px;
+    background: var(--lamp); color: var(--ink); text-decoration: none; font-weight: 600;
+  }
+  .skip:focus { top: 12px; }
+  :focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; border-radius: 4px; }
+  .on-paper :focus-visible, .assembly :focus-visible { outline-color: var(--ink); }
+
+  /* The poster face: Archivo pulled to its narrowest, heaviest cut, like the bills on Gràcia's walls */
+  .poster {
+    font-stretch: 62%;
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Buttons */
+  .btn {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 24px;
+    border: 0; border-radius: 6px;
+    font: inherit; font-weight: 600; font-size: 1rem; line-height: 1;
+    text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition-property: transform, background-color, box-shadow;
+    transition-duration: 160ms; transition-timing-function: var(--ease-out);
+    touch-action: manipulation;
+  }
+  .btn:not(:disabled):active { transform: scale(0.97); }
+  .btn-lamp { background: var(--lamp); color: var(--ink); }
+  .btn-ink { background: var(--ink); color: var(--lamp); }
+  .btn-line { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--on-green); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); }
+    .btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--paper), 0 8px 24px rgba(0, 0, 0, 0.16); }
+    .btn:not(:disabled):active { transform: scale(0.97); box-shadow: none; }
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 6;
+    display: flex; align-items: center; gap: 40px;
+    min-height: 84px; padding-inline: var(--gutter);
+    color: var(--paper);
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-stretch: 62%; font-weight: 800; font-size: 1.75rem; line-height: 1;
+    letter-spacing: 0; text-decoration: none; white-space: nowrap;
+  }
+  .brand svg { width: 26px; height: 26px; flex: none; }
+  .nav nav { margin-inline-start: auto; }
+  .nav ul { display: flex; gap: 30px; }
+  .nav ul a {
+    color: var(--on-green); text-decoration: none; font-size: 0.9375rem;
+    padding-block: 12px;
+    transition: color 160ms ease;
+  }
+  .nav ul a:hover { color: var(--paper); text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 5px; }
+  .nav .btn { min-height: 44px; padding-inline: 18px; font-size: 0.9375rem; }
+
+  /* ---------- Hero: the map of Gràcia ---------- */
+  .hero {
+    position: relative;
+    min-height: max(100svh, 800px);
+    display: flex; flex-direction: column;
+    background: var(--shutter);
+    color: var(--paper);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .map { position: absolute; inset: 0; z-index: 0; }
+  .map svg { display: block; width: 100%; height: 100%; }
+  .map-attr {
+    position: absolute; right: var(--gutter); bottom: 14px; z-index: 2;
+    font-size: 0.75rem; color: var(--on-green); text-decoration: none;
+  }
+  .map-attr:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Map drawing */
+  svg .lit {
+    fill: none; stroke: var(--lamp); stroke-linecap: round; stroke-linejoin: round;
+    stroke-width: calc(var(--k, 1) * 3.25px);
+    stroke-dasharray: 1 1;
+    transition: stroke-width 240ms var(--ease-out), stroke 240ms ease;
+  }
+  .scene svg .lit { stroke-width: calc(var(--k, 1) * 4.5px); }
+  .scene svg.far .lbl, .scene svg.far .place text { display: none; }
+  svg .lit.is-hit { stroke: var(--paper); stroke-width: calc(var(--k, 1) * 5px); }
+  svg .lbl {
+    transition: opacity 300ms ease;
+    font-family: "Archivo", sans-serif; font-weight: 600; font-stretch: 100%;
+    font-size: calc(var(--k, 1) * 12.5px); letter-spacing: 0.02em;
+    fill: var(--lamp);
+  }
+  svg .place rect { fill: var(--paper); }
+  svg .place text { fill: var(--on-green); font-family: "Archivo", sans-serif; font-size: 11px; font-stretch: 100%; }
+  svg .place > g { transform: scale(var(--k, 1)); }
+  svg .hit { fill: none; stroke: transparent; stroke-width: calc(var(--k, 1) * 22px); pointer-events: stroke; cursor: pointer; }
+  svg .lit.is-hover { stroke: var(--paper); }
+  svg .query {
+    fill: none; stroke: var(--paper); stroke-linecap: round;
+    stroke-width: calc(var(--k, 1) * 3px);
+    stroke-dasharray: calc(var(--k, 1) * 2px) calc(var(--k, 1) * 7px);
+  }
+  svg .pulse {
+    fill: none; stroke: var(--paper); stroke-linecap: round;
+    stroke-width: calc(var(--k, 1) * 6px);
+    stroke-dasharray: 0.05 3; stroke-dashoffset: 0.05;
+  }
+
+  .pin {
+    position: absolute; left: 0; top: 0; z-index: 3;
+    display: flex; align-items: center; gap: 10px;
+    pointer-events: none;
+    transform: translate(-9px, -9px);
+  }
+  .pin[hidden] { display: none; }
+  .pin-dot {
+    width: 18px; height: 18px; border-radius: 50%; flex: none;
+    background: var(--paper); box-shadow: 0 0 0 5px var(--shutter), 0 0 0 6.5px var(--paper);
+  }
+  .pin.not-yet .pin-dot { background: var(--shutter); box-shadow: 0 0 0 2px var(--paper); }
+  .pin-label {
+    padding: 6px 10px 7px; border-radius: 4px;
+    background: var(--paper); color: var(--ink);
+    font-weight: 600; font-size: 0.875rem; line-height: 1; white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pin:not([hidden]) .pin-label { animation: pin-in 420ms var(--ease-out) both; }
+    .pin:not([hidden]) .pin-dot { animation: dot-in 420ms var(--ease-out) both; }
+  }
+  @keyframes pin-in { from { opacity: 0; transform: translateX(-8px); } }
+  @keyframes dot-in { from { transform: scale(0.6); opacity: 0; } }
+
+  .hero-body {
+    position: relative; z-index: 1;
+    flex: 1;
+    display: flex; flex-direction: column; align-items: flex-start;
+    padding: clamp(104px, 11.5vh, 148px) var(--gutter) clamp(28px, 4vh, 56px);
+    pointer-events: none;
+  }
+  .hero-body > * { pointer-events: auto; }
+  .hero-body > :not(.map) { position: relative; z-index: 1; }
+  .hero-title {
+    font-size: clamp(3.5rem, 1.2rem + 7vw, 8.75rem);
+    color: var(--paper);
+  }
+  .hero-title .line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+  .hero-title .line > span { display: block; }
+  .lede {
+    margin-top: clamp(16px, 2vh, 28px);
+    max-width: 44ch;
+    font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+    line-height: 1.45;
+    color: var(--on-green);
+    text-wrap: pretty;
+  }
+
+  /* Checker */
+  .check { margin-top: clamp(20px, 3vh, 40px); width: min(100%, 560px); }
+  .fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6.5rem auto;
+    gap: 10px; align-items: end;
+  }
+  .field { display: grid; gap: 7px; }
+  label { font-size: 0.9375rem; font-weight: 600; }
+  .hero label { color: var(--paper); }
+  input {
+    width: 100%; min-height: 52px; padding: 0 16px;
+    border: 0; border-radius: 6px;
+    background: var(--paper); color: var(--ink);
+    font: inherit; font-size: 1rem;
+    box-shadow: inset 0 0 0 1.5px transparent;
+    transition: box-shadow 160ms ease;
+  }
+  input::placeholder { color: oklch(0.58 0.02 155); }
+  input:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; border-radius: 6px; }
+  input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--danger); }
+  .error { grid-column: 1 / -1; margin-top: 2px; font-size: 0.9375rem; color: var(--coral); }
+  .error:empty { display: none; }
+  .plan-line { margin-top: 14px; font-size: 0.9375rem; color: var(--on-green); }
+  .plan-line strong { color: var(--paper); font-weight: 600; }
+  .plan-line button {
+    font: inherit; color: var(--paper); background: none; border: 0; padding: 6px 2px; cursor: pointer;
+    text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 3px;
+  }
+  .result {
+    display: grid; grid-template-rows: 0fr; opacity: 0;
+    width: min(100%, 560px);
+    transition: grid-template-rows 360ms var(--ease-out), opacity 260ms ease;
+  }
+  .result.open { grid-template-rows: 1fr; opacity: 1; }
+  .result > div { overflow: hidden; }
+  .result-body { padding-top: 22px; }
+  .result h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+  .result h3 .yes { color: var(--lamp); }
+  .result p { margin-top: 6px; color: var(--on-green); max-width: 46ch; text-wrap: pretty; }
+  .result .actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .result .per { font-size: 0.9375rem; color: var(--on-green); }
+  .notify { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+
+  /* The price rail: the bottom strip of the poster */
+  .rail {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 0.92fr);
+    background: var(--paper); color: var(--ink);
+  }
+  .rail-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plan {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "name note" "price price" "desc desc" "pick pick";
+    align-content: start;
+    padding: 20px clamp(18px, 2vw, 30px) 20px;
+    transition: background-color 200ms ease;
+  }
+  .plan:first-child { padding-inline-start: var(--gutter); }
+  .plan h3 { grid-area: name; font-size: 1.125rem; font-weight: 600; line-height: 1.2; }
+  .plan .note { grid-area: note; justify-self: end; font-size: 0.875rem; font-weight: 600; }
+  .price { grid-area: price; display: flex; align-items: baseline; gap: 8px; margin-top: 8px; }
+  .amount {
+    font-stretch: 62%; font-weight: 800; letter-spacing: -0.01em;
+    font-size: clamp(3.75rem, 2.4rem + 2.4vw, 5.25rem); line-height: 0.84;
+    font-variant-numeric: tabular-nums;
+  }
+  .per { font-size: 0.9375rem; color: var(--muted); }
+  .plan .desc { grid-area: desc; margin-top: 8px; font-size: 0.9375rem; line-height: 1.4; color: var(--muted); text-wrap: pretty; max-width: 30ch; }
+  .pick {
+    grid-area: pick; justify-self: start;
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 10px; padding: 0; border: 0; background: none;
+    font: inherit; font-weight: 600; font-size: 0.9375rem; color: inherit; cursor: pointer;
+  }
+  .pick::after { content: ""; position: absolute; inset: 0; }
+  .pick svg { width: 18px; height: 18px; transition: transform 200ms var(--ease-out); }
+  .pick:focus-visible { outline: none; }
+  .plan:has(.pick:focus-visible) { outline: 3px solid var(--ink); outline-offset: -3px; }
+  .plan.featured { background: var(--lamp); margin-top: -26px; padding-top: 46px; border-radius: 6px 6px 0 0; }
+  .plan.featured .per, .plan.featured .desc { color: oklch(0.36 0.05 120); }
+  @media (hover: hover) and (pointer: fine) {
+    .plan:not(.featured):hover { background: oklch(0.935 0.03 100); }
+    .plan:hover .pick svg { transform: translateX(4px); }
+  }
+  .plan:active .pick svg { transform: translateX(6px); }
+  .share {
+    padding: 20px var(--gutter) 20px clamp(18px, 2vw, 30px);
+    display: grid; align-content: start;
+    color: var(--muted);
+  }
+  .share h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
+  .share .amount { margin-top: 10px; color: var(--ink); font-size: clamp(4rem, 2.6rem + 2.6vw, 5.75rem); line-height: 0.84; }
+  .share .amount span { color: var(--muted); }
+  .share p:not(.amount) { margin-top: 8px; font-size: 0.9375rem; line-height: 1.4; max-width: 28ch; text-wrap: pretty; }
+
+  /* ---------- Scene: street by street ---------- */
+  .scene { position: relative; background: var(--shutter); color: var(--paper); overflow: clip; }
+  .scene-map {
+    position: sticky; top: 0;
+    height: 100vh; height: 100svh;
+    margin-bottom: -100vh; margin-bottom: -100svh;
+    overflow: hidden;
+  }
+  .scene-map svg { display: block; width: 100%; height: 100%; }
+  .steps { position: relative; z-index: 1; }
+  .step {
+    min-height: 80svh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 12svh var(--gutter);
+    max-width: min(54%, 760px);
+  }
+  .step-intro { min-height: 100svh; }
+  .step-intro h2 { font-size: clamp(3rem, 1.4rem + 5.2vw, 6.5rem); }
+  .step-intro p {
+    margin-top: 22px; max-width: 34ch;
+    font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem); line-height: 1.45;
+    color: var(--on-green); text-wrap: pretty;
+  }
+  .street-name { font-size: clamp(3.75rem, 1.4rem + 7.4vw, 9rem); color: var(--paper); }
+  .street-note {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 22px; font-size: 1.125rem; color: var(--on-green);
+  }
+  .street-note::before {
+    content: ""; width: 34px; height: 3.5px; border-radius: 2px; background: var(--lamp); flex: none;
+  }
+  .step-final { min-height: 110svh; }
+  .count {
+    font-size: clamp(7.5rem, 3rem + 19vw, 21rem);
+    line-height: 0.8; color: var(--lamp);
+    font-variant-numeric: tabular-nums;
+  }
+  .count-note {
+    margin-top: 22px; max-width: 22ch;
+    font-stretch: 62%; font-weight: 800; letter-spacing: 0;
+    font-size: clamp(2rem, 1.2rem + 2.2vw, 3.25rem); line-height: 0.96;
+    text-wrap: balance;
+  }
+  .count-link {
+    margin-top: 28px; align-self: flex-start;
+  }
+
+  /* ---------- Membership ---------- */
+  .member {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: var(--paper);
+  }
+  .member-photo {
+    position: relative; overflow: hidden;
+    min-height: 100svh;
+    background: oklch(0.82 0.04 120);
+  }
+  .member-photo img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 44% 42%;
+    transform-origin: 50% 40%;
+  }
+  .member-copy {
+    padding: clamp(80px, 12vh, 140px) var(--gutter) clamp(80px, 12vh, 140px) clamp(40px, 6vw, 112px);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .member-copy h2 { font-size: clamp(3rem, 1.6rem + 4.6vw, 6.5rem); max-width: 7em; }
+  .member-copy > p { margin-top: 24px; max-width: 38ch; font-size: 1.1875rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+  .member-copy > p strong { color: var(--ink); font-weight: 600; }
+  .ledger {
+    margin-top: clamp(40px, 6vh, 64px);
+    display: grid; grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: clamp(20px, 2.4vw, 36px); row-gap: clamp(22px, 3.4vh, 34px);
+  }
+  .ledger > div {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+  .ledger dt { grid-column: 2; grid-row: 1; }
+  .ledger .why { grid-column: 2; grid-row: 2; }
+  .ledger .v {
+    grid-column: 1; grid-row: 1 / span 2;
+    font-stretch: 62%; font-weight: 800; letter-spacing: -0.01em;
+    font-size: clamp(3rem, 2.2rem + 1.8vw, 4.25rem); line-height: 0.86;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .ledger dt { font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
+  .ledger .why { color: var(--muted); max-width: 36ch; line-height: 1.45; margin-top: 2px; }
+
+  /* ---------- Assembly: the wall poster ---------- */
+  .assembly { background: var(--lamp); color: var(--ink); overflow: hidden; }
+  .assembly-inner {
+    padding: clamp(72px, 11vh, 128px) var(--gutter) clamp(72px, 10vh, 120px);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(28px, 4vw, 72px);
+    align-items: end;
+  }
+  .kicker { grid-column: 1 / -1; font-size: 1.25rem; font-weight: 600; margin-bottom: clamp(8px, 2vh, 24px); }
+  .day {
+    grid-column: 1; grid-row: 2 / span 2;
+    font-size: clamp(14rem, 5rem + 30vw, 34rem);
+    line-height: 0.74; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: -0.02em;
+  }
+  .date { grid-column: 2; grid-row: 2; font-size: clamp(3.25rem, 1.4rem + 5.8vw, 8.25rem); }
+  .assembly-side { grid-column: 2; grid-row: 3; padding-top: clamp(18px, 3vh, 32px); }
+  .where {
+    display: flex; align-items: center; gap: 14px;
+    font-stretch: 62%; font-weight: 800; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); line-height: 1;
+  }
+  .assembly-side p.note { margin-top: 18px; max-width: 40ch; font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+  .assembly-side .btn { margin-top: 26px; }
+
+  /* ---------- Footer ---------- */
+  .foot { background: var(--deep); color: var(--on-green); overflow: hidden; }
+  .foot-mark {
+    display: block;
+    padding: clamp(56px, 9vh, 104px) var(--gutter) 0;
+    font-size: clamp(4.5rem, 22vw, 21rem);
+    line-height: 0.8; color: var(--paper); white-space: nowrap;
+  }
+  .foot-line { display: block; height: 4px; margin: clamp(22px, 3vh, 34px) var(--gutter) 0; background: var(--lamp); border-radius: 2px; transform-origin: 0 50%; }
+  .foot-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 24px 40px;
+    padding: 28px var(--gutter) 44px;
+    font-size: 0.9375rem;
+  }
+  .foot-row strong { color: var(--paper); font-weight: 600; }
+  .foot-row ul { display: flex; flex-wrap: wrap; gap: 6px 24px; align-content: start; }
+  .foot-row a { text-decoration: none; color: var(--paper); }
+  .foot-row a:hover { text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 4px; }
+  .foot-row .credits { text-align: end; }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .plan, .pick svg, svg .lit { transition: none; }
+    .result { transition: opacity 200ms ease; }
+  }
+
+  /* ---------- Narrower screens ---------- */
+  @media (max-width: 1100px) {
+    .nav nav { display: none; }
+    .nav .btn { margin-inline-start: auto; }
+    .rail { grid-template-columns: minmax(0, 1fr); }
+    .share { padding: 18px var(--gutter) 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+    .share .amount { margin-top: 0; font-size: 2.5rem; letter-spacing: 0; }
+    .share p { margin-top: 0; max-width: none; }
+    .member { grid-template-columns: minmax(0, 1fr); }
+    .member-photo { min-height: 72svh; }
+    .member-copy { padding-inline: var(--gutter); }
+    .foot-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .foot-row .credits { text-align: start; grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .nav { min-height: 68px; gap: 16px; }
+    .brand { font-size: 1.5rem; }
+    .nav .btn { min-height: 40px; padding-inline: 14px; font-size: 0.875rem; }
+    .hero { min-height: 0; }
+    .hero-body { padding: 96px var(--gutter) 32px; }
+    .hero-title { font-size: clamp(3rem, 0.6rem + 12.4vw, 5.5rem); }
+    .map {
+      position: relative; inset: auto;
+      order: 3;
+      width: calc(100% + var(--gutter) * 2);
+      margin: 26px calc(var(--gutter) * -1) 0;
+      height: min(108vw, 460px);
+      pointer-events: auto;
+    }
+    .map-attr { bottom: 8px; }
+    .map .place.crowded text { display: none; }
+    .check { order: 4; margin-top: 24px; }
+    .plan-line { order: 5; }
+    .result { order: 6; }
+    .fields { grid-template-columns: minmax(0, 1fr) 5.75rem; }
+    .fields .btn { grid-column: 1 / -1; }
+    .notify { grid-template-columns: minmax(0, 1fr); }
+    .rail-plans { grid-template-columns: minmax(0, 1fr); }
+    .plan {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "name price" "note price" "desc desc" "pick pick";
+      padding: 20px var(--gutter);
+    }
+    .plan:first-child { padding-inline-start: var(--gutter); }
+    .plan .note { justify-self: start; margin-top: 4px; }
+    .plan.featured { margin-top: 0; padding-top: 20px; border-radius: 0; }
+    .price { margin-top: 0; flex-direction: column; align-items: flex-end; gap: 2px; }
+    .amount { font-size: 3.75rem; }
+    .plan .desc { margin-top: 8px; }
+    .plan + .plan:not(.featured) { box-shadow: inset 0 1px 0 oklch(0.88 0.02 120); }
+    .share { padding: 18px var(--gutter) 24px; }
+    .step { max-width: none; min-height: 80svh; justify-content: flex-start; padding-top: 14svh; }
+    .step-intro { min-height: 92svh; }
+    .street-name { font-size: clamp(3.5rem, 1rem + 12vw, 5rem); }
+    .count { font-size: clamp(7rem, 1rem + 30vw, 10rem); }
+    .member-photo { min-height: 64svh; }
+    .ledger { column-gap: 16px; }
+    .assembly-inner { grid-template-columns: minmax(0, 1fr); }
+    .day { grid-column: 1; grid-row: auto; font-size: clamp(11rem, 4rem + 40vw, 16rem); }
+    .date { grid-column: 1; grid-row: auto; margin-top: 12px; font-size: clamp(3rem, 1rem + 10vw, 4.5rem); }
+    .assembly-side { grid-column: 1; grid-row: auto; }
+    .foot-row { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="grid" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path vector-effect="non-scaling-stroke" stroke="#4e6b59" stroke-width="0.85" d="M1733 1788L1692 1821M1599 1559L1559 1509M1362 1386L1378 1374M-52 1124L78 1211L112 1236M1738 563L1930 427L1935 422M2172 883L2378 710M884 2334L880 2323L792 2235M2006 1680L1902 1773M1510 1550L1484 1521M1645 1760L1686 1724M1569 1587L1602 1626M1847 1182L1893 1233M1828 1618L1918 1713M2030 1604L1978 1654M1980 1461L1913 1531M1951 1569L1913 1531M2006 1680L2046 1715M1937 1888L1867 1804M1568 1656L1603 1703M1130 1530L1195 1601M1236 1566L1169 1497M1459 1397L1509 1457M1600 1342L1635 1306M1570 1306L1505 1228M1754 1234L1768 1251M2060 1568L2168 1444M1711 2056L1706 2045L1601 1939M1477 1974L1512 2015M378 1129L370 1157M445 1083L412 1173M704 1112L634 1168M994 1363L1002 1361L1014 1349M989 1292L984 1286L943 1211M685 1443L696 1428L798 1314M452 1244L545 1328M1733 698L1629 520M1733 698L1792 655M1960 455L1761 594M1748 726L1818 673M1303 1802L1355 1854L1377 1884L1380 1885M1204 286L1240 268M1178 250L1268 376M1484 870L1425 788M1165 1060L1250 1008M1437 901L1382 820M1549 1057L1505 995M1587 1022L1549 1057M1638 977L1697 932M1622 1028L1757 927M1316 987L1252 913M1736 1278L1663 1338M1299 1062L1135 1160M1443 1150L1394 1089M1776 1328L1703 1389M1197 1319L1280 1290M1224 1391L1314 1328M1361 1289L1438 1225M1479 1191L1516 1161M1405 1442L1362 1386M1362 1386L1314 1328M1329 1249L1253 1159M1262 1239L1238 1171M1329 1249L1404 1183M1450 917L1495 886M1270 1029L1316 987M1359 955L1437 901M1464 1208L1464 1208M1329 1094L1274 1143L1238 1171M1205 1259L1179 1268M1236 778L1322 741M1137 827L1233 773M1537 833L1478 750M1638 977L1595 914M1381 1457L1434 1516M1593 1479L1559 1509M1532 1479L1484 1521M1599 1419L1565 1448M1496 1716L1568 1656M2422 772L2218 942L2169 982L2158 987M1682 1210L1685 1207M1573 681L1513 602M1711 1059L1659 999M1850 1422L1779 1479M2179 1646L2135 1616M1983 1230L1951 1186M2047 1401L1991 1340M1578 2129L1584 2136M1022 612L1022 602L1028 598M932 1971L891 1919M370 1157L455 1188L480 1210M850 1136L786 1186M675 1582L747 1661M720 1402L584 1266M931 1427L992 1368L994 1363M710 1337L760 1282M739 1028L777 1066M913 1155L845 1030M943 1211L989 1186M959 1131L989 1186M936 177L879 150M793 364L765 394M834 133L844 128L848 124L854 111L842 75L841 59L846 51L852 48L862 50L870 63L889 123L889 135L885 143L879 150M2150 689L2144 702L2135 710M1225 595L1268 667M1386 400L1420 385M1128 998L1064 893M644 621L523 469L515 462L502 458M738 154L732 149L712 126L710 128M710 128L699 138M696 393L644 391M1532 1339L1570 1306M517 821L478 791M581 769L517 821M362 1081L417 1045L453 1004M505 924L432 931L374 940L372 939M1496 1368L1451 1313M1593 1479L1565 1448M1867 1804L1708 1614M1740 1431L1703 1389M1959 1368L1926 1397M2012 1503L2120 1404L2123 1398M1786 1575L1823 1536M1866 1500L1905 1539M1883 1486L1920 1520M1291 1631L1362 1568M1222 1693L1210 1687L1201 1686L1190 1689M1263 1743L1295 1714M1831 1834L1899 1914L1904 1922M1795 1864L1733 1788M24 1035L32 1024L57 1013M15 1115L65 1043M786 1186L715 1239M1990 2399L2084 2497M1544 1061L1582 1108M1607 1087L1567 1040M1608 1273L1544 1196M1608 1273L1635 1306M1587 1022L1604 1007M766 956L821 922L870 974L872 979M1093 2254L1109 2236M1912 2194L1797 2310M745 1373L651 1285L603 1227M214 2112L98 2287M762 1583L762 1583M718 1540L634 1457M847 1478L917 1418M624 1041L629 1046M868 1237L904 1196M2642 484L2694 541M2410 411L2405 404M1562 473L1530 437M1500 528L1459 483M1892 2120L1831 2053M1238 1171L1203 1119M1128 998L1165 1060M160 46L148 56L147 59L153 81L164 85L167 89L166 96L160 107L166 124L169 128L182 134L191 144L205 140M2200 663L2397 895M96 1126L179 1184M73 1160L96 1126M1712 789L1712 789M153 46L142 56L140 64L133 69L128 69L119 76L110 88L97 103M2095 870L2095 870M1603 1703L1536 1761M1334 1920L1345 1912M1751 1577L1708 1614M1265 256L1286 245M1246 346L1279 330M558 168L528 141L506 116M236 805L234 798L230 633M537 1081L512 1106L463 1091L465 1077M196 820L198 902M1017 2365L922 2460M2419 1222L2609 1409M2212 1488L2112 1604M2130 1614L2225 1502M2135 1616L2088 1666M2056 1632L2088 1666M1798 2070L1867 2145M1185 1279L1185 1279M563 195L558 184L548 172M2047 1401L2083 1437M1459 1542L1528 1617M1287 1410L1321 1460M1288 1485L1321 1460M1432 1056L1480 1118M1745 1437L1748 1440M1893 1233L1885 1239M1607 1087L1647 1055M1582 1108L1607 1087M1823 1536L1779 1479M1394 1089L1345 1032M1203 1119L1184 1089M1184 1089L1165 1060M2008 1051L1948 1100M1544 957L1587 1022M1624 1731L1560 1787M1733 1788L1700 1742L1686 1724M1438 1225L1479 1191M1570 1306L1600 1342M1637 1873L1698 1829M1386 1366L1451 1313M1605 1706L1622 1729M1795 1864L1870 1954M1692 1821L1645 1760M1798 1226L1799 1223L1847 1182M1383 1369L1386 1366M1601 1939L1597 1944L1545 1988M1608 1273L1682 1210M1785 1122L1790 1118M1451 1313L1485 1283M1809 1301L1849 1351M1823 1536L1864 1581M1671 2186L1671 2186M1359 955L1432 1056M1951 1569L1958 1576M1952 1581L1965 1570M1465 1960L1442 1978M1591 1830L1591 1830M1532 1878L1585 1826M1771 2431L1865 2525M1981 2004L1981 2004M2231 1221L2326 1316M2062 187L2012 109M1910 1131L1847 1182M1579 181L1530 142L1524 129L1518 97L1472 42L1467 35L1458 4L1460 -12M1521 113L1477 154M2572 321L2529 342L2495 353L2531 406M799 516L773 533M920 432L840 487M2267 453L2347 533M2327 586L2310 565M1669 1571L1713 1534M1602 1626L1641 1672M2885 1597L2981 1501M2402 399L2398 393L2429 372M1649 2174L1744 2083M548 172L508 126L506 116L409 -85M2978 2059L3069 1968M2111 1672L2152 1628M1145 644L1200 609M682 869L636 923L524 1050M997 961L1064 893M1494 313L1503 334M1990 1154L2052 1104M1233 773L1303 877M728 56L696 17M1621 450L1621 450M1541 424L1541 424M1474 2176L1474 2176M857 2381L857 2381M1315 1793L1323 1796M1453 1831L1460 1832L1481 1843L1545 1887L1601 1939M1768 1759L1671 1645M1599 1559L1601 1563L1633 1600M1671 1645L1633 1600M1942 1973L1827 2012M2420 1033L2514 1126M1548 1429L1565 1448M859 520L942 459M640 210L675 159L699 138M24 1035L-15 1100M1893 1233L1951 1186M1380 1885L1385 1887L1442 1978M1487 1943L1507 1927M1465 1960L1487 1943M1551 1891L1507 1927M1442 1978L1443 1994L1439 2000M1439 2000L1422 2016M1468 1819L1384 1736M1291 1631L1252 1666M1333 1680L1406 1617M1333 1680L1291 1631M1252 1666L1282 1699M1252 1666L1222 1693M1345 1912L1453 1831M1512 2015L1583 2099M704 1112L736 1088L777 1066M693 1109L693 1109M848 1239L786 1186M798 1314L848 1258M786 1186L704 1112M947 1327L870 1258M947 1327L984 1359L994 1363M978 1121L889 1169L904 1196M845 1030L913 992M913 992L978 1121M1450 917L1505 995M1345 1032L1299 1062M1295 1714L1333 1680M1703 1237L1736 1278M1623 1137L1703 1237M1776 1328L1816 1378M1757 927L1737 901M1910 1131L1858 1060M1801 986L1757 927M1858 1060L1801 986M1573 1593L1573 1593M1768 1759L1831 1834M1733 1788L1768 1759M1692 1821L1698 1829M1702 1834L1751 1901M1984 2217L1976 2210M1951 2234L1959 2242M1976 2210L1892 2120M2104 889L2115 905M2092 864L2118 844L2128 845M2514 2158L2546 2127M2570 2100L2603 2068M2621 2149L2531 2060M2508 2435L2420 2348M1645 1760L1584 1814M1624 1731L1622 1729M1603 1703L1605 1706M1708 1614L1669 1571M1496 1368L1548 1429M1634 1528L1631 1522L1593 1479M1559 1509L1510 1550M2725 111L2717 120M2717 120L2654 170L2571 224L2547 237L2530 242L2512 243L2506 240M78 1211L102 1179M149 1262L177 1280L183 1289M338 1492L325 1467M325 1467L315 1443L317 1438M1382 1813L1295 1714M1333 1680L1384 1736M1195 1601L1252 1666M1505 1860L1528 1837M1587 1018L1587 1018M772 1527L772 1527M694 320L645 318M2008 1051L2052 1104M2715 1288L2715 1288M1003 2266L962 2307M1282 1136L1288 1142L1295 1145L1306 1156L1320 1161M750 1866L901 1745M798 1989L757 1936L692 1860M813 1816L849 1864M888 1915L869 1891M2403 525L2401 527M2398 529L2377 552M1894 452L1842 379M2461 1564L2461 1564M2560 1652L2560 1652M2164 148L2232 293M2201 307L2201 307M2730 1252L2779 1202M605 520L579 540M2448 1913L2398 1863M2866 370L2931 437M2582 2173L2541 2132M2499 2091L2541 2132M2501 2253L2456 2209M1604 2130L1600 2122M879 150L854 172L853 176L855 183L862 189L877 188L936 177L948 172L957 158L961 131L956 81L951 56L942 35M3028 1182L2962 1246M724 821L682 869M724 821L787 751L791 748M1222 1693L1283 1768M1283 1768L1309 1797M1236 1566L1291 1631M2421 1812L2421 1812M728 645L685 672M1213 1286L1213 1286M898 1520L898 1520M1339 1910L1339 1910M645 318L645 302L643 295M644 356L701 356M1282 1699L1295 1714M1382 1813L1443 1828M1517 221L1497 185M2549 1816L2549 1816M1959 2242L2049 2340M2074 1931L2074 1931M2052 1967L2052 1967M1972 1991L1972 1991M1828 2013L1828 2013M1837 2038L1837 2038M975 1470L1031 1520M1099 1572L1074 1558L1031 1520M1931 2452L1931 2452M1830 2365L1830 2365M1733 2273L1733 2273M1637 2180L1637 2180M1200 609L1239 589M1807 274L1807 274M1819 273L1819 273M2005 267L2005 267M2063 283L2063 283M1883 136L1883 136M313 1114L314 1120M313 1114L312 1111L333 1098M179 1184L187 1188M184 1215L172 1210M156 1207L142 1201M2346 118L2346 118M607 1025L575 993M1107 786L1137 827M1635 1306L1703 1237M1600 1342L1564 1378M1890 588L2006 511M1622 1028L1604 1007M1648 868L1697 932M1444 2064L1444 2064M1415 2013L1415 2013M1371 1951L1371 1951M1323 1796L1382 1813M1453 1831L1468 1819M1536 1761L1468 1819M1740 1431L1745 1437M1748 1440L1779 1479M1816 1378L1850 1422M1676 1089L1622 1028M1544 1196L1516 1161M1460 1496L1410 1436M2506 240L2466 162M1969 1446L2036 1387M1920 1520L1922 1521M1926 1449L1926 1449M722 137L682 172M226 1286L226 1286M131 1491L131 1491M2606 1491L2648 1449M2694 541L2749 602M2324 1130L2228 1035M2995 1406L3000 1412M2025 2548L1935 2462M1928 2455L1839 2370M1802 649L1815 641M1815 641L1890 588M2432 764L2422 772M2401 527L2398 529M2196 658L2200 663M2240 633L2236 627M1833 2363L1744 2277M1736 2270L1647 2184M1110 846L1110 846M817 1737L857 1780M57 1013L60 1009L78 1002M96 1126L115 1098M577 445L603 425M831 321L839 313M2858 2102L2929 2033M744 203L751 197M1867 2145L1951 2234M2049 2340L2139 2436M2075 2315L1984 2217M2164 2411L2075 2315M2142 2439L2189 2490L2198 2494L2234 2533M2255 2512L2223 2478L2220 2470L2167 2413M2670 2289L2728 2231M1885 1239L1841 1275M749 1377L745 1373M2730 211L2777 164M1671 1645L1643 1671M1602 1626L1633 1600M1324 2300L1269 2245M1508 1857L1468 1819M1473 1820L1473 1820M2001 1321L2001 1321M1354 207L1354 207M2455 391L2446 395M1972 1320L1909 1374M1156 2304L1156 2304M2139 2436L2142 2439M1017 718L1022 612M1068 1663L969 1581M2233 1606L2293 1664M2403 1851L2403 1851M2504 1790L2504 1790M2254 1900L2254 1900M2238 1882L2238 1882M2118 1942L2118 1942M2105 1921L2105 1921M1245 339L1245 339M1448 2067L1512 2015M2086 1926L1942 1973M1192 121L1192 121M2764 2211L2764 2195M2728 2212L2728 2193M2763 2228L2764 2211M2728 2231L2728 2212M2482 2478L2504 2453M2574 2406L2575 2382M2542 2392L2546 2387M2570 2412L2574 2406M2542 2418L2542 2392M2458 2478L2482 2478M2449 2482L2458 2478M2541 2007L2478 1942M2460 1943L2453 1939M2462 1914L2448 1913M2478 1942L2460 1943M2478 1942L2479 1921L2476 1916M2635 2100L2572 2037M2542 2024L2541 2007M2572 2015L2570 2011M2547 2034L2542 2024M2547 2034L2555 2040L2572 2037M2932 2398L2856 2322M2733 1626L2733 1626M1573 406L1563 413M1700 302L1687 314M2641 2295L2650 2290L2670 2289M2575 2382L2635 2323M2635 2323L2660 2322L2664 2318M2764 2195L2825 2136M2825 2136L2846 2134L2855 2128M2831 2104L2837 2102L2858 2102M2736 1099L2736 1099M2857 2290L2828 2293M2828 2293L2763 2228M2856 2322L2838 2321L2831 2317M2668 2102L2655 2100L2635 2100M2728 2193L2671 2137M2671 2137L2647 2136L2639 2130M2359 2423L2359 2423M1073 1586L1073 1586M987 1549L987 1549M1053 2215L1003 2266M2515 2442L2508 2435M2238 308L2209 318M1645 1760L1624 1731M1296 405L1394 358M1320 1161L1358 1131M2858 2102L2858 2123L2855 2128M2825 2136L2826 2111L2831 2104M2728 2231L2739 2228L2763 2228M2728 2193L2731 2191L2761 2191L2764 2195M1686 1724L1641 1672M1643 1671L1641 1672M2486 2296L2486 2296M2675 980L2675 980M2541 1070L2541 1070M973 397L920 432M2717 1857L2717 1857M585 168L576 175M568 175L572 177M576 175L572 177M2162 698L2150 689M1988 1236L1983 1230M2954 1254L2937 1271M2962 1246L2954 1254M1831 2053L1830 2051M2931 2030L2932 2027M2929 2033L2931 2030M2073 1017L2073 1017M1265 2236L1265 2234M2476 1916L2462 1914M2413 945L2413 945M2448 1913L2450 1935M2450 1935L2453 1939M2159 712L2162 698M2150 689L2139 678M2168 716L2159 712M2052 1104L2098 1067M2114 974L2103 971M2218 942L2267 1002M2129 839L2134 841L2148 856M2168 669L2179 670L2187 666M2178 724L2168 716M2504 2453L2527 2431M2527 2431L2542 2418M2167 2413L2164 2411M1841 1275L1809 1301M1768 1251L1809 1301M1443 1150L1404 1183M1480 1118L1516 1161M1303 877L1359 955M1195 720L1233 773M1635 1306L1663 1338M1280 1290L1262 1239M1280 1290L1343 1268M1361 1289L1329 1249M1314 1328L1361 1289M1663 1338L1584 1402M1768 1251L1736 1278M1798 1226L1768 1251M1479 1191L1443 1150M1480 1118L1443 1150M2046 1715L2074 1739L2084 1742M2056 1632L2006 1680M1978 1654L2006 1680M1906 1624L1956 1675M1786 1575L1828 1618M1828 1618L1803 1643M1765 1595L1786 1575M1779 1479L1713 1534M1703 1389L1626 1450M1110 844L1137 827M1864 1581L1828 1618M1864 1581L1906 1624M2088 1666L2046 1715M2135 1616L2130 1614M2023 1517L2012 1503M2047 1401L1980 1461M1909 1374L1907 1376M1551 1599L1510 1550M1510 1550L1486 1572M1484 1521L1460 1496M1484 1521L1459 1542M1321 1460L1338 1486M1238 1171L1163 1224M1092 1105L1165 1060M1064 893L1102 852M1626 1450L1593 1479M1532 1614L1568 1656M1568 1656L1602 1626M1565 1448L1532 1479M1918 1713L1882 1747M1956 1675L1918 1713M1978 1654L1956 1675M2064 1572L2030 1604M2030 1604L2056 1632M2094 1592L2056 1632M1726 1047L1790 1118M1790 1118L1794 1115M1790 1118L1847 1182M1893 1233L1935 1280M1972 1320L1935 1280M1973 1320L1972 1320M1991 1340L1972 1320M2088 1361L2047 1401M1951 1186L1990 1154M1951 1186L1910 1131M1757 927L1798 897M1737 901L1777 870M1737 901L1686 834M1537 833L1593 795M1593 795L1634 765M1686 834L1634 765M1634 765L1573 681M1513 602L1481 561M1634 765L1677 737M1948 1100L1910 1131M2326 1316L2421 1409M1792 655L1802 649M1629 520L1594 461M1316 987L1359 955M1595 914L1537 833M1484 870L1537 833M1748 726L1733 698M1677 737L1733 698M1604 1007L1638 977M1697 932L1737 901M1570 1306L1608 1273M2059 1009L2008 1051M1809 1301L1776 1328M1736 1278L1776 1328M1907 1376L1850 1422M1633 1600L1669 1571M1669 1571L1634 1528M1641 1672L1603 1703M1708 1614L1671 1645M1991 1340L1959 1368M480 1210L570 1289M2542 2418L2565 2416L2570 2412M2670 2289L2669 2311L2664 2318M2988 1604L2988 1604M2796 1684L2796 1684M1056 366L1056 366M2538 1807L2538 1807M2521 1787L2521 1787M2254 1894L2375 1853M2245 1890L2245 1890M2611 1790L2611 1790M2541 2007L2563 2007L2570 2011M2572 2037L2572 2015M1698 765L1748 726M2926 2421L2926 2421M2937 2432L2937 2432M2482 2478L2480 2500L2474 2507M2445 2511L2446 2487L2449 2482M2575 2382L2554 2382L2546 2387M2635 2323L2636 2300L2641 2295M1434 1516L1459 1542M1516 1161L1582 1108M1544 1061L1480 1118M1549 1057L1544 1061M1437 901L1450 917M1495 886L1484 870M840 487L836 490M230 633L230 626M2827 1716L2827 1716M1262 1239L1205 1259M1181 1282L1181 1282M603 1227L527 1157M391 249L391 249M383 34L383 34M169 123L169 123M457 326L457 326M536 342L536 342M531 354L531 354M514 345L514 345M512 351L512 351M486 343L486 343M480 352L480 352M590 409L590 409M490 376L490 376M527 378L527 378M490 375L490 375M593 377L593 377M571 368L571 368M552 373L552 373M279 302L279 302M279 305L279 305M407 353L407 353M386 357L386 357M554 361L554 361M163 73L163 73M180 169L180 169M184 153L184 153M180 169L180 169M170 178L170 178M186 168L186 168M186 168L186 168M261 282L261 282M431 289L431 289M426 311L426 311M416 323L416 323M422 309L422 309M467 398L467 398M16 60L16 60M23 70L23 70M19 65L19 65M19 65L19 65M206 234L206 234M251 350L251 350M25 135L25 135M1 102L1 102M173 184L173 184M149 86L149 86M149 86L149 86M168 130L168 130M164 124L164 124M96 104L96 104M51 40L51 40M204 143L204 143M180 410L180 410M114 342L114 342M146 305L146 305M218 352L218 352M284 444L284 444M254 374L254 374M257 372L257 372M259 369L259 369M507 410L507 410M504 414L504 414M537 409L537 409M277 446L277 446M189 421L189 421M237 371L237 371M237 371L237 371M150 288L150 288M150 288L150 288M282 450L282 450M412 417L412 417M402 434L402 434M396 454L396 454M139 466L139 466M184 423L184 423M184 425L184 425M175 415L175 415M110 347L110 347M46 401L46 401M401 434L401 434M416 418L416 418M134 458L134 458M700 590L700 590M635 475L635 475M730 558L730 558M737 567L737 567M742 562L742 562M753 537L753 537M734 555L734 555M662 487L662 487M656 486L656 486M648 462L648 462M590 409L590 409M603 433L603 433M583 418L583 418M2992 1403L2995 1406M845 1030L836 1020M2419 1222L2324 1130M2961 1681L2961 1681M2824 1729L2824 1729M2692 1708L2692 1708M30 408L42 416M1002 964L1002 964M1008 840L1008 840M1017 866L1017 866M996 830L996 830M2768 1802L2768 1802M1789 2060L1798 2070M2130 1614L2123 1610M2029 1526L2023 1517M2012 1503L2008 1497M1913 1531L1864 1581M12 1024L24 1035M934 1551L927 1541M927 1541L925 1535M2088 867L2092 864M2686 255L2730 211M542 467L542 467M517 821L514 824L513 833M858 1248L868 1237M870 1258L848 1239M848 1258L858 1248M904 1196L925 1216L933 1216L943 1211M989 1186L1004 1217L1012 1228M777 1066L845 1030M182 637L193 637M1538 1994L1512 2015M1545 1988L1538 1994M1443 1828L1453 1831M1698 1829L1702 1834M568 175L558 168M572 177L584 181M2576 139L2602 165M629 204L640 210M193 637L192 626M182 641L182 637M923 1977L932 1971M932 1971L935 1969M317 1438L314 1431M170 1369L202 1309M2232 293L2238 308M1135 1160L1127 1165M1102 852L1110 844M891 972L891 972M815 1450L807 1441M824 1458L815 1450M349 1076L362 1081M333 1098L362 1081M629 1046L704 1112M181 1296L203 1301M209 1288L210 1286M202 1309L203 1301L207 1292M202 1309L209 1305L221 1283M747 345L747 345M1190 1689L1174 1694"/>
+      <path vector-effect="non-scaling-stroke" stroke="#597965" stroke-width="1.1" d="M1051 2586L859 2398M2179 2019L2085 2116M2464 1177L2652 1365M2088 1361L2123 1398M697 2425L764 2492M1427 2584L1617 2399M2576 139L2567 138L2549 123L2500 44L2445 -49M1472 631L1531 712M874 464L793 364M375 -257L423 -190L463 -141L487 -103L582 28M161 285L106 338M237 487L184 418M138 463L184 418M163 1082L158 1068L155 1013L149 823M-17 878L31 853M371 343L270 296L256 286L46 51L38 40L33 26L28 20M920 432L823 312L818 294L815 256M1092 468L1021 367M2777 164L2872 70M1651 2177L1538 2285L1503 2323L1332 2491M459 2170L645 2361M510 2298L765 2097M162 1896L167 1906L219 1968M252 1876L457 2091M890 1918L464 2250M501 2137L691 1987L944 1791M1212 1363L1074 1450M1138 1409L1060 1285M1519 527L1555 572M1952 1581L1906 1624M882 261L883 267L972 396M1740 1161L1676 1089M332 1424L352 1414M411 1285L452 1244L517 1168L561 1120L575 1109L629 1046M298 1513L222 1554L33 1662L-263 1664M617 1721L492 1840L424 1902L343 1982L279 2041M337 2111L606 1856M1243 1855L1307 1941M2692 445L2871 268L2875 262M1580 36L1624 83M1236 1860L1041 1692M-219 1454L-137 1386L31 1131M561 105L688 3L754 -46M2059 -148L2116 -58L2193 39M1934 100L2116 -58M1240 196L1286 245M1573 325L1517 221M1092 468L1045 502M192 626L190 553M819 1008L815 1005M2132 1115L2129 1110M1839 953L1801 986M1104 1541L1113 1541L1120 1538L1249 1430M1584 1402L1548 1429M1307 1507L1381 1457M1060 1285L999 1322M1163 1224L1060 1285M1415 795L1354 711M1881 918L1839 953M1880 761L1750 833M2203 1055L2158 987L2114 974M2148 856L2172 883L2218 942M2345 938L2296 877L2178 724M2139 678L2103 635L1879 353M1780 874L1909 800M989 968L969 945L956 934M2061 1173L2168 1283M583 2469L590 2461L597 2458L645 2442M1959 140L1951 114L1934 100L1925 99M-179 2513L55 2434M9 2294L21 2291L28 2286L34 2279L37 2268L30 2252L18 2242L2 2239L-8 2239L-18 2244M26 2247L174 2024L208 2000M53 2427L22 2341L9 2294M306 2481L207 2400L200 2393L195 2386M1915 8L1874 16L1863 25L1858 60M1925 99L1925 92L1923 82M345 2308L330 2249L382 2166M441 389L445 370M2277 1176L2177 1077M2084 1742L2102 1757L2180 1834M1648 1887L1536 1761M1104 1541L1102 1504L1093 1482M1079 684L1028 598M1165 492L1107 482L1097 476L1092 468M1087 562L1130 539M1563 413L1494 462M330 2249L326 2243L314 2232L158 2047M2081 76L2047 3M443 469L448 477L695 789L724 821M649 1181L606 1230L536 1343M516 1063L883 1387M483 1031L508 1054M504 1394L492 1381L377 1324L371 1319L352 1287L335 1275L304 1260L243 1241L184 1215M995 1290L985 1293L979 1297L815 1450M298 1513L304 1524L356 1580M454 1687L495 1733M675 1582L535 1434L504 1394M857 1780L947 1878L990 1927M454 1687L441 1615L441 1602L379 1472M379 1472L356 1421M25 1488L97 1400L177 1295L183 1289M441 1609L511 1550L627 1463L664 1427M220 1806L283 1752L441 1609M239 1703L206 1736M66 1536L60 1550L61 1737M899 1519L889 1514L824 1458M636 923L688 979L730 1018M1203 378L1208 390L1209 400L1206 409L1197 418L1185 424L1126 424L1110 428L1102 435L1095 446L1092 468M968 21L986 68L992 118L990 141L974 214M928 229L882 261M2549 480L2538 487L2447 561M683 2324L741 2276M2872 70L2846 44M2618 -52L2617 -22L2620 -5L2626 10L2639 25L2732 118M1639 422L1646 423L1726 356M1941 157L2007 259M1354 711L1472 631M1203 378L1246 346M682 448L699 382L702 352L701 342L690 305L689 292L702 232L728 168L733 159L738 154M802 -13L760 31L585 168M569 160L561 105M399 21L225 152M237 487L186 536M370 459L288 559M399 882L477 736L519 706M564 349L550 361L533 364L507 364L460 359L441 362L418 362L412 361L371 343M584 181L629 204M589 362L594 356L603 355L644 356M644 391L633 392L628 395M1307 1507L1236 1566M591 658L764 538M513 833L507 913L502 943L494 957L453 1004M474 926L440 881M483 1031L651 837M647 1027L672 996L841 811M163 1082L245 1109L296 1129M203 1095L198 902M201 1023L349 1076M643 1748L790 1626L843 1579L902 1532M969 1581L934 1551M918 1634L784 1772L722 1833L647 1901L604 1949M2144 1420L2023 1517M1642 1901L1652 1890M1202 950L1128 998M1738 563L1680 605M1713 1932L1902 1773M605 8L606 -19L604 -30L598 -47L590 -58L571 -79L544 -117L531 -143L524 -167M420 257L409 257L396 255L326 226L277 195L256 179L225 152M145 8L186 103L206 141M841 811L903 763M847 672L837 667L653 473L648 469L636 464M1310 438L1380 539M26 412L24 394M-2 115L161 285M210 1561L434 1783M142 1201L120 1191L-15 1100M42 416L128 462L133 464L138 463M186 536L139 537M2932 2398L2837 2492M1065 2007L1061 2001L1012 1873L941 1794L903 1747L793 1624M-126 2063L58 2063L120 2103M192 1814L-271 1815M-162 1739L61 1737M206 1736L209 1796M216 1853L213 1849L209 1836L203 1825M66 1536L42 1508M2438 861L2240 633M2389 498L2262 371M1931 165L1880 142L1744 74L1691 56L1658 48L1580 36M1726 356L1975 709M1459 251L1517 221M1567 411L1588 451M1265 173L1240 196M2952 1287L3031 1366M2665 1727L2552 1615L2478 1539M1717 2L1858 60L1916 81L1923 82M1564 -194L1592 -218L1602 -224L1615 -223L1639 -214L1662 -210L1672 -187L1684 -175L1728 -50L1755 -9L1789 32M2459 161L2442 120L2389 4M2442 120L2520 76L2626 10M2680 66L2576 139M1791 413L1879 353M1755 307L1676 369L1630 411L1622 423M2329 12L2323 15L2247 27M1915 8L1915 -1M2549 123L2466 162M184 418L106 338M247 362L441 389M15 338L-159 394M636 464L665 542L791 748M57 1013L24 942L4 903L-17 878M1335 2305L1619 2588L1853 2825M-163 1586L-68 1584L60 1585M738 154L739 182L756 254L743 342L742 354L743 361L767 398L836 490M145 8L148 11L156 7M1334 1920L1227 2001M1296 323L1341 302M643 295L636 290L608 278L599 271L587 258L570 230L563 195M230 626L227 624L219 610L198 562L190 553M3000 1412L3087 1498M1807 2029L1800 2020M2672 1772L2677 1774L2690 1785L2744 1839M1816 2064L1880 2132M951 765L957 763L1013 724M546 197L524 219L513 236M2187 666L2484 420M1883 1486L1955 1429M156 7L172 -1M1028 598L1035 589L1087 562M1685 1207L1740 1161M1897 1028L2005 933M416 -92L429 -83L560 98M1074 800L1110 844M2891 1224L2997 1116M2023 1517L1965 1570M497 267L445 370M209 1796L220 1806L203 1825L192 1814M208 2000L231 1983M219 1968L286 1912M214 1996L214 1990L212 1985L208 1982L201 1982M219 1968L201 1982L193 1986L163 1994L-169 1991M225 152L219 158M605 8L718 -65L731 -77L737 -88L742 -101L752 -156M560 98L560 77L563 59L568 46L582 28L605 8M842 -55L809 44L797 68M1578 2129L1769 2065M2168 1283L2088 1361M2196 1256L2090 1149M1608 382L1573 325M55 2434L195 2386M464 2250L455 2259L306 2481M2446 395L2427 401L2404 415L2355 466M282 446L370 459M765 394L734 427M734 427L695 461M443 469L370 459M1680 605L1614 652M1785 2023L1765 2033M1480 2133L1469 2137M1352 2205L1406 2187M657 2438L697 2425M326 2339L336 2341L477 2435M37 2268L47 2268L98 2287M512 2420L345 2308M2924 312L2694 541M2827 215L2821 218L2565 469L2559 475L2549 480M644 356L644 391M358 1831L283 1752L239 1703M-20 497L28 730M2063 1016L2037 977M2063 1016L2092 994L2100 982L2115 905M1981 1241L1976 1245M2177 1077L2488 820M2843 1175L2937 1271M1810 2017L1800 2020M2656 988L2843 1175M1380 539L1421 597M534 2018L424 1902M42 1508L25 1488M741 2276L763 2259M898 2147L947 2107M2751 1832L2701 1781L2692 1763M2611 718L2447 561M2611 718L2704 641M2802 556L2993 380M2704 641L2802 556M1406 2187L1483 2160M2086 1926L1989 1836M2275 2307L2371 2212M2359 1475L2450 1567M1765 2033L1749 2044L1480 2133M1601 1939L1634 1908M1299 1062L1353 1122M1959 140L1941 157M2007 259L2033 298M1682 485L1639 422M2007 259L2076 209M859 2398L840 2377M1532 1614L1599 1559M441 389L549 401L575 408L603 425L618 440L636 464M1013 724L1079 684M1013 724L1046 764M1048 2396L762 2682M1879 1945L1819 2005M2164 497L2194 527M1503 993L1432 1056M2164 497L2139 518L2057 575M1404 1183L1438 1225M2090 1149L2132 1115M2570 2011L2655 1927M2370 2022L2446 2096L2466 2118M2595 1798L2672 1772M2180 1834L2235 1892M1941 157L1931 165M2194 527L2196 520M2220 344L2204 325L2129 171M2327 659L2561 892M2129 171L2164 148M1500 334L1488 333L1469 329L1443 317L1426 305L1420 298L1403 271M1420 385L1501 345M2866 2519L2961 2425M817 2356L625 2420M817 2356L741 2276M2035 2547L2142 2439M1494 462L1459 483L1380 539M1494 462L1530 501M1310 438L1218 482L1204 487L1165 492M1045 502L917 596M1531 712L1593 795M1990 1154L2026 1203M1240 196L1200 229M1045 502L1145 644L1190 712M1382 820L1303 877M1079 684L1145 644M928 229L951 223M1055 1046L1040 1019L1022 1000M2098 1067L2063 1016M764 103L728 56M1352 213L1286 245M1403 271L1341 302M2262 371L2244 360M1639 2188L1925 2465M1639 422L1633 415M764 2492L859 2398M828 2366L817 2356M2689 1757L2679 1740M2659 1767L2672 1772M1394 1089L1353 1122M2668 785L2611 718M2162 698L2168 669M1925 99L1918 101L1884 120L1869 122L1854 117L1806 90L1774 65L1740 32L1717 2M1923 82L1915 8M1001 1257L1003 1242L1012 1228M1206 1886L1236 1860M2398 1863L2540 1816M209 1796L192 1814M1717 2L1688 -45L1660 -102M1100 2261L1093 2254M495 1733L647 1901M2942 513L3107 681L3298 870L3413 988M1412 2025L1422 2016M149 823L143 826L31 853M2473 246L2455 210L2450 194L2451 183L2459 161M1236 1566L1195 1601L1154 1640L1143 1647M2747 1269L2560 1082M1130 539L1160 522L1165 509L1165 492M1403 271L1392 255L1352 213M2771 79L2772 84L2789 101M2789 101L2810 124L2816 125M2846 44L2827 25M1475 2149L1483 2160M2228 360L2225 350M2450 1567L2617 1734M715 1239L647 1288L598 1335L574 1362M836 1020L833 1019M730 1018L739 1028M1049 1409L1014 1349M1084 1468L1074 1450M1030 1162L1002 1064L1001 1049L1002 1038M352 1414L386 1402L434 1372L447 1359M1761 594L1698 639M2463 1739L2370 1832M3056 1154L3036 1154L2950 1067M1984 2217L1972 2230M1972 2230L2063 2327M2937 1271L2571 1633M2856 972L2763 882L2668 785M697 2425L714 2419M2085 2116L1984 2217M1959 2242L1709 2493M2732 118L2751 137M1555 572L1629 520M1897 1028L1948 1100M1842 19L1823 2L1815 -8M2337 30L2364 22L2382 11M2193 39L2238 98M2341 -3L2329 12M2193 39L2146 52L2081 76M1362 1568L1307 1507M1584 1402L1626 1450M1975 709L2034 788M1074 1450L1049 1409M1676 1089L1621 1134M1975 709L2103 635M1738 563L1682 485M2033 298L2078 370M1466 1259L1485 1283M1580 36L1526 30M1880 761L1975 709M1212 1363L1163 1224L1055 1046M2129 839L2159 712M1728 196L1833 118M2224 2357L2135 2270M1819 2005L1811 2009L1795 2011L1784 2008M183 1289L228 1283L243 1286L272 1302L311 1350L352 1414M198 902L152 904M28 730L-15 731M1651 2177L1604 2130M2235 1892L2098 1939M2381 1843L2235 1892M2272 1928L2370 2022M2521 1797L2381 1843M2370 1832L2229 1692L2179 1646M2602 1770L2521 1797M2845 1925L2751 1832M62 1902L58 2063M-4 1351L210 1561M2031 1983L2115 1956M2098 1939L2063 1952M2652 1365L2747 1458M1021 367L931 239L928 229M836 490L1013 724M1354 711L1320 662M2274 1550L2370 1645M2329 12L2327 19L2328 24L2331 27L2337 30M2993 380L2875 262M828 1016L819 1008M1630 411L1608 382M2909 1660L2785 1701M2007 259L1986 264L1938 264L1842 271L1823 271L1805 266M2630 1761L2602 1770M2619 1750L2510 1786M2623 1740L2639 1751M2639 1751L2646 1755M1980 1461L1955 1429M2370 1832L2222 1879M2090 1149L2061 1173M1971 285L1984 284L1997 285L2033 298M816 2059L892 2152M139 537L138 463M237 487L288 559M282 446L237 487M2447 561L2327 659M2447 561L2389 498M2104 409L2146 475L2164 497M2319 858L2370 917M2301 834L2319 858M1341 302L1494 462M1286 245L1341 302M1352 213L1292 150M1765 2033L1775 2042M1800 2020L1785 2023M1759 1981L1706 1924M1265 2205L1259 2195L1080 2024L1065 2007M2749 2022L3031 2304M1714 338L1726 356M1694 308L1714 338M1633 415L1630 411M1971 285L2007 259M1837 304L1805 266M1805 266L1776 233M1837 304L1890 293L1965 286M2225 350L2220 344M960 2308L971 2318M2185 1460L2263 1379M2291 1352L2196 1256M328 2498L306 2481M2391 1854L2381 1843M2381 1843L2371 1833M2949 1660L2959 1670M2937 1650L2949 1660M2749 1645L2561 1456M2818 1717L2797 1697M306 2481L284 2513M916 1520L1049 1409M1322 2101L1412 2025M1084 1468L1077 1474L1007 1544M1892 2120L1991 2022M2932 2027L2939 2020M625 2420L643 2440M-35 1417L25 1488M2937 2210L2839 2309M3026 2122L2937 2210M2839 2309L2652 2493M2558 2211L2837 2492M1263 2206L1100 2261M1813 2046L1807 2029M2063 2327L2087 2354M2371 2212L2466 2118M2155 2426L2167 2413M2155 2426L2244 2523M1121 2282L1352 2205M840 2377L982 2329M840 2377L828 2366M625 2420L593 2431L573 2434M960 2308L817 2356M434 1783L604 1949M1093 1482L1084 1468M1003 986L994 975M1008 1004L1007 995L1003 986M1002 1038L1005 1023M1012 1228L1025 1212L1033 1194L1033 1181L1030 1162M1783 284L1755 307M1893 195L1805 266M477 2435L503 2450M612 2403L625 2420M1161 1925L1198 1893M763 2259L843 2192M1005 1023L1008 1004M995 1290L1001 1257M2076 209L2129 171M1682 485L1791 413M612 2403L645 2361M1805 266L1783 284M2034 99L2012 109L1959 140M2247 27L2193 39M1111 2272L1100 2261M3031 2304L3024 2308L3014 2317L2980 2351M1800 2020L1784 2008M2950 1067L2856 972M3036 791L2944 881M2856 972L2838 994L2766 1065L2729 1097L2677 1155L2421 1409L2391 1436M1879 353L1837 304M1879 353L1971 285M2244 360L2225 350M975 225L990 266L1018 296L1034 319M1758 249L1700 302M1880 142L1827 185L1758 249M1758 249L1758 256L1769 295M1931 165L1893 195M2646 1755L2659 1767M1273 1827L1303 1802M247 362L249 371L282 446M161 285L224 348L232 354L247 362M225 152L203 117L165 33L156 7M29 14L46 -15L55 -24L73 -33L93 -35M106 338L39 401M190 553L186 536M286 562L240 619L233 625L230 626M453 1004L483 1031M682 869L581 769M581 769L519 706M2792 1692L2749 1645M2593 342L2686 255M2777 164L2751 137M797 68L770 96L761 107L753 122L744 146L738 154M1315 1793L1336 1774M1303 1802L1307 1799M1459 1674L1362 1568M1384 1736L1342 1769M247 362L253 354L254 347L277 300M279 2356L326 2339L339 2326L344 2317L345 2308M184 418L237 369L247 362M3014 2096L2939 2020M1108 1619L1110 1610M2939 2020L2845 1925M2965 1676L3030 1743M2744 1839L2838 1933M2794 1504L2842 1552M2885 1597L2937 1650M442 380L423 377L387 359L371 343M440 881L473 847M144 1103L163 1082M53 2427L-183 2506M2129 171L2125 164M2081 76L2034 99M2872 70L2934 8M1469 2137L1385 2165M1002 534L920 432M645 318L644 356M219 158L240 179L292 217L315 231L348 247L409 271M206 141L219 158M133 -14L145 8M1517 221L1575 188L1586 178L1624 83M892 2152L898 2147M533 2423L518 2422L512 2420M98 2287L108 2293L272 2353M239 1703L288 1654L411 1538M239 1703L144 1598L90 1542L83 1538L71 1538L66 1536M2226 2730L1937 2452M1385 2165L1263 2206M2180 331L2053 277M102 2573L55 2434M-18 2244L-26 2256L-27 2265L-26 2276L-22 2283L-8 2293L9 2294M1391 427L1328 463M1584 2136L1639 2188M310 1135L370 1157M370 1157L351 1223L347 1230M975 1470L883 1387M2057 575L1849 717M1099 1572L1094 1584L1093 1595M139 537L142 634M1307 1799L1315 1793M1459 1674L1384 1736M1496 1716L1459 1674M1536 1761L1496 1716M1599 1559L1634 1528M1634 1528L1670 1497M1902 1773L1969 1857M1745 1437L1673 1498M1816 1378L1745 1437M1849 1351L1816 1378M1868 1335L1849 1351M1883 1323L1868 1335M1935 1280L1883 1323M1976 1245L1935 1280M1994 1231L1988 1236M2026 1203L1994 1231M2061 1173L2026 1203M2129 1110L2098 1067M2005 933L1952 860M2005 933L2083 867L2088 867M1952 860L1909 800M1909 800L1880 761M2034 788L2088 867M2034 788L2030 795L1952 860M2196 520L2199 501M2199 501L2206 472M2206 472L2225 383L2228 360M2220 344L2198 338M2125 164L2081 76M2164 148L2215 113M2215 113L2222 108M2222 108L2230 103M2230 103L2238 98M2238 98L2288 59L2337 30M2389 4L2397 -8M2382 11L2389 4M1711 1059L1676 1089M1726 1047L1711 1059M1621 1134L1544 1196M1508 1225L1466 1259M1485 1283L1532 1339M1532 1339L1564 1378M1564 1378L1584 1402M1548 1429L1509 1457M1509 1457L1460 1496M1434 1516L1362 1568M1307 1507L1288 1485L1249 1430M1249 1430L1224 1391L1212 1363M1976 1245L2088 1361M768 710L738 740L695 789M2466 162L2459 161M2679 1740L2665 1727M1109 2236L1198 2137M947 2107L1065 2007M947 2107L873 2016L833 1962L791 1911L722 1833L570 1670M2644 1279L2605 1318M2701 1223L2644 1279M2747 1458L2794 1504M2874 1586L2885 1597M1022 1000L1015 993L1003 986M2135 2270L2129 2263M-15 493L-1 478L9 462L18 440L26 412M39 401L31 400L24 394M1034 319L1040 331M2037 977L2016 949M2540 1816L2595 1798M2959 1670L3101 1622M356 1421L352 1414M309 1507L298 1513M536 1343L504 1394L476 1420L459 1431L386 1469L309 1507M2934 8L2950 -8M1104 1541L1099 1572M1617 2399L1867 2145M2242 1899L2253 1910M1495 886L1544 957M747 1661L817 1737M2521 1797L2540 1816M1483 2160L1578 2129M982 2329L1121 2282M1100 2261L960 2308M372 939L372 934L399 882M1110 844L1202 950M1336 1774L1342 1769M2875 262L2777 164M1880 2132L1972 2230M1880 2132L1892 2120M1867 2145L1880 2132M1972 2230L1959 2242M2167 2413L2275 2307M2142 2439L2155 2426M2463 1739L2510 1786M2558 1834L2655 1927M55 2434L54 2431M54 2431L53 2427M807 1441L749 1377M751 197L767 167L774 157L786 146L803 139L834 133M763 2259L676 2167M676 2167L566 2053L534 2018M2115 905L2128 845M2078 370L2104 409M996 1554L931 1620M39 401L30 408M24 394L-27 121M231 1983L382 2166M1320 662L1312 653M2838 1933L2932 2027M2692 1763L2714 1751M2842 1552L2874 1586M1907 1376L1868 1335M1726 803L1686 834M1849 717L1726 803M440 881L416 850M1530 501L1541 507M409 271L418 273L426 269M156 7L147 -10L139 -20M1040 331L1053 365L1058 375L1075 388L1088 393L1100 394L1111 392L1177 370L1192 372L1203 378M1784 2053L1789 2060M714 2419L840 2377M643 2440L645 2442M418 2203L571 2361M382 2166L418 2203M459 2170L501 2137M418 2203L459 2170M2063 1952L2077 1953L2103 1944M247 2345L249 2352L245 2360L192 2379M1775 2063L1789 2060M2655 1927L2744 1839M2115 1956L2253 1910M2253 1910L2272 1928M2235 1892L2242 1899M2932 2027L3026 2122M1965 286L1971 285M2194 527L2327 659M1065 2007L1161 1925M2510 1786L2521 1797M2510 1786L2370 1832M2222 1879L2105 1918L2086 1926M2937 1271L2952 1287M1988 1236L1984 1239M1984 1239L1981 1241M3054 2517L2961 2425M2547 2034L2570 2011M2466 2118L2547 2034M1952 860L1886 917L1881 918M2714 1751L2805 1721M2785 1701L2699 1731M61 1737L62 1902M61 1737L206 1736M651 837L695 789M2980 2351L2932 2398M2961 2425L2947 2411M2961 2425L3056 2330M645 2442L657 2438M2843 1742L2825 1724M1608 382L1573 406M1687 314L1608 382M2103 1944L2242 1899M2272 1928L2179 2019M1046 764L1059 780M553 192L563 182L568 175M568 175L569 169M1784 2008L1775 1999M1775 1999L1759 1981M1827 2012L1810 2017M1816 2064L1814 2053M1789 2052L1800 2060M1800 2060L1816 2064M1789 2060L1800 2060M1769 2065L1775 2063M2957 1644L2937 1650M2818 1717L2892 1693M2892 1693L2959 1670M2699 1731L2677 1737M1904 1922L1879 1945M2398 1863L2394 1859M2394 1859L2391 1854M2053 277L2028 267L2016 264L2007 259M2198 338L2180 331M2959 1670L2965 1676M2797 1697L2792 1692M2825 1724L2818 1717M2371 1833L2370 1832M2937 1650L2909 1660M2177 1077L2132 1115M2560 1082L2465 988M3077 1598L2938 1457M2617 1734L2623 1740M2135 710L2034 788M1801 986L1726 1047M2088 867L2104 889M1093 2254L947 2107M1814 2053L1813 2046M571 2361L612 2403M1252 913L1202 950M1460 1496L1434 1516M1202 950L1250 1008M1250 1008L1299 1062M1353 1122L1358 1131L1404 1183M1438 1225L1466 1259M1626 1450L1670 1497M1713 1534L1751 1577M1751 1577L1803 1643M1803 1643L1882 1747M1882 1747L1902 1773M2123 1610L2112 1604M2112 1604L2064 1572M2064 1572L2060 1568M2060 1568L2029 1526M2008 1497L1980 1461M1955 1429L1933 1404M1933 1404L1926 1397M1926 1397L1907 1376M1459 1674L1528 1617M1528 1617L1532 1614M1243 1855L1273 1827M1236 1860L1243 1855M1198 1893L1206 1886M1128 998L1055 1046M1883 1323L1841 1275M1841 1275L1798 1226M1798 1226L1740 1161M1740 1161L1785 1122M2225 1502L2274 1550M2212 1488L2225 1502M2185 1460L2212 1488M2144 1420L2185 1460M2123 1398L2144 1420M1794 1115L1858 1060M1686 834L1648 868M1593 795L1648 868M1573 681L1531 712M1513 602L1555 572M1443 594L1472 631M1472 631L1513 602M1555 572L1614 652M1614 652L1573 681M1614 652L1677 737M1677 737L1698 765M1698 765L1726 803M1726 803L1750 833M1750 833L1780 874M1780 874L1798 897M1798 897L1839 953M1858 1060L1897 1028M1839 953L1897 1028M1948 1100L1990 1154M2372 1269L2277 1176M2370 1083L2464 1177M1880 761L1849 717M1849 717L1818 673M1818 673L1802 649M1802 649L1761 594M1761 594L1738 563M1629 520L1682 485M1531 712L1478 750M1478 750L1425 788M1415 795L1382 820M1425 788L1415 795M1303 877L1252 913M1648 868L1595 914M1595 914L1544 957M1544 957L1503 993M1432 1056L1394 1089M1496 1368L1532 1339M1410 1436L1496 1368M1405 1442L1410 1436M1670 1497L1676 1500L1713 1534M1823 1536L1866 1500M1866 1500L1883 1486M2253 1910L2398 1863M2623 1740L2624 1744L2619 1750M2692 1763L2689 1757M2672 1772L2692 1763M903 763L919 758L951 765M272 2353L279 2356M1573 325L1530 331L1507 338M2805 1721L2818 1717M1500 334L1495 339L1497 343L1501 345M951 223L972 219M974 214L972 219M972 219L975 225M1652 1890L1648 1887M1381 1457L1405 1442M1544 1196L1508 1225M1292 150L1265 173M973 397L1045 502M972 396L973 397M519 706L524 703M524 703L591 658M288 559L286 562M142 634L149 823M1726 356L1753 336L1773 326L1801 315L1837 304M3081 1602L2957 1644M2938 1457L2845 1368L2747 1269M3034 420L2993 380M2561 1456L2372 1269M1009 1726L1108 1619M944 1791L1009 1726M1174 1694L981 1846M981 1846L890 1918M405 1632L454 1687M367 1590L405 1632M356 1580L367 1590M935 1969L1024 1902M765 2097L865 2022M881 2010L923 1977M865 2022L881 2010M1925 2465L2022 2559M793 1624L727 1550M2249 722L2204 758M1781 2046L1789 2052M1781 2046L1784 2053M1775 2042L1781 2046M42 1508L-37 1509M833 1019L828 1016M2936 1836L2843 1742M2655 1927L2749 2022M2466 2118L2558 2211M1227 2001L1131 2073M2370 1645L2463 1739M2944 881L2874 951L2856 972M2591 521L2692 445M2501 436L2583 354L2593 342M815 1005L736 926L682 869M409 271L422 281L446 290M2686 255L2942 513M2465 988L2383 906M2279 992L2370 1083M2561 892L2656 988M2540 1816L2558 1834M1937 2452L1651 2177M1142 2302L1048 2396M756 2105L843 2192M663 2010L709 2059M1624 83L1704 169L1731 201L1758 249M645 2361L683 2324M457 2091L683 2324M457 2091L385 2159L382 2166M604 1949L541 2012L457 2091M843 2192L892 2152M843 2192L960 2308M604 1949L663 2010M30 408L26 412M1634 1908L1642 1901M2939 2020L3030 1929M3030 1929L2936 1836M219 1968L231 1983M192 2379L53 2427M195 2386L192 2379M195 2386L279 2356M994 975L989 968M2506 1696L2463 1739M709 2059L756 2105M1507 338L1505 335L1500 334M1501 345L1506 343L1507 338M-92 919L12 1024M1706 1924L1682 1899L1652 1890M2128 845L2129 839M2168 669L2194 527M2638 206L2686 255M2327 659L2249 722M738 740L644 621M502 458L443 469M1014 1349L999 1322L996 1312L995 1290M815 1450L763 1500M2087 2354L2155 2426M424 1902L358 1831M553 192L546 197M569 169L569 160M513 236L497 267M216 1994L220 1985L219 1968M797 68L802 -13M561 105L560 98M931 1620L918 1634M2016 949L2005 933M2488 820L2611 718M629 1046L635 1039"/>
+      <path vector-effect="non-scaling-stroke" stroke="#71937d" stroke-width="1.7" d="M2749 1645L2700 1693M2086 1926L2144 1870M2549 480L2557 486L2684 615L2704 641L2731 669M1904 1922L1909 1936L1913 1942M2263 1379L2291 1352M1019 835L935 938L901 966L862 992M806 1010L730 1018M801 1532L778 1534L757 1540M2381 153L2402 185L2415 216L2418 233L2414 264M790 1519L801 1532M1480 2133L1474 2125L1448 2067M2778 111L2778 102L2773 94L2765 91L2758 92M1686 369L1633 415M2259 346L2220 344M999 849L987 821M872 979L842 995L815 1005M1063 785L1069 793M890 985L938 947L1040 826M1040 826L1069 793M2049 297L2168 349M1639 422L1692 376M999 849L1000 869L998 879L991 893M956 934L944 947M1033 850L1074 800M858 659L847 672M890 688L868 673L863 672L847 672M235 1173L322 1216L347 1230M0 769L87 998M682 448L628 395M763 1500L770 1513L772 1520L768 1529L757 1540M727 1550L675 1582M1991 2022L2031 1983M3031 1366L2980 1416M2751 137L2778 111M223 1167L172 1196L115 1234L57 1280L-11 1344M-4 1351L64 1288L125 1240L172 1210M1048 2396L1145 2494M2558 1834L2503 1889M1876 2015L1957 1989M420 257L416 248M890 688L872 663L853 645M1103 755L1090 760L1059 780M1020 822L1011 829L1005 830L998 829L987 821M951 765L895 695M987 821L974 798L951 765M944 947L921 957L897 961L872 979M819 1019L833 1019M-4 69L9 59L18 49L25 34L29 14M1692 376L1734 341L1757 325L1816 302L1851 294L1908 285M2052 286L2030 276L2008 268L1984 267L1942 270L1850 283L1810 292L1783 302L1756 315L1731 332L1686 369M2473 246L2457 229M2388 133L2284 -44L2230 -139L2184 -217L2155 -259L2128 -295L2081 -351L1979 -459L1935 -510L1868 -598L1807 -691L1763 -770L1749 -802L1716 -910L1703 -966M1190 712L1195 720M1190 712L1103 755M2473 246L2455 243L2443 245L2427 253L2414 264M2168 349L2189 355L2228 360M2521 274L2492 256M399 21L345 -90M2656 988L2816 830M2239 1354L2263 1379M2388 1448L2382 1460L2377 1466L2368 1471M2037 316L2083 388L2104 409M1943 281L1990 288L2001 291L2027 304L2037 316M503 2450L492 2448L475 2449L156 2555M2732 118L2700 148L2640 194L2552 248M2717 148L2725 143L2741 141L2751 137M918 1634L1015 1720L1045 1750M1395 2176L1406 2187M2364 317L2338 328L2264 346M2444 308L2460 291L2470 272L2474 256L2473 246M1813 2046L1873 2016M2843 1175L2950 1067M1753 2056L1784 2053M2478 1539L2433 1494M2378 1438L2329 1390M2420 1033L2370 1083M2561 1456L2652 1365M2378 1438L2360 1448L2356 1452L2351 1466M358 1831L303 1856L252 1876M2744 1839L2751 1832M2692 445L2618 367M1406 2187L1429 2210M223 1167L235 1173M235 1173L310 1135L376 1107L445 1083M2757 695L2853 793M2945 701L2850 605M2757 695L2705 748M2084 1742L2038 1787M2275 2116L2181 2210M2181 2210L2275 2307M2275 2116L2227 2068M1475 2149L1456 2156M1074 800L1088 777M991 893L969 919M1020 822L1005 841M1088 777L1108 765L1145 745L1195 720M1063 785L1019 835M1111 2272L1395 2176M1227 2001L1322 2101M763 1500L790 1519M1845 2046L1972 2003M2878 1706L2915 1670M1917 1908L1904 1922M2370 2022L2309 2083M1988 1838L1969 1857M2180 1834L2323 1692M1240 2400L1171 2331M1145 2494L1201 2439M1240 2400L1429 2210M570 1670L522 1710M2852 2505L2947 2411M1556 494L1639 422M1443 594L1519 527M1428 606L1443 594M1332 2491L1278 2437M1521 2302L1617 2399M905 983L926 966L944 947M635 2431L612 2439M2665 1727L2639 1751M2806 1778L2843 1742M2944 881L3040 977M2417 317L2444 308M2668 785L2561 892M2853 793L2945 701M2414 264L2397 291M1069 793L1088 777M573 2434L561 2426L547 2422L533 2423L522 2427L510 2438L505 2445L502 2458L502 2467M1039 2296L1111 2272M1688 -964L1715 -819L1737 -742L1767 -662L1817 -561L1859 -494L1894 -442L1922 -406L1974 -347L2038 -286L2179 -157L2207 -125L2234 -89L2288 -3L2325 66L2360 122M87 998L117 1069L127 1085L144 1103M495 1733L434 1783M1421 597L1412 603L1363 630L1258 679M1873 2016L1807 2029M1059 780L1020 822M791 748L841 811M2225 350L2188 343L2171 338L2052 286M2450 1567L2478 1539M2344 1480L2274 1550M635 1039L647 1027M647 1027L577 1038L508 1054M635 1039L722 1029M689 1022L647 1027M739 1028L819 1019M296 1129L310 1135M296 1129L261 1148M996 1554L951 1540L902 1532M1093 1595L1076 1581L1053 1567L1007 1544M574 1362L685 1443M2244 360L2267 358L2283 355L2341 340M1334 1920L1367 1964M162 1896L112 1901M2758 92L2732 118M2492 256L2473 246M1622 423L1540 493M1103 755L1063 785M2037 300L2134 341L2152 346L2168 349M1957 1989L2029 1964M1991 2022L2049 2079M2098 1939L2086 1926M2463 2305L2368 2400M62 1902L3 1902M252 1876L194 1890L162 1896M2031 1983L2063 1952M2063 1952L2082 1929M2115 1956L2103 1944M2652 1365L2747 1269M1360 643L1402 622L1428 606M2179 1646L2122 1703M2942 513L2892 563M828 1016L862 1002L890 985M1633 415L1622 423M2941 1646L3015 1570L3092 1493M2630 1761L2601 1791M2639 1751L2630 1761M2444 213L2409 161M1753 2056L1492 2144M971 2318L828 2366M828 2366L689 2412M2850 605L2789 665M2652 2493L2595 2436M1421 597L1428 606M1059 780L1063 785M912 978L910 966L901 960M2936 1836L2890 1880M971 2318L982 2329M2196 1256L2168 1283M2915 1670L2937 1650M1377 1956L1367 1964M902 1532L908 1526M1007 1544L996 1554M930 905L956 934M891 863L930 905M2950 1067L3040 977M862 992L844 1000L819 1008M1807 2029L1789 2034L1775 2042M2181 2210L2099 2291M2371 2212L2318 2159M2063 2327L2049 2340M1121 2282L1111 2272M1162 1679L1144 1655M1115 1626L1138 1650L1144 1655M1144 1655L1143 1647M1273 1827L1210 1743M397 1809L358 1831M1519 527L1541 507M1320 662L1360 643M1299 672L1320 662M991 893L1008 879L1033 850M801 1532L827 1554M578 2441L573 2434M584 2460L578 2441M1210 1743L1195 1723M1126 1882L1161 1925M969 919L956 934M1258 679L1190 712M1540 493L1530 501M1530 501L1476 552L1421 597M2234 1349L2239 1354M2168 1283L2234 1349M2461 301L2521 274M722 1029L739 1028M516 1063L569 1051L624 1041M209 1188L235 1173M2789 101L2940 -48M2638 206L2681 174M261 1148L223 1167M457 1068L372 1096L296 1129M730 1018L689 1022M2397 291L2378 307M1942 1973L1957 1989M1039 2296L971 2318M689 2412L662 2422M1873 2016L1876 2015M1395 2176L1446 2158M1492 2144L1475 2149M502 2467L482 2488M2464 1177L2525 1116M2433 1494L2388 1448M2370 1645L2450 1567M2144 1870L2180 1834M2945 701L3006 639M2816 830L2853 793M2274 1550L2217 1608M2324 1130L2277 1176M2561 892L2523 930M2705 748L2668 785M3034 420L2970 486M662 2422L635 2431M1446 2158L1456 2156M2038 1787L1989 1836M3036 791L2984 740M502 2467L504 2478L511 2488M2228 360L2244 360M1492 2144L1481 2135M29 14L27 -3L21 -19L2 -41M508 1054L457 1068M1195 720L1299 672M2277 1176L2196 1256M853 645L769 544M1093 1595L1095 1606L1108 1619M1195 1723L1174 1694M2845 1925L2838 1933M2316 2348L2368 2400M2368 2400L2292 2475M2938 1457L2860 1535M2827 25L2767 83M1469 2137L1475 2149M847 672L794 741L791 748M446 290L426 269M416 248L413 208L421 113L421 78L416 54L399 21M1385 2165L1395 2176M2378 307L2364 317M2444 308L2461 301M1967 1998L1972 2003M2085 2116L2143 2172M2368 2400L2449 2482M2546 2387L2499 2341M2463 2305L2403 2245M2183 2024L2145 1985M1124 1624L1110 1610M1110 1610L1093 1595M1005 841L999 849M2263 1379L2313 1428M1106 1850L1126 1882M2920 -68L2827 25M2554 305L2521 274M1439 2072L1469 2137M1617 2399L1675 2458M1937 2452L1803 2587M2075 2315L2063 2327M2397 291L2395 301L2397 324M2360 122L2374 142M2264 346L2240 349L2225 350M564 349L495 320L474 309M177 1132L223 1167M1481 2135L1480 2133M1143 1647L1124 1624M2601 1791L2595 1798M2842 1552L2789 1605M2033 298L2037 300M2860 1535L2842 1552M536 1343L574 1362M690 1446L713 1464M1067 1778L1080 1798L1106 1850M1913 1942L1942 1973M1108 1619L1115 1626M2558 2400L2546 2387M2570 2412L2558 2400M2449 2482L2462 2495M2476 1916L2453 1939M2412 1980L2370 2022M2947 2411L3013 2345M638 1612L570 1670M764 538L712 478M695 461L682 448M2103 1944L2098 1939M589 362L564 349M2262 371L2261 365L2263 359M1789 2052L1805 2049M1784 2053L1789 2052M1805 2049L1813 2046M1814 2053L1830 2051M1830 2051L1845 2046M1969 1857L1937 1888M1937 1888L1917 1908M1989 1836L1988 1838M2937 1650L2941 1646M2525 1116L2560 1082M2595 1798L2589 1803M1093 1595L1080 1593L996 1554M1007 1544L960 1528L916 1520M916 1520L899 1519M1805 2049L1814 2053M2291 1352L2326 1316M2326 1316L2372 1269M2372 1269L2419 1222M2438 1202L2464 1177M628 395L589 362M1541 507L1556 494M769 544L764 538M2397 291L2407 309L2417 317M819 1008L806 1010M819 1019L828 1016M2747 1269L2843 1175M2478 1539L2561 1456M501 1067L516 1063M445 1083L478 1073M612 2439L589 2443L578 2441M584 2460L595 2449L603 2444M603 2444L612 2439M583 2469L584 2460M1775 2042L1753 2056M2029 1964L2063 1952M1273 1827L1274 1839L1334 1920M757 1540L727 1550M675 1582L638 1612M522 1710L495 1733M434 1783L397 1809M112 1901L62 1902M3 1902L-49 1902M172 1210L209 1188M478 1073L501 1067M833 1019L845 1016L865 1008L889 995L905 983M1969 279L2010 282L2049 297M1908 285L1943 281M1943 281L1969 279M2552 248L2537 253L2517 256L2492 256M2521 274L2603 228M2603 228L2638 206M2698 161L2717 148M2681 174L2698 161M2341 340L2397 324M2397 324L2417 317M2767 83L2758 92M2778 111L2789 101M3030 1743L2986 1786M2986 1786L2936 1836M2890 1880L2845 1925M2838 1933L2749 2022M2749 2022L2700 2070M2700 2070L2668 2102M2668 2102L2605 2164M2605 2164L2558 2211M2558 2211L2512 2257M2512 2257L2463 2305M2292 2475L2255 2512M1201 2439L1240 2400M1972 2003L1991 2022M2049 2079L2085 2116M2143 2172L2181 2210M2275 2307L2316 2348M144 1103L177 1132M411 1285L446 1309L536 1343M347 1230L411 1285M827 1554L881 1601M881 1601L918 1634M1061 1770L1067 1778M1045 1750L1061 1770M1190 1960L1227 2001M1161 1925L1190 1960M1322 2101L1385 2165M1675 2458L1709 2493M2457 229L2444 213M2082 1929L2086 1926M2323 1692L2370 1645M2397 324L2407 340L2435 369M2435 369L2455 391M2455 391L2501 436M2501 436L2519 453M2519 453L2537 471L2549 480M2731 669L2757 695M2853 793L2912 850M2912 850L2944 881M2984 740L2945 701M2802 556L2721 474M2721 474L2692 445M2850 605L2802 556M2593 342L2554 305M2618 367L2593 342M815 1005L806 1010M1069 793L1074 800M895 695L890 688M853 645L859 656L858 659M841 811L891 863M712 478L695 461M426 269L420 257M461 301L446 290M474 309L461 301M2970 486L2942 513M2892 563L2850 605M2789 665L2757 695M2523 930L2517 936M2517 936L2465 988M2465 988L2420 1033M2370 1083L2331 1122M2331 1122L2324 1130M2359 1475L2344 1480M2391 1436L2388 1448M2391 1436L2378 1438M2388 1448L2378 1438M2351 1466L2344 1480M2368 1471L2359 1475M2351 1466L2359 1475M2313 1428L2351 1466M2217 1608L2179 1646M2122 1703L2084 1742M2329 1390L2291 1352M2419 1222L2438 1202M2560 1082L2623 1021M2623 1021L2656 988M2980 1416L2938 1457M2789 1605L2749 1645M2700 1693L2665 1727M2589 1803L2558 1834M2503 1889L2476 1916M2453 1939L2412 1980M2309 2083L2275 2116M2099 2291L2075 2315M2049 2340L1978 2412M1978 2412L1937 2452M2751 1832L2806 1778M2843 1742L2878 1706M2595 2436L2570 2412M2499 2341L2463 2305M2403 2245L2371 2212M2318 2159L2275 2116M2227 2068L2183 2024M2145 1985L2115 1956M1278 2437L1240 2400M1142 2302L1121 2282M1171 2331L1142 2302M982 2329L1010 2357M1010 2357L1048 2396M2374 142L2381 153M2409 161L2388 133M1367 1964L1375 1975M1377 1956L1289 1836L1284 1831L1273 1827M1375 1975L1412 2025L1439 2072M1957 1989L1967 1998M899 1519L861 1517L803 1522L790 1519M908 1526L899 1519M908 1526L916 1520M902 1532L866 1530L801 1532M739 1482L763 1500M1395 1979L1377 1956M1448 2067L1429 2027L1395 1979M1429 2210L1481 2262M1481 2262L1521 2302M685 1443L690 1446M624 1041L635 1039M572 2491L579 2482L583 2469M1174 1694L1162 1679M713 1464L739 1482"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Fibra Gràcia, top of page">
+    <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 23 L23 3" stroke="#f9d453" stroke-width="3.5" stroke-linecap="round"/><circle cx="13" cy="13" r="4.5" fill="#f5f4e9"/></svg>
+    <span translate="no">Fibra Gràcia</span>
+  </a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#network">The network</a></li>
+      <li><a href="#membership">Membership</a></li>
+      <li><a href="#assembly">Assembly</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-line" href="#check">Check your street</a>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-body">
+      <h1 class="hero-title poster" id="hero-title">
+        <span class="line"><span>Fast fibre, owned</span></span>
+        <span class="line"><span>by the neighbours</span></span>
+        <span class="line"><span>who use it</span></span>
+      </h1>
+      <p class="lede">No contract and no installation fee. Prices change only when the members vote to change them.</p>
+
+      <div class="map" id="hero-map">
+        <svg id="hero-svg" role="img" aria-label="Street map of Gràcia. The connected streets, Travessera de Gràcia, Carrer de Verdi, Carrer d’Astúries and Carrer de Torrijos, are drawn in yellow."></svg>
+        <div class="pin" id="pin" hidden><span class="pin-dot"></span><span class="pin-label" id="pin-label"></span></div>
+        <a class="map-attr" href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap</a>
+      </div>
+
+      <form class="check" id="check" novalidate>
+        <div class="fields">
+          <div class="field">
+            <label for="street">Your street</label>
+            <input id="street" name="street" list="streets" autocomplete="address-line1" placeholder="Carrer de Verdi" aria-describedby="check-error" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="number">Number</label>
+            <input id="number" name="number" inputmode="numeric" autocomplete="off" placeholder="32" aria-describedby="check-error">
+          </div>
+          <button class="btn btn-lamp" type="submit">Check</button>
+          <p class="error" id="check-error" aria-live="polite"></p>
+        </div>
+        <datalist id="streets"></datalist>
+      </form>
+      <p class="plan-line" id="plan-line" hidden></p>
+      <div class="result" id="result" aria-live="polite">
+        <div><div class="result-body" id="result-body"></div></div>
+      </div>
+    </div>
+
+    <div class="rail" id="plans">
+      <h2 class="sr-only">Plans</h2>
+      <ul class="rail-plans">
+        <li class="plan">
+          <h3>300&nbsp;Mb</h3>
+          <p class="price"><span class="amount">€24</span><span class="per">a month</span></p>
+          <p class="desc">Plenty for one or two people working, streaming and calling</p>
+          <button class="pick" type="button" data-plan="300 Mb" data-price="24" aria-label="Choose 300 Mb, €24 a month">Choose<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </li>
+        <li class="plan featured">
+          <h3>1&nbsp;Gb</h3>
+          <span class="note">Most members</span>
+          <p class="price"><span class="amount">€32</span><span class="per">a month</span></p>
+          <p class="desc">Room for a busy home with several people online at once</p>
+          <button class="pick" type="button" data-plan="1 Gb" data-price="32" aria-label="Choose 1 Gb, €32 a month">Choose<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </li>
+        <li class="plan">
+          <h3>1&nbsp;Gb + landline</h3>
+          <p class="price"><span class="amount">€38</span><span class="per">a month</span></p>
+          <p class="desc">The 1&nbsp;Gb plan with a phone line for the home</p>
+          <button class="pick" type="button" data-plan="1 Gb + landline" data-price="38" aria-label="Choose 1 Gb with landline, €38 a month">Choose<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </li>
+      </ul>
+      <div class="share">
+        <h3>Plus a member share</h3>
+        <p class="amount"><span>+</span>€50</p>
+        <p>Paid once, on any plan. You get it back if you leave.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="network" aria-labelledby="scene-title">
+    <div class="scene-map" aria-hidden="true"><svg id="scene-svg"></svg></div>
+    <ol class="steps">
+      <li class="step step-intro">
+        <h2 class="poster" id="scene-title">Gràcia, one street at a time</h2>
+        <p>We wire the neighbourhood street by street, and every building we reach adds households with a vote. These four are connected today.</p>
+      </li>
+      <li class="step" data-street="Travessera de Gràcia">
+        <p class="street-name poster">Travessera de Gràcia</p>
+        <p class="street-note">The longest stretch, right across the neighbourhood</p>
+      </li>
+      <li class="step" data-street="Carrer de Verdi">
+        <p class="street-name poster">Carrer de Verdi</p>
+        <p class="street-note">Past the Verdi cinemas and up the hill</p>
+      </li>
+      <li class="step" data-street="Carrer d'Astúries">
+        <p class="street-name poster">Carrer d’Astúries</p>
+        <p class="street-note">Through Plaça del Diamant</p>
+      </li>
+      <li class="step" data-street="Carrer de Torrijos">
+        <p class="street-name poster">Carrer de Torrijos</p>
+        <p class="street-note">Up to Plaça de la Virreina</p>
+      </li>
+      <li class="step step-final">
+        <p class="count poster"><span id="count" aria-hidden="true">2,140</span><span class="sr-only">2,140</span></p>
+        <p class="count-note">households own the network, and each one has a vote</p>
+        <a class="btn btn-lamp count-link" href="#check">Check your street<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 14V3M4.5 7.5 9 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="member on-paper" id="membership" aria-labelledby="member-title">
+    <figure class="member-photo">
+      <img
+        src="https://images.unsplash.com/photo-1666990322608-6b16ce27a35b?w=1600&q=80&auto=format&fit=crop"
+        srcset="https://images.unsplash.com/photo-1666990322608-6b16ce27a35b?w=900&q=80&auto=format&fit=crop 900w,
+                https://images.unsplash.com/photo-1666990322608-6b16ce27a35b?w=1600&q=80&auto=format&fit=crop 1600w,
+                https://images.unsplash.com/photo-1666990322608-6b16ce27a35b?w=2400&q=80&auto=format&fit=crop 2400w"
+        sizes="(max-width: 1100px) 100vw, 50vw"
+        width="2400" height="1601" loading="lazy"
+        alt="Apartment buildings with iron balconies and green shutters above a row of plane trees in Barcelona">
+    </figure>
+    <div class="member-copy">
+      <h2 class="poster" id="member-title">Joining makes you an owner</h2>
+      <p>Fibra Gràcia belongs to the <strong>2,140 households</strong> that use it, and to nobody else. Your share is what gives your home a vote.</p>
+      <dl class="ledger">
+        <div>
+          <dt>Member share</dt>
+          <dd class="v">€50</dd>
+          <dd class="why">Paid once when you join. You get it back if you leave.</dd>
+        </div>
+        <div>
+          <dt>Installation</dt>
+          <dd class="v">€0</dd>
+          <dd class="why">We connect your home at no cost.</dd>
+        </div>
+        <div>
+          <dt>Contract term</dt>
+          <dd class="v">None</dd>
+          <dd class="why">Stay because it works. Leave when you want.</dd>
+        </div>
+        <div>
+          <dt>Your monthly price</dt>
+          <dd class="v">€24–38</dd>
+          <dd class="why">Changes only if the members vote for it at the yearly assembly.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="assembly" id="assembly" aria-labelledby="assembly-title">
+    <div class="assembly-inner">
+      <h2 class="sr-only" id="assembly-title">Next assembly: Thursday 21 January 2027, Casal del Barri</h2>
+      <p class="kicker" aria-hidden="true">Next assembly</p>
+      <p class="day poster" aria-hidden="true">21</p>
+      <p class="date poster" aria-hidden="true">Thursday<br>January 2027</p>
+      <div class="assembly-side">
+        <p class="where" translate="no">Casal del Barri</p>
+        <p class="note">Prices change here and nowhere else. Every member household has a vote.</p>
+        <button class="btn btn-ink" type="button" id="add-calendar">Add to calendar<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v8.5M5 8l4 4 4-4M3.5 15h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-mark poster" translate="no" aria-hidden="true">Fibra Gràcia</p>
+  <span class="foot-line" aria-hidden="true"></span>
+  <div class="foot-row">
+    <p><strong translate="no">Fibra Gràcia</strong> is cooperative fibre for Gràcia, Barcelona, owned by the households that use it.</p>
+    <ul aria-label="Sections">
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#check">Check your street</a></li>
+      <li><a href="#network">The network</a></li>
+      <li><a href="#membership">Membership</a></li>
+      <li><a href="#assembly">Assembly</a></li>
+    </ul>
+    <p class="credits">Street map from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Photo by <a href="https://unsplash.com/photos/98npNmI_zVk">Rita Candeias</a> on Unsplash.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  const MAP = {"lit":{"Travessera de Gràcia":[1150,1933,1339,1771,1460,1674,2470,835],"Carrer de Verdi":[1663,1338,1544,1196,1432,1056,1303,877,1145,644,1045,502,882,261],"Carrer de Torrijos":[1850,1422,1623,1137],"Carrer d'Astúries":[1224,1391,1314,1328,1647,1055]},"places":{"Plaça del Nord":[1472,901],"Plaça del Diamant":[1464,1208],"Plaça de Trilla":[1186,1275],"Plaça de Lesseps":[993,928],"Plaça de Sanllehy":[1942,113],"Plaça de Sant Gregori Taumaturg":[2,2267],"Plaça del Sol":[1579,1463],"Plaça de Gal·la Placídia":[1228,1716],"Plaça de Molina":[767,1555],"Plaça de Rovira i Trias":[1709,804],"Plaça d'Alfonso Comín":[17,19],"Plaça de Gato Pérez":[1956,1574],"Plaça de Narcís Oller":[1442,1990],"Plaça de Castelló":[204,1809],"Plaça de la Vila de Gràcia":[1638,1643],"Plaça del Cinc d'Oros":[1788,2050],"Plaça de Mossèn Jacint Verdaguer":[2665,1750],"Plaça de Francesc Macià":[547,2453],"Plaça de la Llibertat":[1291,1678],"Plaça de Sant Joaquim":[693,1109],"Plaça de la Font Castellana":[2354,14],"Plaça de Narcisa Freixas":[7,731],"Plaça de Manuel Torrente":[1587,1018],"Plaça d'en Joanic":[2030,1077],"Plaça de les Dones del 36":[1310,1147],"Plaça d'Alfons el Savi":[2201,307],"Plaça de Figuerola":[153,1092],"Plaça Sanllehy":[1883,136],"Plaça del Poble Gitano":[1926,1449],"Plaça de Boston":[211,1295],"Plaça d'Adrià":[131,1491],"Plaça de Joaquim Folguera":[65,1008],"Placeta de Sant Miquel":[1480,1829],"Plaça d'Alfons X":[2229,307],"Plaça de Mons":[564,179],"Placeta de Montserrat Riera Moreno":[1056,366],"Placeta Joan Brossa":[1428,2526],"Plaça de Mañé i Flaquer":[858,1248]},"index":{"Carrer de Nàpols":[[2464,1177,2652,1365],[2652,1365,2747,1458],[2370,1083,2464,1177],[2279,992,2370,1083]],"Carrer de Bailèn":[[2088,1361,2123,1398],[2274,1550,2370,1645],[1976,1245,2088,1361],[2521,1797,2540,1816],[2463,1739,2510,1786],[2558,1834,2655,1927],[2510,1786,2521,1797],[2225,1502,2274,1550],[2212,1488,2225,1502],[2185,1460,2212,1488],[2144,1420,2185,1460],[2123,1398,2144,1420],[2370,1645,2463,1739],[2540,1816,2558,1834]],"Carrer del Rosselló":[[2086,1926,2144,1870],[2561,1456,2652,1365],[2180,1834,2323,1692],[2450,1567,2478,1539],[2063,1952,2082,1929],[2652,1365,2747,1269],[2370,1645,2450,1567],[2144,1870,2180,1834],[2478,1539,2561,1456],[2082,1929,2086,1926],[2323,1692,2370,1645]],"Carrer de Lepant":[[2549,480,2684,615,2731,669],[2397,324,2435,369],[2435,369,2455,391],[2455,391,2501,436],[2501,436,2519,453],[2519,453,2549,480]],"Carrer de Pau Claris":[[1904,1922,1913,1942]],"Carrer de Domènech":[[1733,1788,1692,1821],[1733,1788,1768,1759]],"Carrer dels Xiquets de Valls":[[1599,1559,1559,1509]],"Carrer de Jaén":[[1362,1386,1378,1374],[1386,1366,1451,1313],[1383,1369,1386,1366],[1451,1313,1485,1283]],"Carrer de Massens":[[1472,631,1531,712],[1531,712,1593,795],[1648,868,1697,932],[1593,795,1648,868],[1443,594,1472,631]],"Passatge d'Espíria":[[874,464,793,364]],"Carrer del Repartidor":[[920,432,823,312,815,256],[1002,534,920,432]],"Carrer de Sostres":[[1092,468,1021,367],[1021,367,928,229]],"Carrer de Balcells":[[1738,563,1935,422]],"Carrer de Romans":[[2172,883,2378,710]],"Carrer de Bretón de los Herreros":[[1212,1363,1074,1450]],"Carrer d'Aulèstia i Pijoan":[[1138,1409,1060,1285]],"Carrer del Perill":[[2006,1680,1902,1773],[2056,1632,2006,1680],[2094,1592,2056,1632]],"Carrer de Sant Joaquim":[[1510,1550,1484,1521],[1460,1496,1410,1436],[1551,1599,1510,1550],[1484,1521,1460,1496]],"Carrer de Jesús":[[1645,1760,1686,1724],[1645,1760,1584,1814]],"Carrer de Matilde":[[1569,1587,1602,1626]],"Carrer del Torrent de les Flors":[[1519,527,1555,572],[1990,1154,2026,1203],[1897,1028,1948,1100],[1555,572,1614,652],[1614,652,1677,737],[1677,737,1698,765],[1698,765,1726,803],[1726,803,1750,833],[1750,833,1780,874],[1780,874,1798,897],[1798,897,1839,953],[1839,953,1897,1028],[1948,1100,1990,1154]],"Carrer de Montmany":[[1847,1182,1893,1233],[1726,1047,1790,1118],[1790,1118,1847,1182],[1893,1233,1935,1280]],"Carrer de Josep Torres":[[1952,1581,1906,1624],[2023,1517,1965,1570]],"Carrer del Progrés":[[1828,1618,1918,1713],[1786,1575,1828,1618]],"Carrer de la Llibertat":[[2030,1604,1978,1654],[1918,1713,1882,1747],[1956,1675,1918,1713],[1978,1654,1956,1675],[2064,1572,2030,1604]],"Carrer de Tordera":[[1980,1461,1913,1531],[1828,1618,1803,1643],[1864,1581,1828,1618],[2047,1401,1980,1461],[2088,1361,2047,1401],[1913,1531,1864,1581]],"Carrer de Tagamanent":[[1951,1569,1913,1531]],"Carrer de Venus":[[2006,1680,2046,1715],[2046,1715,2074,1739,2084,1742],[1978,1654,2006,1680]],"Carrer de Sant Agustí":[[1937,1888,1867,1804]],"Carrer de Sant Pere Màrtir":[[1568,1656,1603,1703],[1605,1706,1622,1729],[1692,1821,1645,1760],[1624,1731,1622,1729],[1603,1703,1605,1706],[1645,1760,1624,1731],[1532,1614,1568,1656]],"Carrer de Benet Mercadé":[[1130,1530,1195,1601],[1195,1601,1252,1666]],"Carrer de Berga":[[1236,1566,1169,1497],[1236,1566,1291,1631]],"Carrer del Sol":[[1459,1397,1509,1457]],"Carrer de Vallfogona":[[1600,1342,1635,1306],[1635,1306,1703,1237],[1600,1342,1564,1378]],"Carrer de Verdi":[[882,261,972,396],[1608,1273,1544,1196],[1608,1273,1635,1306],[1432,1056,1480,1118],[1359,955,1432,1056],[1190,712,1195,720],[1045,502,1190,712],[1233,773,1303,877],[1544,1196,1516,1161],[1480,1118,1516,1161],[1303,877,1359,955],[1195,720,1233,773],[1635,1306,1663,1338],[973,397,1045,502],[972,396,973,397]],"Carrer de les Guilleries":[[1570,1306,1505,1228],[1570,1306,1600,1342]],"Carrer del Torrent d'en Vidalet":[[1740,1161,1676,1089],[1622,1028,1604,1007],[1676,1089,1622,1028],[1883,1323,1841,1275],[1841,1275,1798,1226],[1798,1226,1740,1161]],"Carrer de Ciudad Real":[[1754,1234,1768,1251],[1809,1301,1849,1351],[1768,1251,1809,1301]],"Carrer de Monistrol":[[2060,1568,2168,1444]],"Carrer de Vallirana":[[994,1363,1014,1349],[848,1239,786,1186],[947,1327,870,1258],[947,1327,994,1363]],"Carrer de Camps i Fabrés":[[989,1292,943,1211]],"Carrer de Julián Romea":[[1243,1855,1307,1941]],"Carrer de la Indústria":[[2263,1379,2291,1352],[2185,1460,2263,1379],[2464,1177,2525,1116],[2525,1116,2560,1082],[2291,1352,2326,1316],[2326,1316,2372,1269],[2372,1269,2419,1222],[2438,1202,2464,1177],[2419,1222,2438,1202],[2560,1082,2623,1021],[2623,1021,2656,988]],"Carrer de Sors":[[1733,698,1629,520],[1567,411,1588,451],[1629,520,1594,461],[1748,726,1733,698]],"Carrer de Martí":[[1733,698,1792,655],[1359,955,1437,901],[1890,588,2006,511],[1802,649,1815,641],[1815,641,1890,588],[1537,833,1593,795],[1593,795,1634,765],[1634,765,1677,737],[1792,655,1802,649],[1484,870,1537,833],[1677,737,1733,698]],"Passeig d'Amunt":[[1960,455,1761,594]],"Carrer de Regàs":[[1236,1860,1041,1692]],"Carrer d'Argentona":[[1748,726,1818,673],[1698,765,1748,726]],"Carrer de Neptú":[[1303,1802,1380,1885],[1380,1885,1442,1978]],"Carrer de Mercedes":[[1204,286,1240,268],[1265,256,1286,245]],"Carrer de Molist":[[1573,325,1517,221]],"Avinguda del Santuari de Sant Josep de la Muntanya":[[1178,250,1268,376],[1310,438,1380,539],[1380,539,1421,597],[1421,597,1428,606]],"Carrer dels Albigesos":[[1092,468,1045,502],[1045,502,917,596]],"Carrer d'Homer":[[819,1008,815,1005]],"Carrer de l'Alzina":[[1484,870,1425,788],[1544,957,1587,1022],[1495,886,1544,957],[1495,886,1484,870]],"Carrer de Maurici Serrahima":[[1165,1060,1250,1008],[1092,1105,1165,1060]],"Carrer de l'Escorial":[[2132,1115,2129,1110],[1608,382,1573,325],[2063,1016,2037,977],[1682,485,1639,422],[2098,1067,2063,1016],[1639,422,1633,415],[1738,563,1682,485],[1630,411,1608,382],[1633,415,1630,411],[2129,1110,2098,1067],[2005,933,1952,860],[1952,860,1909,800],[1909,800,1880,761],[2037,977,2016,949],[1880,761,1849,717],[1849,717,1818,673],[1818,673,1802,649],[1802,649,1761,594],[1761,594,1738,563],[2016,949,2005,933]],"Carrer de Verntallat":[[1437,901,1382,820],[1549,1057,1505,995],[1450,917,1505,995],[1437,901,1450,917]],"Carrer de l'Encarnació":[[1839,953,1801,986],[1881,918,1839,953],[2150,689,2144,702,2135,710],[2187,666,2484,420],[2034,788,2030,795,1952,860],[1711,1059,1676,1089],[1726,1047,1711,1059],[1952,860,1881,918],[2135,710,2034,788],[1801,986,1726,1047],[2168,669,2187,666]],"Carrer del Robí":[[1587,1022,1549,1057],[1587,1022,1604,1007],[1443,1150,1404,1183],[1480,1118,1443,1150],[1544,1061,1480,1118],[1549,1057,1544,1061]],"Carrer de les Tres Senyores":[[1638,977,1697,932],[1737,901,1777,870],[1604,1007,1638,977],[1697,932,1737,901]],"Carrer del Congost":[[1622,1028,1757,927],[1757,927,1798,897]],"Carrer Santa Clotilde":[[1316,987,1252,913]],"Carrer de Terol":[[1736,1278,1663,1338],[1663,1338,1584,1402],[1768,1251,1736,1278],[1798,1226,1768,1251]],"Rambla de Prat":[[1104,1541,1120,1538,1249,1430]],"Carrer de Ros de Olano":[[1584,1402,1548,1429],[1548,1429,1509,1457],[1509,1457,1460,1496],[1434,1516,1362,1568],[1460,1496,1434,1516]],"Carrer del Montseny":[[1307,1507,1381,1457],[1496,1368,1532,1339],[1410,1436,1496,1368],[1405,1442,1410,1436],[1381,1457,1405,1442]],"Carrer de les Carolines":[[1060,1285,999,1322],[1163,1224,1060,1285]],"Carrer de Betlem":[[1299,1062,1135,1160],[1345,1032,1299,1062],[1135,1160,1127,1165]],"Carrer de Topazi":[[1443,1150,1394,1089],[1394,1089,1345,1032],[1479,1191,1443,1150]],"Carrer de Ramón y Cajal":[[1776,1328,1703,1389],[1893,1233,1885,1239],[1990,1154,2052,1104],[1893,1233,1951,1186],[1885,1239,1841,1275],[2052,1104,2098,1067],[1841,1275,1809,1301],[1703,1389,1626,1450],[1951,1186,1990,1154],[1809,1301,1776,1328]],"Carrer de Rosa Puig-Rodon Pla":[[1197,1319,1280,1290],[1280,1290,1343,1268]],"Carrer d'Astúries":[[1224,1391,1314,1328],[1361,1289,1438,1225],[1479,1191,1516,1161],[1607,1087,1647,1055],[1582,1108,1607,1087],[1438,1225,1479,1191],[1314,1328,1361,1289],[1516,1161,1582,1108]],"Travessia de Sant Antoni":[[1405,1442,1362,1386],[1362,1386,1314,1328]],"Carrer de Badia":[[1329,1249,1253,1159],[1361,1289,1329,1249]],"Carrer de Trilla":[[1262,1239,1238,1171],[1280,1290,1262,1239]],"Carrer de Mateu":[[1329,1249,1404,1183]],"Carrer de Bellver":[[1270,1029,1316,987],[1316,987,1359,955]],"Carrer d'Àgata Badia i Puig-Rodon":[[1329,1094,1238,1171],[1238,1171,1163,1224]],"Passatge de Frígola":[[1236,778,1322,741]],"Carrer de Santa Perpètua":[[1137,827,1233,773],[1110,844,1137,827]],"Carrer de la Granja":[[1415,795,1354,711],[1354,711,1320,662],[1320,662,1312,653]],"Carrer de Vilafranca":[[1537,833,1478,750],[1595,914,1537,833]],"Carrer de Salinas":[[1638,977,1595,914]],"Carrer de Pere Serafí":[[1381,1457,1434,1516],[1459,1542,1528,1617],[1434,1516,1459,1542]],"Carrer de Maspons":[[1593,1479,1559,1509],[1559,1509,1510,1550],[1510,1550,1486,1572],[1626,1450,1593,1479]],"Carrer del Planeta":[[1532,1479,1484,1521],[1599,1419,1565,1448],[1484,1521,1459,1542],[1565,1448,1532,1479]],"Carrer de Sant Domènec":[[1496,1716,1568,1656],[1568,1656,1602,1626]],"Carrer de la Legalitat":[[1880,761,1750,833],[1975,709,2103,635],[1880,761,1975,709]],"Carrer de Joaquim Ruyra":[[2203,1055,2158,987,2114,974],[2114,974,2103,971]],"Carrer del Pare Laínez":[[2422,772,2158,987],[2432,764,2422,772]],"Carrer d'Hipòlit Lázaro":[[2148,856,2218,942],[2218,942,2267,1002],[2129,839,2148,856]],"Carrer de Pau Alsina":[[2345,938,2178,724],[2139,678,1879,353],[1837,304,1805,266],[1879,353,1837,304],[2162,698,2150,689],[2150,689,2139,678],[2168,716,2159,712],[2178,724,2168,716]],"Carrer de Sant Lluís":[[1682,1210,1685,1207],[1685,1207,1740,1161],[1785,1122,1790,1118],[1897,1028,2005,933],[2092,864,2118,844,2128,845],[2005,933,2088,867],[1740,1161,1785,1122],[1790,1118,1794,1115],[1794,1115,1858,1060],[1858,1060,1897,1028],[2088,867,2092,864]],"Carrer de Rabassa":[[1573,681,1513,602],[1737,901,1686,834],[1686,834,1634,765],[1634,765,1573,681],[1513,602,1481,561]],"Carrer de Manrique de Lara":[[1711,1059,1659,999]],"Carrer de Puigmartí":[[1850,1422,1779,1479],[1972,1320,1909,1374],[1779,1479,1713,1534],[1909,1374,1907,1376],[1973,1320,1972,1320],[1907,1376,1850,1422]],"Carrer de Milà i Fontanals":[[2179,1646,2135,1616],[1980,1461,1955,1429],[1907,1376,1868,1335],[2123,1610,2112,1604],[2135,1616,2130,1614],[2112,1604,2064,1572],[2064,1572,2060,1568],[2060,1568,2029,1526],[2023,1517,2012,1503],[2008,1497,1980,1461],[1955,1429,1933,1404],[1933,1404,1926,1397],[1926,1397,1907,1376],[2130,1614,2123,1610],[2029,1526,2023,1517],[2012,1503,2008,1497]],"Carrer de Reig i Bonet":[[1780,874,1909,800]],"Carrer de Joan Blanques":[[1983,1230,1951,1186],[1757,927,1737,901],[1910,1131,1858,1060],[1801,986,1757,927],[1858,1060,1801,986],[1988,1236,1983,1230],[1951,1186,1910,1131]],"Passeig de Sant Joan":[[2061,1173,2168,1283],[2665,1727,2478,1539],[2672,1772,2690,1785,2744,1839],[2196,1256,2090,1149],[2239,1354,2263,1379],[2478,1539,2433,1494],[2378,1438,2329,1390],[2359,1475,2450,1567],[2450,1567,2617,1734],[2623,1740,2639,1751],[2639,1751,2646,1755],[2461,1564,2461,1564],[2560,1652,2560,1652],[2291,1352,2196,1256],[2234,1349,2239,1354],[2168,1283,2234,1349],[2433,1494,2388,1448],[2263,1379,2313,1428],[2617,1734,2623,1740],[2692,1763,2689,1757],[2388,1448,2378,1438],[2351,1466,2359,1475],[2313,1428,2351,1466],[2329,1390,2291,1352]],"Carrer de Quevedo":[[2047,1401,1991,1340],[2047,1401,2083,1437],[1972,1320,1935,1280],[1991,1340,1972,1320]],"Carrer de Roger de Flor":[[2277,1176,2177,1077],[2749,1645,2561,1456],[2372,1269,2277,1176],[2561,1456,2372,1269]],"Carrer del Bruc":[[2084,1742,2180,1834],[2180,1834,2235,1892],[2242,1899,2253,1910],[2253,1910,2272,1928],[2235,1892,2242,1899]],"Carrer Gran de Gràcia":[[1648,1887,1536,1761],[1055,1046,1022,1000],[1362,1568,1307,1507],[1212,1363,1163,1224,1055,1046],[1459,1674,1362,1568],[1496,1716,1459,1674],[1536,1761,1496,1716],[1307,1507,1249,1430],[1249,1430,1224,1391,1212,1363],[1022,1000,1003,986]],"Avinguda de la Riera de Cassoles":[[1104,1541,1102,1504,1093,1482],[1001,1257,1012,1228],[1049,1409,1014,1349],[1084,1468,1074,1450],[1030,1162,1002,1064,1002,1038],[1074,1450,1049,1409],[1093,1482,1084,1468],[1008,1004,1003,986],[1002,1038,1005,1023],[1012,1228,1033,1194,1030,1162],[1005,1023,1008,1004],[995,1290,1001,1257],[1099,1572,1093,1595],[1104,1541,1099,1572],[1014,1349,996,1312,995,1290]],"Passatge de Napoleó":[[1022,612,1022,602,1028,598],[1017,718,1022,612]],"Carrer de Sargelet":[[1079,684,1028,598]],"Avinguda del Coll del Portell":[[1165,492,1107,482,1092,468],[1203,378,1209,400,1197,418,1185,424,1110,428,1095,446,1092,468],[1130,539,1160,522,1165,492],[975,225,990,266,1034,319],[1034,319,1040,331],[1040,331,1058,375,1088,393,1111,392,1177,370,1203,378]],"Carrer de Valldoreix":[[1087,562,1130,539],[1028,598,1035,589,1087,562]],"Carrer de la Mare de Déu de la Salut":[[1563,413,1494,462],[1494,462,1380,539],[1758,249,1700,302],[1573,406,1563,413],[1608,382,1573,406],[1687,314,1608,382],[1700,302,1687,314]],"Carrer de Santa Peronella":[[932,1971,891,1919],[888,1915,869,1891]],"Carrer del Francolí":[[850,1136,786,1186]],"Carrer de Guillem Tell":[[995,1290,979,1297,815,1450]],"Carrer de Dénia":[[857,1780,990,1927],[817,1737,857,1780]],"Carrer de Lincoln":[[899,1519,889,1514,824,1458],[969,1581,934,1551],[1068,1663,969,1581],[908,1526,899,1519],[934,1551,927,1541],[927,1541,925,1535],[815,1450,807,1441],[824,1458,815,1450]],"Passatge de Mulet":[[931,1427,994,1363]],"Carrer de Sant Magí":[[913,1155,845,1030],[836,1020,833,1019],[828,1016,819,1008],[845,1030,836,1020],[833,1019,828,1016]],"Carrer de Mossèn Xiró":[[943,1211,989,1186],[904,1196,925,1216,943,1211]],"Carrer de la Mare de Déu de Gràcia":[[959,1131,989,1186],[989,1186,1012,1228]],"Carrer de Taxdirt":[[2549,480,2447,561],[2447,561,2327,659],[2249,722,2204,758],[2327,659,2249,722]],"Travessera de Dalt":[[1686,369,1633,415],[1639,422,1646,423,1726,356],[1040,826,1069,793],[1639,422,1692,376],[1033,850,1074,800],[1755,307,1676,369,1622,423],[1103,755,1059,780],[1692,376,1757,325,1816,302,1908,285],[2052,286,2008,268,1984,267,1850,283,1810,292,1756,315,1686,369],[1190,712,1103,755],[1074,800,1088,777],[1020,822,1005,841],[1088,777,1195,720],[1063,785,1019,835],[1556,494,1639,422],[1443,594,1519,527],[1428,606,1443,594],[1069,793,1088,777],[1421,597,1258,679],[1059,780,1020,822],[1622,423,1540,493],[1103,755,1063,785],[1360,643,1428,606],[1633,415,1622,423],[1519,527,1541,507],[1320,662,1360,643],[1299,672,1320,662],[991,893,1033,850],[1783,284,1755,307],[1258,679,1190,712],[1540,493,1530,501],[1530,501,1421,597],[1805,266,1783,284],[1195,720,1299,672],[1005,841,999,849],[1530,501,1541,507],[1541,507,1556,494],[1726,356,1773,326,1837,304],[1969,279,2010,282,2049,297],[1908,285,1943,281],[1943,281,1969,279]],"Carrer del Cardener":[[1354,711,1472,631],[1555,572,1629,520],[1513,602,1555,572],[1472,631,1513,602],[1629,520,1682,485]],"Rambla de Mercedes":[[1203,378,1246,346],[1246,346,1279,330],[1296,323,1341,302],[1403,271,1341,302]],"Carrer de Mossèn Batlle":[[1225,595,1268,667]],"Ronda del Guinardó":[[2259,346,2220,344],[2049,297,2168,349],[2473,246,2443,245,2414,264],[2168,349,2228,360],[2521,274,2492,256],[2364,317,2338,328,2264,346],[2444,308,2470,272,2473,246],[2417,317,2444,308],[2414,264,2397,291],[2225,350,2171,338,2052,286],[2244,360,2283,355,2341,340],[2492,256,2473,246],[2037,300,2134,341,2168,349],[2007,259,1842,271,1805,266],[1971,285,1997,285,2033,298],[1837,304,1890,293,1965,286],[2461,301,2521,274],[2397,291,2378,307],[2228,360,2244,360],[2378,307,2364,317],[2444,308,2461,301],[2180,331,2053,277],[2220,344,2198,338],[2397,291,2397,324],[2264,346,2225,350],[1965,286,1971,285],[2033,298,2037,300],[2053,277,2007,259],[2198,338,2180,331],[2552,248,2517,256,2492,256],[2521,274,2603,228],[2341,340,2397,324],[2397,324,2417,317]],"Carrer de Sant Cugat del Vallès":[[1386,400,1420,385],[1420,385,1501,345],[1310,438,1218,482,1165,492]],"Carrer de Pérez Galdós":[[1128,998,1064,893],[1128,998,1165,1060]],"Avinguda de Vallcarca":[[999,849,987,821],[999,849,1000,869,991,893],[890,688,868,673,847,672],[890,688,853,645],[1020,822,1005,830,987,821],[951,765,895,695],[987,821,951,765],[853,645,769,544],[895,695,890,688]],"Carrer de la Perla":[[1532,1339,1570,1306],[1608,1273,1682,1210],[1570,1306,1608,1273]],"Carrer de Sant Marc":[[1307,1507,1236,1566],[1236,1566,1143,1647]],"Ronda del General Mitre":[[872,979,815,1005],[956,934,944,947],[944,947,897,961,872,979],[819,1019,833,1019],[905,983,944,947],[845,1030,913,992],[828,1016,890,985],[912,978,910,966,901,960],[862,992,819,1008],[819,1008,806,1010],[819,1019,828,1016],[833,1019,865,1008,905,983],[815,1005,806,1010]],"Carrer de Leopoldo Alas":[[1496,1368,1451,1313]],"Carrer de Martínez de la Rosa":[[1867,1804,1708,1614],[1708,1614,1669,1571],[1669,1571,1634,1528]],"Carrer de la Mare de Déu dels Desemparats":[[1740,1431,1703,1389],[1745,1437,1748,1440],[1823,1536,1779,1479],[1740,1431,1745,1437],[1748,1440,1779,1479]],"Carrer de Ramis":[[1959,1368,1926,1397],[1991,1340,1959,1368]],"Carrer del Torrent de l'Olla":[[1063,785,1069,793],[1074,800,1110,844],[1299,1062,1353,1122],[1404,1183,1438,1225],[1584,1402,1626,1450],[1466,1259,1485,1283],[1902,1773,1969,1857],[1485,1283,1532,1339],[1532,1339,1564,1378],[1564,1378,1584,1402],[1110,844,1202,950],[1202,950,1250,1008],[1250,1008,1299,1062],[1353,1122,1404,1183],[1438,1225,1466,1259],[1626,1450,1670,1497],[1713,1534,1751,1577],[1751,1577,1803,1643],[1803,1643,1882,1747],[1882,1747,1902,1773],[1670,1497,1713,1534],[1069,793,1074,800]],"Carrer de Banyoles":[[2012,1503,2123,1398]],"Carrer d'Igualada":[[2144,1420,2023,1517]],"Carrer de Siracusa":[[1786,1575,1823,1536],[1883,1486,1955,1429],[1765,1595,1786,1575],[1823,1536,1866,1500],[1866,1500,1883,1486]],"Carrer de Samsó":[[1866,1500,1905,1539]],"Carrer del Profeta":[[1883,1486,1920,1520],[1920,1520,1922,1521]],"Carrer del Cigne":[[1291,1631,1362,1568]],"Carrer de Milton":[[1263,1743,1295,1714]],"Carrer de Sèneca":[[1642,1901,1652,1890],[1601,1939,1634,1908],[1634,1908,1642,1901]],"Carrer de Nil Fabra":[[1202,950,1128,998],[1128,998,1055,1046]],"Carrer de Mossèn Masdexexart":[[1738,563,1680,605]],"Carrer de Santa Tecla":[[1831,1834,1904,1922]],"Carrer de Ferrer de Blanes":[[1795,1864,1733,1788]],"Carrer de Bonavista":[[1713,1932,1902,1773]],"Carrer de Velázquez":[[841,811,903,763],[903,763,919,758,951,765]],"Carrer de Ballester":[[858,659,847,672],[847,672,791,748],[853,645,858,659]],"Carrer de la Santa Creu":[[1544,1061,1582,1108]],"Carrer de l'Església":[[1607,1087,1567,1040]],"Carrer del Marquès de Santa Anna":[[766,956,821,922,872,979]],"Carrer d'Alfons XII":[[1065,2007,1012,1873,793,1624]],"Carrer de Matilde Díez":[[847,1478,917,1418]],"Carrer de la Torre":[[868,1237,904,1196],[978,1121,889,1169,904,1196]],"Carrer de Bergnes de las Casas":[[2642,484,2694,541]],"Passatge de Nogués":[[2438,861,2240,633],[2240,633,2236,627]],"Passatge de Boné":[[2410,411,2405,404],[2402,399,2398,393,2429,372]],"Carrer de l'Alcalde de Móstoles":[[2389,498,2262,371],[2262,371,2244,360],[2447,561,2389,498],[2244,360,2225,350],[2262,371,2263,359]],"Carrer de Ca l'Alegre de Dalt":[[1726,356,1975,709],[1975,709,2034,788],[2104,889,2115,905],[1714,338,1726,356],[1694,308,1714,338],[2034,788,2088,867],[2088,867,2104,889]],"Carrer del Clavell":[[1562,473,1530,437]],"Carrer del Lliri":[[1500,528,1459,483]],"Carrer de les Camèlies":[[1791,413,1879,353],[1971,285,2007,259],[1682,485,1791,413],[1879,353,1971,285]],"Carrer Pérez Galdós":[[1238,1171,1203,1119],[1203,1119,1184,1089],[1184,1089,1165,1060]],"Carrer de Ventalló":[[2200,663,2397,895],[2196,658,2200,663]],"Carrer de Goya":[[1603,1703,1536,1761],[1641,1672,1603,1703]],"Carrer de Luis Antúnez":[[1334,1920,1345,1912],[1345,1912,1453,1831],[1453,1831,1468,1819],[1536,1761,1468,1819]],"Carrer del Diluvi":[[1751,1577,1708,1614],[1708,1614,1671,1645]],"Carrer d'en Grassot":[[2419,1222,2609,1409],[2324,1130,2228,1035],[2419,1222,2324,1130]],"Carrer de Santa Eulàlia":[[2212,1488,2112,1604]],"Carrer de Camprodon":[[2130,1614,2225,1502]],"Carrer d'Abdó Terradas":[[2135,1616,2088,1666],[2088,1666,2046,1715]],"Carrer de Lluís Vives":[[2056,1632,2088,1666],[2030,1604,2056,1632]],"Carrer de Mallorca":[[2558,1834,2503,1889],[2630,1761,2601,1791],[2601,1791,2595,1798],[2476,1916,2453,1939],[2460,1943,2453,1939],[2476,1916,2462,1914],[2595,1798,2589,1803],[2700,1693,2665,1727],[2589,1803,2558,1834],[2503,1889,2476,1916]],"Carrer de Maignon":[[951,765,1013,724],[1145,644,1200,609],[1013,724,1079,684],[1079,684,1145,644],[1200,609,1239,589]],"Carrer de l'Àngel":[[1287,1410,1321,1460],[1321,1460,1338,1486]],"Pas de l'Angel":[[1288,1485,1321,1460]],"Carrer de Bruniquer":[[2008,1051,1948,1100],[1798,1226,1847,1182],[1910,1131,1847,1182],[1948,1100,1910,1131],[2059,1009,2008,1051]],"Carrer de Maria":[[1624,1731,1560,1787]],"Carrer de Mozart":[[1733,1788,1686,1724],[1686,1724,1641,1672]],"Carrer de Gràcia":[[1637,1873,1698,1829]],"Carrer de Santa Teresa":[[1795,1864,1870,1954]],"Carrer de la Fraternitat":[[1823,1536,1864,1581],[1906,1624,1956,1675],[1864,1581,1906,1624]],"Pla de Nicolás Salmerón":[[1591,1830,1591,1830]],"Carrer d'Esparreguera":[[1532,1878,1585,1826]],"Passatge d'Alió":[[2231,1221,2326,1316],[2326,1316,2421,1409]],"Carrer de Sant Antoni Maria Claret":[[2168,1283,2088,1361],[2420,1033,2370,1083],[2668,785,2561,892],[2196,1256,2168,1283],[2324,1130,2277,1176],[2561,892,2523,930],[2705,748,2668,785],[2277,1176,2196,1256],[2523,930,2517,936],[2517,936,2465,988],[2465,988,2420,1033],[2370,1083,2331,1122],[2331,1122,2324,1130]],"Carrer de Còrsega":[[2388,1448,2382,1460,2368,1471],[2378,1438,2360,1448,2351,1466],[2084,1742,2038,1787],[1917,1908,1904,1922],[1988,1838,1969,1857],[2344,1480,2274,1550],[2179,1646,2122,1703],[2274,1550,2217,1608],[2038,1787,1989,1836],[2856,972,2677,1155,2391,1436],[1969,1857,1937,1888],[1937,1888,1917,1908],[1904,1922,1879,1945],[1989,1836,1988,1838],[2359,1475,2344,1480],[2391,1436,2388,1448],[2391,1436,2378,1438],[2351,1466,2344,1480],[2368,1471,2359,1475],[2217,1608,2179,1646],[2122,1703,2084,1742]],"Passatge de Sant Pere":[[2446,395,2404,415,2355,466],[2455,391,2446,395]],"Torrent de Lligalbé":[[2572,321,2529,342,2495,353,2531,406]],"Baixada de la Glòria":[[920,432,840,487],[973,397,920,432],[840,487,836,490]],"Passatge de l'Encarnació":[[2267,453,2347,533]],"Passatge de Mariné":[[2327,586,2310,565]],"Carrer de Sant Salvador":[[1680,605,1614,652],[1382,820,1303,877],[1252,913,1202,950],[1573,681,1531,712],[1614,652,1573,681],[1531,712,1478,750],[1478,750,1425,788],[1415,795,1382,820],[1425,788,1415,795],[1303,877,1252,913]],"Carrer del Penedès":[[1669,1571,1713,1534],[1633,1600,1669,1571]],"Carrer de Balmes":[[918,1634,1045,1750],[801,1532,827,1554],[1126,1882,1161,1925],[1106,1850,1126,1882],[1067,1778,1106,1850],[827,1554,881,1601],[881,1601,918,1634],[1061,1770,1067,1778],[1045,1750,1061,1770],[1161,1925,1190,1960]],"Carrer de Llorens i Barba":[[2827,215,2565,469,2549,480]],"Carrer de Pi i Margall":[[2063,1016,2092,994,2100,982,2115,905],[2194,527,2196,520],[2162,698,2168,669],[2228,360,2225,350],[2129,839,2159,712],[2196,520,2199,501],[2199,501,2206,472],[2206,472,2228,360],[2115,905,2128,845],[2073,1017,2073,1017],[2159,712,2162,698],[2128,845,2129,839],[2168,669,2194,527]],"Travessera de Gràcia":[[1981,1241,1976,1245],[2177,1077,2488,820],[2611,718,2704,641],[1532,1614,1599,1559],[2090,1149,2132,1115],[1206,1886,1236,1860],[2090,1149,2061,1173],[1161,1925,1198,1893],[1273,1827,1303,1802],[1315,1793,1336,1774],[1303,1802,1307,1799],[1384,1736,1342,1769],[1307,1799,1315,1793],[1459,1674,1384,1736],[1599,1559,1634,1528],[1634,1528,1670,1497],[1745,1437,1673,1498],[1816,1378,1745,1437],[1849,1351,1816,1378],[1868,1335,1849,1351],[1883,1323,1868,1335],[1935,1280,1883,1323],[1976,1245,1935,1280],[1994,1231,1988,1236],[2026,1203,1994,1231],[2061,1173,2026,1203],[1336,1774,1342,1769],[1988,1236,1984,1239],[1984,1239,1981,1241],[2177,1077,2132,1115],[1459,1674,1528,1617],[1528,1617,1532,1614],[1243,1855,1273,1827],[1236,1860,1243,1855],[1198,1893,1206,1886],[2488,820,2611,718]],"Carrer de Terrassa":[[2111,1672,2152,1628]],"Carrer de Padilla":[[2692,445,2618,367],[2554,305,2521,274],[2593,342,2554,305],[2618,367,2593,342]],"Carrer de la Marina":[[2611,718,2447,561],[2668,785,2611,718]],"Carrer de Roger de Llúria":[[2086,1926,1989,1836],[2098,1939,2086,1926],[2115,1956,2103,1944],[2103,1944,2098,1939]],"Carrer de Sardenya":[[2007,259,2033,298],[2164,497,2194,527],[2327,659,2561,892],[2033,298,2078,370],[2104,409,2164,497],[2078,370,2104,409],[2194,527,2327,659],[2561,892,2656,988]],"Carrer de la Mare de Déu del Coll":[[1013,724,1046,764],[836,490,1013,724],[1059,780,1063,785],[1046,764,1059,780]],"Carrer de la Providència":[[1503,993,1432,1056],[2164,497,2057,575],[2057,575,1849,717],[1849,717,1726,803],[1686,834,1648,868],[1648,868,1595,914],[1595,914,1544,957],[1544,957,1503,993]],"Avinguda Diagonal (lateral mar)":[[2595,1798,2672,1772],[2398,1863,2540,1816],[2540,1816,2595,1798],[2115,1956,2253,1910],[2253,1910,2398,1863],[2672,1772,2692,1763]],"Carrer de Praga":[[2220,344,2204,325,2129,171],[2225,350,2220,344]],"Carrer del Pare Jacint Alegre":[[1500,334,1469,329,1443,317,1420,298,1403,271],[1573,325,1507,338],[1500,334,1495,339,1501,345],[1507,338,1500,334],[1501,345,1507,338]],"Carrer de Santa Elionor":[[1494,313,1503,334]],"Carrer de Larrard":[[1494,462,1530,501],[1341,302,1494,462],[1286,245,1341,302]],"Carrer de la Riera de Sant Miquel":[[1315,1793,1323,1796],[1453,1831,1481,1843,1545,1887,1601,1939],[1382,1813,1443,1828],[1323,1796,1382,1813],[1443,1828,1453,1831]],"Carrer de Biada":[[1394,1089,1353,1122],[1432,1056,1394,1089]],"Carrer de Francisco Giner":[[1768,1759,1671,1645],[1768,1759,1831,1834]],"Carrer de Mariana Pineda":[[1599,1559,1633,1600]],"Passatge de Llavallol":[[2420,1033,2514,1126]],"Carrer de la Virtut":[[1548,1429,1565,1448],[1496,1368,1548,1429]],"Passatge de Garcia i Robles":[[859,520,942,459]],"Carrer del Doctor Rizal":[[1487,1943,1507,1927],[1551,1891,1507,1927]],"Carrer de Vic":[[1468,1819,1384,1736]],"Carrer de Santa Eugènia":[[1333,1680,1406,1617]],"Carrer de l'Oreneta":[[1252,1666,1222,1693]],"Carrer de Sicília":[[2747,1269,2560,1082],[2541,1070,2541,1070],[2560,1082,2465,988],[2413,945,2413,945],[2465,988,2383,906]],"Avinguda de la República Argentina":[[791,748,841,811],[930,905,956,934],[891,863,930,905],[841,811,891,863]],"Carrer de les Santjoanistes":[[798,1314,848,1258]],"Carrer de Mont-Roig":[[913,992,978,1121]],"Via Augusta":[[996,1554,902,1532],[1093,1595,1053,1567,1007,1544],[1334,1920,1367,1964],[1162,1679,1144,1655],[1115,1626,1144,1655],[1144,1655,1143,1647],[1273,1827,1210,1743],[1210,1743,1195,1723],[1093,1595,1095,1606,1108,1619],[1195,1723,1174,1694],[1339,1910,1339,1910],[1124,1624,1110,1610],[1110,1610,1093,1595],[1143,1647,1124,1624],[1108,1619,1115,1626],[1073,1586,1073,1586],[987,1549,987,1549],[1093,1595,996,1554],[1007,1544,916,1520],[916,1520,899,1519],[1273,1827,1274,1839,1334,1920],[1377,1956,1289,1836,1273,1827],[899,1519,790,1519],[902,1532,801,1532],[1174,1694,1162,1679]],"Carrer de Torrijos":[[1703,1237,1736,1278],[1623,1137,1703,1237],[1776,1328,1816,1378],[1816,1378,1850,1422],[1736,1278,1776,1328]],"Carrer del Llorer":[[1761,594,1698,639]],"Carrer d'Apel·les Fenosa":[[1692,1821,1698,1829],[1702,1834,1751,1901],[1698,1829,1702,1834]],"Carrer de Provença":[[2463,1739,2370,1832],[2506,1696,2463,1739]],"Carrer de l'Or":[[1676,1089,1621,1134],[1621,1134,1544,1196],[1508,1225,1466,1259],[1544,1196,1508,1225]],"Carrer del Canó":[[1634,1528,1593,1479]],"Carrer de Sant Gabriel":[[1382,1813,1295,1714]],"Carrer de Sant Cristòfol":[[1333,1680,1384,1736]],"Carrer del Pou de la Riera":[[1505,1860,1528,1837]],"Avinguda Diagonal":[[2235,1892,2098,1939],[2381,1843,2235,1892],[2521,1797,2381,1843],[2602,1770,2521,1797],[2098,1939,2063,1952],[2630,1761,2602,1770],[2639,1751,2630,1761],[2549,1816,2549,1816],[2074,1931,2074,1931],[2063,1952,2077,1953,2103,1944],[2403,1851,2403,1851],[2504,1790,2504,1790],[2254,1900,2254,1900],[2238,1882,2238,1882],[2118,1942,2118,1942],[2105,1921,2105,1921],[2103,1944,2242,1899],[2521,1787,2521,1787],[2254,1894,2375,1853],[2245,1890,2245,1890]],"Carrer de Girona":[[2370,1832,2179,1646],[2448,1913,2398,1863],[2391,1854,2381,1843],[2381,1843,2371,1833],[2462,1914,2448,1913],[2478,1942,2460,1943],[2478,1942,2476,1916],[2398,1863,2394,1859],[2394,1859,2391,1854],[2371,1833,2370,1832],[2448,1913,2450,1935],[2450,1935,2453,1939]],"Avinguda Diagonal (lateral muntanya)":[[2619,1750,2510,1786],[2370,1832,2222,1879],[2222,1879,2086,1926],[2086,1926,1942,1973],[2699,1731,2677,1737],[2623,1740,2619,1750]],"Carrer d'Oliana":[[750,1866,901,1745]],"Carrer de Moliné":[[813,1816,849,1864]],"Pas de la Marina":[[2403,525,2401,527],[2398,529,2377,552],[2401,527,2398,529]],"Passatge de Camil Oliveras":[[1894,452,1842,379]],"Carrer del Torrent de Mariner":[[2319,858,2370,917],[2301,834,2319,858]],"Carrer de Sant Eusebi":[[916,1520,1049,1409],[902,1532,908,1526],[908,1526,916,1520]],"Carrer dels Madrazo":[[1007,1544,996,1554],[1084,1468,1007,1544],[996,1554,931,1620],[931,1620,918,1634]],"Riera de Can Toda":[[1758,249,1769,295]],"Carrer del Mas Casanovas":[[2593,342,2686,255],[2501,436,2593,342]],"Carrer de Laforja":[[1108,1619,1110,1610],[1009,1726,1108,1619],[944,1791,1009,1726]],"Carrer de Saragossa":[[975,1470,1031,1520],[1099,1572,1074,1558,1031,1520],[975,1470,883,1387]],"Passatge de Sant Josep de la Muntanya":[[1391,427,1328,463]],"Carrer d'Albacete":[[1107,786,1137,827]],"Carrer de l'Alba":[[1969,1446,2036,1387]],"Passatge de Roger de Flor":[[2606,1491,2648,1449]],"Passatge de Mariner":[[2644,1279,2605,1318],[2701,1223,2644,1279]],"Baixada de Briz":[[831,321,839,313]],"Placeta de Sant Miquel":[[1508,1857,1468,1819],[1473,1820,1473,1820]],"Passatge d'Isabel Vicente":[[2001,1321,2001,1321]],"Passatge dels Caputxins":[[2233,1606,2293,1664]],"Carrer de València":[[2655,1927,2744,1839]],"Passatge de Mercedes":[[1296,405,1394,358]],"Placeta de Montserrat Riera Moreno":[[1056,366,1056,366]],"Passeig de Gràcia":[[1652,1890,1648,1887],[1706,1924,1682,1899,1652,1890]],"Carrer de Magdalena E. Blanc":[[1262,1239,1205,1259]],"Carrer de Marià Cubí":[[1174,1694,981,1846],[981,1846,890,1918]],"Carrer de l'Avenir":[[935,1969,1024,1902]],"Carrer de Santa Carolina":[[2591,521,2692,445]],"Carrer de Septimània":[[777,1066,845,1030]]}};
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = !!(window.gsap && window.ScrollTrigger);
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+
+  // The network. Barcelona numbers streets from the sea end, or from the Llobregat side for streets that run along the coast.
+  const LIT = ['Travessera de Gràcia', 'Carrer de Verdi', "Carrer d'Astúries", 'Carrer de Torrijos'];
+  const NUMBERS = { 'Travessera de Gràcia': [110, 400], 'Carrer de Verdi': [1, 330], "Carrer d'Astúries": [1, 90], 'Carrer de Torrijos': [1, 80] };
+  const SHORT = n => n.replace(/^Carrer (de la |de les |dels |del |de |d’|d')?/, '');
+  const HERO_PLACES = ['Plaça del Sol', 'Plaça del Diamant', 'Plaça de la Llibertat', 'Plaça de Rovira i Trias'];
+  const CROWDED = ['Plaça del Diamant', 'Plaça del Sol', 'Plaça del Nord'];
+  const ALL_PLACES = [...HERO_PLACES, 'Plaça del Nord', 'Plaça de la Vila de Gràcia', 'Plaça d\'en Joanic', 'Plaça de Lesseps', 'Plaça de Trilla', 'Plaça de Gal·la Placídia'];
+  const LEFT = ['Plaça del Diamant'];
+
+  const pairs = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
+  const LINES = Object.fromEntries(LIT.map(n => [n, pairs(MAP.lit[n])]));
+  const dOf = p => 'M' + p.map(q => q[0].toFixed(0) + ' ' + q[1].toFixed(0)).join('L');
+  const lenOf = p => { let l = 0; for (let i = 1; i < p.length; i++) l += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return l; };
+  const pointAt = (p, f) => {
+    let target = lenOf(p) * f;
+    for (let i = 1; i < p.length; i++) {
+      const seg = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+      if (target <= seg || i === p.length - 1) { const t = Math.min(1, target / seg); return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t]; }
+      target -= seg;
+    }
+    return p[p.length - 1];
+  };
+  const bboxOf = list => {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    list.forEach(p => p.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }));
+    return { x0, y0, x1, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 };
+  };
+  const el = (tag, attrs = {}, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+  // Draw the map into an svg: the street grid, the lit network, labels and squares.
+  function drawMap(svg, { id, labels = false, places = [], hit = false, pulse = false }) {
+    el('use', { href: '#grid' }, svg);
+    const placeLayer = el('g', { class: 'places' }, svg);
+    places.forEach(n => {
+      const p = MAP.places[n]; if (!p) return;
+      const g = el('g', { class: CROWDED.includes(n) ? 'place crowded' : 'place', transform: `translate(${p[0]} ${p[1]})` }, placeLayer);
+      const inner = el('g', {}, g);
+      el('rect', { x: -3.5, y: -3.5, width: 7, height: 7 }, inner);
+      const left = LEFT.includes(n);
+      const t = el('text', left ? { x: -9, y: -5, 'text-anchor': 'end' } : { x: 9, y: 4 }, inner); t.textContent = n;
+    });
+    const query = el('g', { class: 'query-layer' }, svg);
+    const net = el('g', { class: 'net' }, svg);
+    const paths = {}, pulses = {}, names = {};
+    LIT.forEach((n, i) => {
+      const p = LINES[n];
+      paths[n] = el('path', { class: 'lit', d: dOf(p), pathLength: 1, 'data-name': n }, net);
+      if (pulse) pulses[n] = el('path', { class: 'pulse', d: dOf(p), pathLength: 1 }, net);
+      if (labels) {
+        const ltr = p[0][0] <= p[p.length - 1][0] ? p : p.slice().reverse();
+        el('path', { id: `${id}-l${i}`, d: dOf(ltr), fill: 'none' }, net);
+        const t = el('text', { class: 'lbl', dy: '-0.7em' }, net);
+        const tp = el('textPath', { href: `#${id}-l${i}`, startOffset: { 'Carrer de Verdi': '66%', 'Travessera de Gràcia': '52%', 'Carrer de Torrijos': '40%' }[n] || '40%', 'text-anchor': 'middle' }, t);
+        tp.textContent = n;
+        names[n] = t;
+      }
+      if (hit) el('path', { class: 'hit', d: dOf(p), 'data-name': n }, net);
+    });
+    return { svg, paths, pulses, names, query, placeLayer, net };
+  }
+
+  // Frame a camera {x, y, s} (map metres, pixels per metre) at a point of the svg box.
+  function frame(svg, cam, fx, fy) {
+    const r = svg.getBoundingClientRect();
+    const w = r.width / cam.s, h = r.height / cam.s;
+    const x0 = cam.x - fx * w, y0 = cam.y - fy * h;
+    svg.setAttribute('viewBox', `${x0.toFixed(2)} ${y0.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
+    svg.style.setProperty('--k', (1 / cam.s).toFixed(4));
+    return { x0, y0, s: cam.s, w: r.width, h: r.height };
+  }
+
+  /* ---------------- Hero map ---------------- */
+  const heroSvg = document.getElementById('hero-svg');
+  const heroMap = document.getElementById('hero-map');
+  const hero = drawMap(heroSvg, { id: 'h', labels: true, places: HERO_PLACES, hit: true });
+  const pin = document.getElementById('pin');
+  const pinLabel = document.getElementById('pin-label');
+  const mobile = () => matchMedia('(max-width: 760px)').matches;
+
+  const CORE = { x: 1545, y: 1235 };
+  let heroCam = { x: CORE.x, y: CORE.y, s: 1 };
+  let heroFocus = { fx: 0.7, fy: 0.5 };
+  let pinAt = null;
+  let heroView = null;
+
+  function heroBase() {
+    const r = heroMap.getBoundingClientRect();
+    if (mobile()) return { s: clamp(r.width / 1150, 0.28, 0.6), fx: 0.5, fy: 0.5 };
+    return { s: clamp(r.width / 1560, 0.5, 1.1), fx: 0.69, fy: 0.5 };
+  }
+  function renderHero() {
+    heroView = frame(heroSvg, heroCam, heroFocus.fx, heroFocus.fy);
+    if (pinAt) {
+      pin.style.left = ((pinAt[0] - heroView.x0) * heroView.s).toFixed(1) + 'px';
+      pin.style.top = ((pinAt[1] - heroView.y0) * heroView.s).toFixed(1) + 'px';
+    }
+  }
+  function resetHero() {
+    const b = heroBase();
+    heroCam = { x: pinAt ? heroCam.x : CORE.x, y: pinAt ? heroCam.y : CORE.y, s: b.s };
+    heroFocus = { fx: b.fx, fy: b.fy };
+    renderHero();
+  }
+  resetHero();
+
+  function moveHeroTo(x, y) {
+    const to = { x, y };
+    if (reduce || !hasGsap) { heroCam.x = x; heroCam.y = y; renderHero(); return; }
+    gsap.to(heroCam, { x: to.x, y: to.y, duration: 1.1, ease: 'power3.inOut', onUpdate: renderHero, overwrite: true });
+  }
+
+  /* ---------------- Checker ---------------- */
+  const norm = v => v.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’'.,/·]/g, ' ').replace(/\s+/g, ' ').trim();
+  const strip = v => norm(v).replace(/^(c |c\/|calle |carrer |avinguda |av |avenida |passatge |pje |placa |plaza |pl )/, '').replace(/^(de la |de les |dels |del |de |d )/, '').trim();
+  const NETWORK = [
+    { name: 'Carrer de Verdi', test: s => s.includes('verdi') },
+    { name: 'Carrer de Torrijos', test: s => s.includes('torrijos') },
+    { name: "Carrer d'Astúries", test: s => s.includes('asturi') },
+    { name: 'Travessera de Gràcia', test: s => /traves+era|trav\b/.test(s) && s.includes('gracia') },
+  ];
+  const INDEX = Object.keys(MAP.index).map(n => ({ name: n, key: strip(n) }));
+  function findStreet(input) {
+    const k = strip(input); if (!k) return null;
+    return INDEX.find(x => x.key === k) || INDEX.find(x => x.key.startsWith(k)) || (k.length > 3 && INDEX.find(x => x.key.includes(k))) || null;
+  }
+
+  const datalist = document.getElementById('streets');
+  [...new Set(['Carrer de Verdi', 'Carrer de Torrijos', "Carrer d'Astúries", 'Travessera de Gràcia', ...INDEX.map(x => x.name).sort((a, b) => a.localeCompare(b, 'ca'))])]
+    .forEach(n => { const o = document.createElement('option'); o.value = n.replace("'", '’'); datalist.appendChild(o); });
+
+  const form = document.getElementById('check');
+  const street = document.getElementById('street');
+  const number = document.getElementById('number');
+  const error = document.getElementById('check-error');
+  const result = document.getElementById('result');
+  const body = document.getElementById('result-body');
+  const planLine = document.getElementById('plan-line');
+  let plan = null;
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const unit = s => esc(s).replace(/(\d) (Mb|Gb)/g, '$1 $2');
+  const pretty = s => s.replace(/'/g, '’');
+
+  function setPlan(name, price) {
+    plan = { name, price };
+    planLine.hidden = false;
+    planLine.innerHTML = `Your plan: <strong>${unit(name)}</strong>, €${price} a month. <button type="button" id="change-plan">Change plan</button>`;
+    document.getElementById('change-plan').addEventListener('click', () => document.getElementById('plans').scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' }));
+    if (result.classList.contains('open') && body.dataset.state === 'yes') form.requestSubmit();
+  }
+  document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => {
+    setPlan(b.dataset.plan, b.dataset.price);
+    form.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    setTimeout(() => (street.value ? number : street).focus({ preventScroll: true }), reduce ? 0 : 420);
+  }));
+
+  function show(html, state) {
+    body.innerHTML = html;
+    body.dataset.state = state;
+    result.classList.add('open');
+  }
+  function clearMap() {
+    Object.values(hero.paths).forEach(p => p.classList.remove('is-hit'));
+    hero.query.replaceChildren();
+  }
+  function closeResult() {
+    result.classList.remove('open');
+    body.dataset.state = '';
+    clearMap();
+    pin.hidden = true; pinAt = null;
+  }
+  function showPin(pt, label, notYet) {
+    pinAt = pt;
+    pinLabel.textContent = label;
+    pin.classList.toggle('not-yet', !!notYet);
+    pin.hidden = false;
+    renderHero();
+    moveHeroTo(pt[0], pt[1]);
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let s = street.value.trim().replace(/\s+/g, ' ');
+    let n = number.value.trim().replace(/\s+/g, ' ');
+    const both = s.match(/^(.*\D)[\s,]+(\d+\S*)$/);
+    if (!n && both) { s = both[1].replace(/,$/, '').trim(); n = both[2]; street.value = s; number.value = n; }
+    street.removeAttribute('aria-invalid');
+    number.removeAttribute('aria-invalid');
+    error.textContent = '';
+
+    if (!s) {
+      closeResult();
+      street.setAttribute('aria-invalid', 'true');
+      error.textContent = 'Enter your street, for example Carrer de Verdi';
+      street.focus();
+      return;
+    }
+    if (!/\d/.test(n)) {
+      closeResult();
+      number.setAttribute('aria-invalid', 'true');
+      error.textContent = 'Enter the building number, for example 32';
+      number.focus();
+      return;
+    }
+    clearMap();
+    const num = parseInt(n, 10);
+    const hit = NETWORK.find(x => x.test(norm(s)));
+    if (hit) {
+      const address = `${pretty(hit.name)} ${n}`;
+      const [a, b] = NUMBERS[hit.name];
+      const pt = pointAt(LINES[hit.name], clamp((num - a) / (b - a), 0.03, 0.97));
+      hero.paths[hit.name].classList.add('is-hit');
+      showPin(pt, `${pretty(SHORT(hit.name))} ${n}`);
+      const p = plan;
+      const href = `join.html?street=${encodeURIComponent(hit.name)}&number=${encodeURIComponent(n)}` + (p ? `&plan=${encodeURIComponent(p.name)}` : '');
+      show(`
+        <h3><span translate="no">${esc(address)}</span> <span class="yes">is connected</span></h3>
+        <p>You can join today. After you sign up, we’ll agree a day to connect your home.</p>
+        <div class="actions">
+          <a class="btn btn-lamp" href="${href}">${p ? `Join with ${unit(p.name)}` : 'Become a member'}</a>
+          <span class="per">${p ? `€50 share once, then €${p.price} a month` : '€50 share once, then from €24 a month'}</span>
+        </div>`, 'yes');
+    } else {
+      const found = findStreet(s);
+      const name = found ? found.name : s;
+      const address = `${pretty(name)} ${n}`;
+      if (found) {
+        const lines = MAP.index[found.name].map(pairs);
+        lines.forEach(p => el('path', { class: 'query', d: dOf(p) }, hero.query));
+        const bb = bboxOf(lines);
+        let best = lines[0][0], bd = Infinity;
+        lines.forEach(p => p.forEach(q => { const d = Math.hypot(q[0] - bb.cx, q[1] - bb.cy); if (d < bd) { bd = d; best = q; } }));
+        showPin(best, `${pretty(SHORT(found.name))} ${n}`, true);
+      } else {
+        pin.hidden = true; pinAt = null;
+      }
+      show(`
+        <h3>Not yet at <span translate="no">${esc(address)}</span></h3>
+        <p>${found ? 'It’s on the map, just not on the network yet.' : ''} We’ll tell you when the network reaches your building.</p>
+        <form class="notify" id="notify-form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="notify-error">
+          </div>
+          <button class="btn btn-lamp" type="submit">Tell me</button>
+          <p class="error" id="notify-error" aria-live="polite"></p>
+        </form>`, 'no');
+      document.getElementById('notify-form').addEventListener('submit', ev => {
+        ev.preventDefault();
+        const email = document.getElementById('email');
+        const err = document.getElementById('notify-error');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+          email.setAttribute('aria-invalid', 'true');
+          err.textContent = 'Enter an email address, like name@example.com';
+          email.focus();
+          return;
+        }
+        show(`
+          <h3>Thanks, you’re on the list</h3>
+          <p>We’ll write to <strong>${esc(email.value.trim())}</strong> when <span translate="no">${esc(address)}</span> is connected.</p>`, 'listed');
+      });
+    }
+  });
+
+  heroSvg.addEventListener('pointerover', e => { const h = e.target.closest('.hit'); if (h) hero.paths[h.dataset.name].classList.add('is-hover'); });
+  heroSvg.addEventListener('pointerout', e => { const h = e.target.closest('.hit'); if (h) hero.paths[h.dataset.name].classList.remove('is-hover'); });
+  // A lit street on the map fills in the form.
+  heroSvg.addEventListener('click', e => {
+    const h = e.target.closest('.hit'); if (!h) return;
+    street.value = pretty(h.dataset.name);
+    number.focus();
+  });
+
+  /* ---------------- Scene: street by street ---------------- */
+  const sceneSvg = document.getElementById('scene-svg');
+  const scene = drawMap(sceneSvg, { id: 's', pulse: true, labels: true, places: ALL_PLACES });
+  const stepsEl = [...document.querySelectorAll('.step')];
+  const countEl = document.getElementById('count');
+  const NET_BOX = bboxOf(Object.values(LINES));
+  let keys = [], centres = [], litMax = LIT.map(() => 0), countMax = 0;
+
+  function sceneKeys() {
+    const r = sceneSvg.getBoundingClientRect();
+    const W = r.width || innerWidth, H = r.height || innerHeight;
+    const m = mobile();
+    const fit = (b, fw, fh, lo, hi) => clamp(Math.min(W * fw / Math.max(b.w, 1), H * fh / Math.max(b.h, 1)), lo, hi);
+    const fx = m ? 0.5 : 0.68, fy = m ? 0.66 : 0.5;
+    const overview = { x: NET_BOX.cx, y: NET_BOX.cy, s: fit(NET_BOX, m ? 0.9 : 0.5, m ? 0.36 : 0.82, 0.12, 1.2), fx, fy: m ? 0.78 : fy };
+    keys = { intro: { ...overview, s: overview.s * 0.78 }, overview, close: m ? 0.9 : 1.45, fx, fy };
+    const top = scrollY;
+    centres = stepsEl.map(s => { const b = s.getBoundingClientRect(); return b.top + top + b.height / 2 - innerHeight / 2; });
+  }
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const mix = (a, b, t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), s: Math.exp(lerp(Math.log(a.s), Math.log(b.s), t)), fx: lerp(a.fx, b.fx, t), fy: lerp(a.fy, b.fy, t) });
+  // Each street lights over a window of scroll around its step; the camera rides the head of the light.
+  const windowOf = i => { const c = centres[i + 1], prev = centres[i]; const a = c - 0.66 * (c - prev); return [a, a + 0.8 * (c - prev)]; };
+  const head = (i, t) => { const p = pointAt(LINES[LIT[i]], t); return { x: p[0], y: p[1], s: keys.close, fx: keys.fx, fy: keys.fy }; };
+  function camAt(y) {
+    const wins = LIT.map((n, i) => windowOf(i));
+    if (y <= centres[0]) return keys.intro;
+    if (y < wins[0][0]) return mix(keys.intro, head(0, 0), ease(clamp((y - centres[0]) / (wins[0][0] - centres[0]))));
+    for (let i = 0; i < LIT.length; i++) {
+      const [a, b] = wins[i];
+      if (y <= b) return head(i, clamp((y - a) / (b - a)));
+      const next = wins[i + 1];
+      if (next && y < next[0]) return mix(head(i, 1), head(i + 1, 0), ease(clamp((y - b) / (next[0] - b))));
+    }
+    const last = wins[LIT.length - 1][1], end = centres[centres.length - 1];
+    return mix(head(LIT.length - 1, 1), keys.overview, ease(clamp((y - last) / (end - last))));
+  }
+  function renderScene(y) {
+    const cam = camAt(y);
+    frame(sceneSvg, cam, cam.fx, cam.fy);
+    sceneSvg.classList.toggle('far', cam.s < 0.8);
+    LIT.forEach((n, i) => {
+      const [a, b] = windowOf(i);
+      const live = clamp((y - a) / (b - a));
+      litMax[i] = Math.max(litMax[i], live);
+      scene.paths[n].style.strokeDashoffset = (1 - litMax[i]).toFixed(4);
+      scene.names[n].style.opacity = litMax[i] > 0.55 ? 1 : 0;
+      const pu = scene.pulses[n];
+      pu.style.opacity = live > 0.002 && live < 0.998 ? 1 : 0;
+      pu.style.strokeDashoffset = (0.05 - live).toFixed(4);
+    });
+    const cf = centres[centres.length - 1], cp = centres[centres.length - 2];
+    const k = clamp((y - (cp + 0.3 * (cf - cp))) / (0.65 * (cf - cp)));
+    countMax = Math.max(countMax, easeOut(k));
+    countEl.textContent = Math.round(2140 * countMax).toLocaleString('en-GB');
+  }
+  function finalScene() {
+    litMax = LIT.map(() => 1); countMax = 1;
+    const o = keys.overview;
+    frame(sceneSvg, o, o.fx, o.fy);
+    sceneSvg.classList.toggle('far', o.s < 0.8);
+    LIT.forEach(n => { scene.paths[n].style.strokeDashoffset = 0; scene.pulses[n].style.opacity = 0; scene.names[n].style.opacity = 1; });
+    countEl.textContent = '2,140';
+  }
+
+  sceneKeys();
+  if (reduce || !hasGsap) {
+    finalScene();
+    addEventListener('resize', () => { sceneKeys(); finalScene(); });
+  } else {
+    let target = scrollY, cur = scrollY, running = false;
+    const tick = () => {
+      cur += (target - cur) * 0.16;
+      if (Math.abs(target - cur) < 0.4) { cur = target; running = false; gsap.ticker.remove(tick); }
+      renderScene(cur);
+    };
+    ScrollTrigger.create({
+      trigger: '.scene', start: 'top bottom', end: 'bottom top',
+      onUpdate: self => { target = self.scroll(); if (!running) { running = true; gsap.ticker.add(tick); } },
+      onRefresh: () => { sceneKeys(); renderScene(scrollY); },
+    });
+    renderScene(scrollY);
+  }
+
+  /* ---------------- Load and reveals ---------------- */
+  if (!reduce && hasGsap) {
+    const lit = Object.values(hero.paths);
+    gsap.set(lit, { strokeDashoffset: 1 });
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    tl.fromTo('#hero-map svg', { clipPath: 'circle(0% at 70% 47%)' }, { clipPath: 'circle(140% at 70% 47%)', duration: 1.5, ease: 'power2.out', clearProps: 'clipPath' }, 0)
+      .from('.hero-title .line > span', { yPercent: 104, duration: 1.0, stagger: 0.08 }, 0.1)
+      .to(lit, { strokeDashoffset: 0, duration: 0.85, stagger: 0.13, ease: 'power2.inOut' }, 0.42)
+      .from('#hero-map .lbl, #hero-map .places', { opacity: 0, duration: 0.5 }, 1.15)
+      .from(['.lede', '.check'], { y: 18, opacity: 0, duration: 0.8, stagger: 0.07, clearProps: 'transform' }, 0.45)
+      .from('.rail .plan, .rail .share', { yPercent: 40, opacity: 0, duration: 0.8, stagger: 0.06, clearProps: 'transform' }, 0.55);
+
+    gsap.utils.toArray('.member-copy > *, .ledger > div, .assembly-side > *, .foot-row > *').forEach(n => {
+      gsap.from(n, { y: 32, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'clamp(top 92%)', once: true } });
+    });
+    gsap.fromTo('.member-photo', { clipPath: 'inset(14% 0 14% 0)' }, { clipPath: 'inset(0% 0 0% 0)', duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.member', start: 'top 80%', once: true } });
+    gsap.fromTo('.member-photo img', { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.member', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+    gsap.from('.day', { yPercent: 22, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.assembly', start: 'top 75%', once: true } });
+    gsap.from('.date', { y: 40, opacity: 0, duration: 1.0, ease: 'expo.out', delay: 0.08, scrollTrigger: { trigger: '.assembly', start: 'top 75%', once: true } });
+    gsap.from('.foot-line', { scaleX: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.foot', start: 'clamp(top 85%)', once: true } });
+  } else {
+    Object.values(hero.paths).forEach(p => { p.style.strokeDashoffset = 0; });
+  }
+
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resetHero, 120); });
+  document.fonts && document.fonts.ready.then(() => hasGsap && ScrollTrigger.refresh());
+
+  /* ---------------- Calendar ---------------- */
+  document.getElementById('add-calendar').addEventListener('click', () => {
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fibra Gracia//Assembly//EN',
+      'BEGIN:VEVENT', 'UID:assembly-2027@fibragracia', 'DTSTAMP:20261203T000000Z',
+      'DTSTART;VALUE=DATE:20270121', 'DTEND;VALUE=DATE:20270122',
+      'SUMMARY:Fibra Gràcia yearly assembly', 'LOCATION:Casal del Barri\\, Gràcia\\, Barcelona',
+      'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'fibra-gracia-assembly-2027.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+})();
+</script>
+</body>
+</html>

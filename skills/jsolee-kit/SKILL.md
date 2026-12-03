@@ -13,7 +13,7 @@ How we build interfaces: direction first, real references, one signature moment,
 2. **Pull 2-3 references per section** from [references/inspiration.md](references/inspiration.md). Say what you take from each one (layout, rhythm, type, motion). Never copy a page.
 3. **Build** with the stack skills (see map below). For a component, background or texture, check the libraries in [references/inspiration.md](references/inspiration.md) before drawing it from scratch.
 4. **One signature motion moment**, not everything moving. GSAP for scroll and timelines, Motion for component state. Honor `prefers-reduced-motion`; anything looping more than 5 s gets a pause control (WCAG 2.2.2).
-5. **Polish** with `emil-design-eng` and `make-interfaces-feel-better`, then the `web-design-guidelines` checklist.
+5. **Polish** with `emil-design-eng` and `make-interfaces-feel-better`, then the `web-design-guidelines` checklist. For a client-facing page, then take it to gallery level with [references/gallery.md](references/gallery.md).
 6. **Audit**: `impeccable` audit, `frontend-a11y`, a copy pass that removes phrases that sound like AI, then the 20 signals in [references/slop.md](references/slop.md).
 
 ## Skill map
@@ -56,11 +56,12 @@ Left alone, today's models converge on one look. If your work could wear it, sta
 - The usual escape is a default too: a flat yellow field with a black grotesk.
 - Its newer ornaments: dithered or halftone images, ASCII art, a rounded tile behind every icon, mesh-gradient backgrounds.
 
-## Commit
+## Commit, at the right volume
 
-Make it obvious from across the room:
+Make it obvious from across the room, as loud as the business needs. Loud is for launches: a bakery sells appetite, a clinic trust, a bar a night out.
 
-- One move you can say in five words, big enough to carry the page: a full-bleed color field, display type above 120 px, a layout that breaks nav-hero-cards, the product filling the first screen.
+- One move you can say in five words, big enough to carry the page: a full-bleed photo or color field, display type above 120 px, a layout that breaks nav-hero-cards, the product filling the first screen.
+- Real material first: photos of the product, the place or the people, and the real interface. Never decoration standing in for them.
 - One working thing, not a picture of it: a calculator, a live demo, a control that changes the page.
 - Type from a specific place: a foundry, an era, a sign, a manual. Not the first font that comes to mind.
 

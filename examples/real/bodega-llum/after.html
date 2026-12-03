@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bodega Llum · Natural wine bar in Poblenou, Barcelona</title>
+<meta name="description" content="Natural wine bar and kitchen on Carrer de Pujades 112, Poblenou. Twelve wines by the glass, small plates that change every week. Tuesday to Saturday from 18:00.">
+<meta name="theme-color" content="#16120e">
+<script>
+  (() => {
+    const d = document.documentElement;
+    d.classList.add('js');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      d.classList.add('intro');
+      setTimeout(() => d.classList.remove('intro'), 3000);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1662738221342-8106801cee08?w=2400&q=80&auto=format&fit=crop" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:FLAR,VOLM,wght@0..100,0..100,100..900&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BarOrPub",
+  "name": "Bodega Llum",
+  "description": "Natural wine bar and kitchen in Poblenou",
+  "servesCuisine": "Small plates",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Carrer de Pujades 112",
+    "postalCode": "08005",
+    "addressLocality": "Barcelona",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "18:00",
+    "closes": "23:59"
+  }],
+  "acceptsReservations": "True"
+}
+</script>
+<style>
+  :root {
+    --night: oklch(0.165 0.012 58);
+    --ground: oklch(0.2 0.014 60);
+    --ground-raised: oklch(0.245 0.017 62);
+    --ink: oklch(0.94 0.022 82);
+    --ink-soft: oklch(0.86 0.026 80);
+    --ink-muted: oklch(0.73 0.03 76);
+    --line: oklch(0.36 0.02 64);
+    --amber: oklch(0.8 0.13 70);
+    --amber-light: oklch(0.87 0.095 80);
+    --amber-deep: oklch(0.5 0.11 56);
+    --amber-ink: oklch(0.22 0.03 55);
+    --amber-alert: oklch(0.42 0.15 32);
+    --paper: oklch(0.95 0.017 88);
+    --paper-ink: oklch(0.25 0.02 55);
+    --paper-muted: oklch(0.47 0.025 60);
+
+    --gutter: clamp(1.25rem, 4.2vw, 4rem);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --radius: 0.75rem;
+    --flare: "FLAR" 100, "VOLM" 100;
+    --flare-text: "FLAR" 30, "VOLM" 0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--night);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+  }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Commissioner", ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.6;
+    font-variation-settings: var(--flare-text);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; font-variation-settings: var(--flare); }
+  p { margin: 0; text-wrap: pretty; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  img { display: block; max-width: 100%; height: auto; }
+  figure { margin: 0; }
+  a { color: inherit; text-decoration-thickness: from-font; text-underline-offset: 0.22em; }
+  ::selection { background: var(--amber); color: var(--amber-ink); }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+  [id] { scroll-margin-top: 4.5rem; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: absolute; left: var(--gutter); top: -4rem; z-index: 30;
+    background: var(--amber); color: var(--amber-ink);
+    padding: 0.75rem 1rem; border-radius: var(--radius); font-weight: 600; text-decoration: none;
+  }
+  .skip:focus { top: 1rem; }
+  [hidden] { display: none !important; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .nowrap { white-space: nowrap; }
+
+  /* Buttons and links */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3.25rem; padding: 0 1.5rem;
+    border: 0; border-radius: var(--radius);
+    background: var(--amber); color: var(--amber-ink);
+    font: inherit; font-weight: 600; font-size: 1.0625rem; line-height: 1.2;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+    transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+  }
+  .btn:not(:disabled):active { transform: scale(0.96); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:not(:disabled):hover { transform: translateY(-2px); }
+    .btn:not(:disabled):active { transform: scale(0.96); }
+  }
+  .btn-sm { min-height: 2.5rem; padding: 0 1rem; font-size: 0.9375rem; }
+  .text-link {
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-color: var(--amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+    transition: text-underline-offset 200ms var(--ease-out), color 200ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .text-link:hover { text-underline-offset: 0.5em; }
+  }
+  .nav-link {
+    text-decoration: none; position: relative; padding-block: 0.375rem;
+    background: linear-gradient(var(--amber), var(--amber)) 0 100% / 0 2px no-repeat;
+    transition: background-size 260ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover { background-size: 100% 2px; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; background: var(--night); }
+  .stage {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: max(100svh, 40rem);
+  }
+  .hero-media { position: absolute; inset: 0; z-index: -1; }
+  .hero-frame { position: absolute; inset: 0; transform-origin: 30% 50%; }
+  .hero-media img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: var(--hero-pos, 50% 50%);
+  }
+  .hero-night { position: absolute; inset: 0; background: var(--night); opacity: 0.5; }
+  .hero-lit {
+    --r: 26vmax; --lx: 58%; --ly: 46%;
+    filter: saturate(1.06) brightness(1.06);
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--lx) var(--ly), #000 0%, #000 22%, rgb(0 0 0 / 0.55) 55%, transparent 100%);
+            mask-image: radial-gradient(circle var(--r) at var(--lx) var(--ly), #000 0%, #000 22%, rgb(0 0 0 / 0.55) 55%, transparent 100%);
+  }
+
+  .hero-top {
+    position: absolute; inset: 0 0 auto 0; z-index: 3;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem;
+    padding: 1.75rem var(--gutter);
+    font-size: 0.9375rem; line-height: 1.45;
+  }
+  .hero-when { color: var(--ink); }
+  .hero-when b { font-weight: 600; }
+  .hero-when span { display: block; color: var(--ink-soft); }
+  .site-nav { display: flex; align-items: center; gap: 2rem; }
+  .site-nav .nav-link { font-size: 1rem; }
+
+  .hero h1 {
+    position: absolute; left: var(--gutter); bottom: clamp(1.25rem, 3.4vw, 3rem); z-index: 2;
+    line-height: 1; letter-spacing: 0;
+  }
+  .h1-a, .h1-b { display: block; overflow: hidden; }
+  .h1-a > span, .h1-b > span { display: block; }
+  .h1-a {
+    font-size: clamp(2rem, 4.2vw, 4rem); font-weight: 560; line-height: 1.05;
+    padding-left: 0.04em; letter-spacing: 0;
+    margin-bottom: -0.04em;
+  }
+  .h1-b {
+    font-size: clamp(8.5rem, 25vw, 25rem); font-weight: 240;
+    line-height: 0.86; letter-spacing: -0.02em;
+    margin-left: -0.06em;
+    padding-bottom: 0.02em;
+  }
+
+  .hero-side {
+    position: absolute; right: var(--gutter); bottom: clamp(2rem, 4.6vw, 4.25rem); z-index: 2;
+    width: min(25rem, 30vw);
+  }
+  .lead { font-size: clamp(1.125rem, 1.35vw, 1.3125rem); line-height: 1.5; color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 1.75rem; }
+
+  .intro .hero-night { opacity: 0.94; }
+  .intro .hero-lit { --r: 0vmax; }
+  .intro .h1-a > span, .intro .h1-b > span { transform: translateY(110%); }
+  .intro .hero-top, .intro .hero-side { opacity: 0; }
+
+  /* Compact bar after the hero */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+    padding: 0.625rem var(--gutter);
+    background: var(--night);
+    transform: translateY(-105%); visibility: hidden;
+    transition: transform 360ms var(--ease-out), visibility 0s linear 360ms;
+  }
+  .bar.is-on { transform: none; visibility: visible; transition: transform 360ms var(--ease-out); }
+  .bar-brand { font-weight: 600; font-size: 1.125rem; text-decoration: none; font-variation-settings: var(--flare); }
+  .bar .site-nav { gap: 1.75rem; }
+  .bar .nav-link { font-size: 0.9375rem; }
+
+  /* ---------- Section scaffolding ---------- */
+  .wrap { padding-inline: var(--gutter); }
+  .display {
+    font-size: clamp(3.5rem, 8.6vw, 8.75rem);
+    font-weight: 280; line-height: 0.92; letter-spacing: -0.02em;
+  }
+
+  /* ---------- Wines ---------- */
+  .wines { padding-block: clamp(6rem, 11vw, 10rem) clamp(5rem, 9vw, 8rem); }
+  .wines-head {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem;
+    align-items: end;
+  }
+  .wines-intro { max-width: 30rem; padding-bottom: 0.75rem; }
+  .wines-intro .dates { color: var(--ink); font-weight: 600; }
+  .wines-intro p + p { margin-top: 0.75rem; color: var(--ink-soft); }
+
+  .wines-body {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: clamp(2.5rem, 5vw, 6rem);
+    margin-top: clamp(3.5rem, 6vw, 5.5rem);
+    margin-left: calc(var(--gutter) * -1);
+  }
+  .pour {
+    position: sticky; top: 0; align-self: start;
+    height: 100svh;
+  }
+  .pour-glass {
+    position: absolute; inset: 0; overflow: hidden; background: oklch(0.14 0.01 60);
+  }
+  .pour-glass svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .pour-glass .tint, .pour-glass .shade {
+    transition: fill 700ms var(--ease-out), opacity 700ms var(--ease-out);
+  }
+  .pour-glass .tint { fill: var(--tint, transparent); opacity: var(--ta, 0); mix-blend-mode: color; }
+  .pour-glass .shade { fill: var(--shade, #fff); mix-blend-mode: multiply; }
+  .pour-cap {
+    position: absolute; left: var(--gutter); right: clamp(1.5rem, 3vw, 3rem); top: clamp(5.5rem, 13vh, 8rem);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: baseline;
+  }
+  .pour-cap .k { grid-column: 1 / -1; font-size: 0.875rem; color: var(--ink-soft); margin-bottom: 0.25rem; }
+  .pour-cap .n { font-size: 1.25rem; font-weight: 500; line-height: 1.3; font-variation-settings: var(--flare); }
+  .pour-cap .p { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+
+  .groups { padding-top: 0.25rem; }
+  .group + .group { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+  .group h3 {
+    font-size: 1rem; line-height: 1.3; font-weight: 500; color: var(--ink-muted);
+    font-variation-settings: "FLAR" 60, "VOLM" 0;
+    margin-bottom: 0.25rem;
+  }
+  .wine {
+    display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; column-gap: 1rem; align-items: baseline;
+    padding-block: 1rem 1.125rem;
+    cursor: default;
+  }
+  .dot {
+    width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--dot);
+    align-self: start; margin-top: clamp(0.6rem, 1.15vw, 1.05rem);
+    transition: transform 400ms var(--ease-out);
+  }
+  .wine.is-poured .dot { transform: scale(1.6); }
+  .wine-name {
+    font-size: clamp(1.5rem, 2.55vw, 2.5rem); font-weight: 420; line-height: 1.12;
+    font-variation-settings: var(--flare);
+    color: var(--ink-soft);
+    transition: color 300ms var(--ease-out);
+  }
+  .wine-price {
+    font-size: clamp(1.5rem, 2.55vw, 2.5rem); font-weight: 360; line-height: 1.12;
+    font-variant-numeric: tabular-nums; font-variation-settings: var(--flare);
+    color: var(--ink-soft);
+    transition: color 300ms var(--ease-out);
+  }
+  .wine-meta { grid-column: 2 / -1; margin-top: 0.375rem; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.5; }
+  .wine.is-poured .wine-name, .wine.is-poured .wine-price { color: var(--ink); }
+  .list-note { margin-top: 2.5rem; padding-left: 3.25rem; color: var(--ink-muted); font-size: 0.9375rem; }
+
+  .bottles {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem;
+    margin-top: clamp(4rem, 7vw, 6rem); align-items: end;
+  }
+  .bottles-photo { grid-column: 1 / span 5; }
+  .bottles-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; border-radius: 4px; }
+  .bottles-text { grid-column: 7 / span 6; padding-bottom: 1rem; }
+  .bottles-line {
+    font-size: clamp(2.25rem, 4.4vw, 4.25rem); font-weight: 300; line-height: 1.04; letter-spacing: 0;
+    font-variation-settings: var(--flare); text-wrap: balance;
+  }
+  .bottles-text p + p { margin-top: 1.5rem; color: var(--ink-soft); max-width: 30rem; }
+
+  /* ---------- Plates: the card on the table ---------- */
+  .plates { background: var(--ground); overflow-x: clip; }
+  .table { position: relative; overflow: hidden; min-height: clamp(52rem, 118vh, 70rem); }
+  .table-photo { position: absolute; inset: -6% 0; }
+  .table-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+  .card {
+    position: relative; z-index: 1;
+    width: min(35rem, 100% - 2 * var(--gutter));
+    margin: clamp(5rem, 12vh, 9rem) clamp(var(--gutter), 11vw, 11rem) clamp(5rem, 12vh, 9rem) auto;
+    padding: clamp(2rem, 3.2vw, 3rem) clamp(1.75rem, 3vw, 2.75rem) clamp(1.75rem, 2.6vw, 2.5rem);
+    background: var(--paper); color: var(--paper-ink);
+    border-radius: 3px;
+    rotate: -2.2deg;
+    box-shadow: 0 2px 4px oklch(0.12 0.02 50 / 0.35), 0 28px 60px oklch(0.12 0.02 50 / 0.45);
+    font-variation-settings: "FLAR" 0, "VOLM" 0;
+  }
+  .card-head { text-align: center; padding-bottom: 1.75rem; }
+  .card-brand { font-size: 0.875rem; font-weight: 600; font-variation-settings: var(--flare); }
+  .card-brand .when { font-weight: 400; color: var(--paper-muted); font-variation-settings: "FLAR" 0, "VOLM" 0; }
+  .card-brand { margin-top: 0.75rem; }
+  .card h2 {
+    font-size: clamp(3.5rem, 5.6vw, 5.25rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.02em;
+    font-variation-settings: var(--flare);
+  }
+  .card-intro { margin: 0.875rem auto 0; max-width: 24rem; font-size: 1rem; color: var(--paper-muted); text-wrap: balance; }
+  .dish { padding-block: 0.6875rem; }
+  .dish-row { display: flex; align-items: baseline; gap: 0.5rem; }
+  .dish-name { font-weight: 600; font-size: 1.1875rem; line-height: 1.35; }
+  .dish-row::after { content: none; }
+  .leader { flex: 1; min-width: 1.5rem; border-bottom: 1.5px dotted oklch(0.7 0.02 70); translate: 0 -0.3em; }
+  .dish-price { font-variant-numeric: tabular-nums; font-size: 1.1875rem; }
+  .dish-meta { font-size: 1rem; color: var(--paper-muted); line-height: 1.45; margin-top: 0.0625rem; }
+  .card-foot { margin-top: 1.5rem; padding-top: 1.25rem; font-size: 0.875rem; color: var(--paper-muted); text-align: center; text-wrap: balance; }
+
+  /* ---------- Booking: the ticket ---------- */
+  .book { padding-block: clamp(6rem, 11vw, 10rem) clamp(6rem, 10vw, 9rem); background: var(--ground); overflow-x: clip; }
+  .ticket-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 2.5rem; align-items: end; margin-bottom: clamp(2rem, 3.4vw, 3rem); }
+  .ticket-head h2 {
+    font-size: clamp(3.25rem, 6.2vw, 6.25rem); font-weight: 300; line-height: 0.92; letter-spacing: -0.02em;
+  }
+  .ticket-head .notes { max-width: 25rem; font-size: 1rem; font-weight: 500; padding-bottom: 0.25rem; }
+  .ticket-head .notes p + p { margin-top: 0.5rem; }
+  .ticket-head a { text-decoration-color: var(--amber-ink); text-decoration-thickness: 1.5px; }
+
+  .ticket {
+    --notch: 1.125rem;
+    --stub: clamp(17rem, 27vw, 23rem);
+    position: relative;
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--stub);
+    background: var(--amber); color: var(--amber-ink);
+    border-radius: 1rem;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+            mask:
+      radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    font-variation-settings: "FLAR" 30, "VOLM" 0;
+  }
+  .ticket ::selection { background: var(--amber-ink); color: var(--amber); }
+  .ticket :focus-visible { outline-color: var(--amber-ink); }
+  .ticket-main { padding: clamp(1.5rem, 3.2vw, 3rem); min-width: 0; }
+  .ticket-stub {
+    position: relative;
+    display: flex; flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 2.6vw, 2.5rem);
+    background-image: linear-gradient(var(--amber-deep) 50%, transparent 0);
+    background-size: 2px 12px; background-repeat: repeat-y; background-position: 0 0;
+  }
+
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .field + .field, .field + .row, .row + .field { margin-top: 2rem; }
+  legend, .label { display: block; padding: 0; margin-bottom: 0.75rem; font-size: 0.9375rem; font-weight: 650; }
+
+  .days {
+    display: flex; gap: 0.5rem; overflow-x: auto;
+    scroll-snap-type: x proximity; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
+    scrollbar-width: none; padding: 3px; margin: -3px;
+  }
+  .days::-webkit-scrollbar { display: none; }
+  .times { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+
+  .chip { position: relative; scroll-snap-align: start; flex: 1 0 4.5rem; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; pointer-events: none; }
+  .chip-face {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 2.875rem; padding: 0.5rem 0.625rem;
+    border: 1.5px solid var(--amber-deep); border-radius: 0.625rem;
+    cursor: pointer; text-align: center; line-height: 1.25;
+    font-variant-numeric: tabular-nums; font-weight: 500;
+    transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  }
+  .day .chip-face { min-height: 4rem; }
+  .dow { font-size: 0.8125rem; font-weight: 500; }
+  .dom { font-weight: 650; font-size: 1rem; }
+  .chip input:checked + .chip-face { background: var(--amber-ink); border-color: var(--amber-ink); color: var(--amber); }
+  .chip input:focus-visible + .chip-face { outline: 2px solid var(--amber-ink); outline-offset: 3px; }
+  .chip input:disabled + .chip-face {
+    cursor: not-allowed; border-color: transparent; color: var(--amber-deep);
+    text-decoration: line-through; text-decoration-color: var(--amber-deep);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .chip input:not(:disabled):not(:checked) + .chip-face:hover { transform: translateY(-2px); background: var(--amber-light); }
+  }
+
+  .row.two { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .stepper {
+    display: inline-flex; align-items: center;
+    border: 1.5px solid var(--amber-deep); border-radius: 0.625rem; min-height: 3.25rem;
+  }
+  .stepper button {
+    width: 3rem; height: 3.125rem; border: 0; background: none; color: var(--amber-ink);
+    font: inherit; font-size: 1.375rem; line-height: 1; cursor: pointer; border-radius: 0.625rem;
+    transition: transform 160ms var(--ease-out);
+  }
+  .stepper button:not(:disabled):active { transform: scale(0.9); }
+  .stepper button:disabled { color: var(--amber-deep); cursor: not-allowed; }
+  .stepper output { min-width: 1.75rem; text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .hint { margin-top: 0.5rem; font-size: 0.875rem; }
+
+  .input {
+    display: block; width: 100%; min-height: 3.25rem; padding: 0 1rem;
+    background: var(--amber-light); color: var(--amber-ink);
+    border: 1.5px solid var(--amber-deep); border-radius: 0.625rem;
+    font: inherit; font-size: 1rem; font-weight: 500;
+    transition: border-color 160ms var(--ease-out);
+  }
+  .input::placeholder { color: var(--amber-deep); }
+  .input:focus-visible { outline: 2px solid var(--amber-ink); outline-offset: 1px; border-color: var(--amber-ink); }
+  .input[aria-invalid="true"] { border-color: var(--amber-alert); }
+  .error { margin-top: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--amber-alert); }
+
+  .stub-day {
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem); font-weight: 450; line-height: 1.05;
+    font-variation-settings: var(--flare);
+  }
+  .stub-time {
+    font-size: clamp(4rem, 7vw, 6.5rem); font-weight: 260; line-height: 0.95; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; font-variation-settings: var(--flare);
+    margin-top: 0.25rem;
+  }
+  .stub-people { margin-top: 0.5rem; font-size: 1.125rem; font-weight: 600; }
+  .stub-foot { margin-top: auto; padding-top: 2rem; }
+  .btn-ink { background: var(--amber-ink); color: var(--amber); width: 100%; }
+  .btn-ink[aria-busy="true"] { cursor: progress; }
+  .btn-ink:disabled:not([aria-busy="true"]) { background: var(--amber-deep); color: var(--amber-ink); cursor: not-allowed; }
+  .fine { margin-top: 0.875rem; font-size: 0.875rem; }
+
+  .stamp {
+    position: absolute; right: clamp(1.5rem, 2.6vw, 2.5rem); bottom: clamp(6rem, 9vw, 7.5rem);
+    display: grid; place-content: center; text-align: center;
+    width: 7.5rem; aspect-ratio: 1; border-radius: 50%;
+    border: 2.5px solid var(--amber-alert); color: var(--amber-alert);
+    font-weight: 700; font-size: 1.125rem; line-height: 1.1;
+    font-variation-settings: var(--flare);
+    rotate: -12deg;
+  }
+  .stamp small { display: block; font-size: 0.75rem; font-weight: 600; margin-top: 0.25rem; }
+  .stamp[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .stamp.is-new { animation: stamp 420ms var(--ease-out) both; }
+    @keyframes stamp { from { opacity: 0; scale: 1.35; } }
+  }
+
+  .done h3 {
+    font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 400; line-height: 1.05; letter-spacing: 0;
+  }
+  .ticket.is-booked .ticket-head .notes { visibility: hidden; }
+  .done p { margin-top: 1rem; max-width: 44ch; font-weight: 500; }
+  .done .btn { margin-top: 2rem; background: transparent; color: var(--amber-ink); border: 1.5px solid var(--amber-ink); }
+  .done:focus { outline: none; }
+
+  /* ---------- Room and footer ---------- */
+  .room { position: relative; overflow: hidden; height: clamp(24rem, 62vw, 48rem); }
+  .room img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; object-position: 50% 62%; filter: brightness(0.8) saturate(0.92) sepia(0.12); }
+
+  .site-footer { background: var(--night); padding: clamp(4rem, 7vw, 6rem) var(--gutter) 2rem; }
+  .foot-address {
+    font-size: clamp(4.5rem, 16.4vw, 16.5rem); font-weight: 240; line-height: 0.86; letter-spacing: -0.02em;
+    font-variation-settings: var(--flare);
+    margin-left: -0.05em;
+  }
+  .foot-address a { text-decoration: none; }
+  .foot-address .small {
+    display: block; font-size: clamp(1.5rem, 2.4vw, 2.25rem); font-weight: 450; letter-spacing: 0;
+    line-height: 1.2; margin: 0 0 0.25em 0.12em;
+  }
+  .foot-grid {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; row-gap: 2.5rem;
+    margin-top: clamp(3rem, 5vw, 4.5rem);
+  }
+  .foot-grid > :nth-child(1) { grid-column: 1 / span 5; }
+  .foot-grid > :nth-child(2) { grid-column: 7 / span 3; }
+  .foot-grid > :nth-child(3) { grid-column: 10 / span 3; }
+  .foot-grid h3 { font-size: 1rem; font-weight: 600; font-variation-settings: "FLAR" 60, "VOLM" 0; margin-bottom: 0.5rem; }
+  .foot-grid p + p { margin-top: 0.5rem; }
+  .foot-grid .muted { color: var(--ink-muted); }
+  .foot-grid a { text-decoration-color: var(--amber); }
+  .foot-base {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+    margin-top: clamp(4rem, 7vw, 6rem); font-size: 0.875rem; color: var(--ink-muted);
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1100px) {
+    .hero-side { width: min(22rem, 38vw); }
+    .row.two { grid-template-columns: auto minmax(0, 1fr); }
+    .row.two .field-email { grid-column: 1 / -1; }
+  }
+  @media (max-width: 960px) {
+    .ticket {
+      grid-template-columns: minmax(0, 1fr);
+      -webkit-mask:
+        radial-gradient(circle var(--notch) at 0 var(--cut, 70%), #0000 98%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle var(--notch) at 100% var(--cut, 70%), #0000 98%, #000) right / 51% 100% no-repeat;
+              mask:
+        radial-gradient(circle var(--notch) at 0 var(--cut, 70%), #0000 98%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle var(--notch) at 100% var(--cut, 70%), #0000 98%, #000) right / 51% 100% no-repeat;
+    }
+    .ticket-stub {
+      background-image: linear-gradient(90deg, var(--amber-deep) 50%, transparent 0);
+      background-size: 12px 2px; background-repeat: repeat-x;
+    }
+    .wines-body { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 760px) {
+    body { font-size: 1rem; }
+    .hero-top { padding: 1rem var(--gutter); }
+    .hero-top .site-nav .nav-link { display: none; }
+    .hero-top { gap: 1rem; }
+    .hero-when span { display: none; }
+    .stage { min-height: 0; height: min(100svh, 50rem); }
+    .hero-frame { transform-origin: 50% 50%; }
+    .hero h1 { bottom: 1.25rem; }
+    .h1-a { font-size: 1.75rem; }
+    .h1-b { font-size: 44vw; }
+    .hero-side { position: static; width: auto; padding: 2rem var(--gutter) 0.5rem; }
+    .actions .btn { flex: 1 1 100%; }
+
+    .bar .site-nav .nav-link { display: none; }
+
+    .wines-head, .ticket-head { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .wines-body { display: block; margin-top: 2.5rem; margin-left: 0; }
+    .pour {
+      top: 3.5rem; z-index: 2; height: auto;
+      margin-inline: calc(var(--gutter) * -1);
+      display: block; background: var(--ground);
+    }
+    .pour-glass { position: relative; inset: auto; height: 30svh; }
+    .pour-cap {
+      position: static;
+      padding: 0.75rem var(--gutter) 0.875rem;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .pour-cap .k { display: none; }
+    .pour-cap .n, .pour-cap .p { font-size: 1.0625rem; }
+    .groups { margin-top: 1.5rem; }
+    .wine { grid-template-columns: 1.5rem minmax(0, 1fr) auto; column-gap: 0.75rem; }
+    .dot { width: 0.75rem; height: 0.75rem; margin-top: 0.55rem; }
+    .list-note { padding-left: 0; }
+    .bottles { display: block; }
+    .bottles-photo { max-width: 24rem; }
+    .bottles-text { margin-top: 2rem; }
+
+    .table { min-height: 0; overflow: visible; padding-top: 52vw; }
+    .table-photo { inset: 0 0 auto 0; height: 92vw; overflow: hidden; }
+    .table-photo img { height: 100%; }
+    .card { margin: 0 auto; width: calc(100% - 2 * var(--gutter) + 0.5rem); rotate: -1.2deg; }
+    .plates { padding-bottom: 5rem; }
+
+    .times { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .row.two { display: block; }
+    .row.two > * + * { margin-top: 1.5rem; }
+    .ticket { margin-inline: calc(var(--gutter) * -0.5); }
+    .stamp { width: 6rem; font-size: 1rem; }
+
+    .foot-grid { display: block; }
+    .foot-grid > * + * { margin-top: 2.25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pour-glass .tint, .pour-glass .shade, .bar, .dot { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#week">Skip to this week's glasses</a>
+
+<header class="bar" id="bar" aria-label="Site">
+  <a class="bar-brand" href="#top" translate="no">Bodega Llum</a>
+  <nav class="site-nav" aria-label="Sections">
+    <a class="nav-link" href="#week">Wines</a>
+    <a class="nav-link" href="#plates">Plates</a>
+    <a class="nav-link" href="#find">Find us</a>
+    <a class="btn btn-sm" href="#book">Book a table</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="title">
+    <div class="stage" id="stage">
+      <div class="hero-media">
+        <div class="hero-frame" id="hero-frame">
+          <img class="hero-base" id="hero-img"
+            src="https://images.unsplash.com/photo-1662738221342-8106801cee08?w=2400&q=80&auto=format&fit=crop"
+            srcset="https://images.unsplash.com/photo-1662738221342-8106801cee08?w=1000&q=80&auto=format&fit=crop 1000w,
+                    https://images.unsplash.com/photo-1662738221342-8106801cee08?w=1600&q=80&auto=format&fit=crop 1600w,
+                    https://images.unsplash.com/photo-1662738221342-8106801cee08?w=2400&q=80&auto=format&fit=crop 2400w"
+            sizes="100vw" width="2400" height="1601" fetchpriority="high"
+            alt="A row of skin-contact whites poured and waiting on the bar, lamps glowing in the room behind">
+          <div class="hero-night"></div>
+          <img class="hero-lit" id="hero-lit" aria-hidden="true" alt=""
+            src="https://images.unsplash.com/photo-1662738221342-8106801cee08?w=2400&q=80&auto=format&fit=crop"
+            srcset="https://images.unsplash.com/photo-1662738221342-8106801cee08?w=1000&q=80&auto=format&fit=crop 1000w,
+                    https://images.unsplash.com/photo-1662738221342-8106801cee08?w=1600&q=80&auto=format&fit=crop 1600w,
+                    https://images.unsplash.com/photo-1662738221342-8106801cee08?w=2400&q=80&auto=format&fit=crop 2400w"
+            sizes="100vw" width="2400" height="1601">
+        </div>
+      </div>
+
+      <div class="hero-top">
+        <p class="hero-when"><b id="status">Tuesday to Saturday from 18:00</b><span>Carrer de Pujades&nbsp;112, Poblenou</span></p>
+        <nav class="site-nav" aria-label="Main">
+          <a class="nav-link" href="#week">Wines</a>
+          <a class="nav-link" href="#plates">Plates</a>
+          <a class="nav-link" href="#find">Find us</a>
+          <a class="btn btn-sm" href="#book">Book a table</a>
+        </nav>
+      </div>
+
+      <h1 id="title" translate="no"><span class="h1-a"><span>Bodega</span></span><span class="h1-b"><span>Llum</span></span></h1>
+    </div>
+
+    <div class="hero-side">
+      <p class="lead">A natural wine bar and kitchen in Poblenou. Twelve wines open by the glass, a few plates to share, and a list that changes every Tuesday.</p>
+      <div class="actions">
+        <a class="btn" href="#book">Book a table</a>
+        <a class="text-link" href="#week">This week's glasses</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wines wrap" id="week" aria-labelledby="week-title">
+    <div class="wines-head">
+      <h2 class="display" id="week-title" data-reveal>Twelve by the glass</h2>
+      <div class="wines-intro" data-reveal>
+        <p class="dates">Tuesday 1 to Saturday 5 December</p>
+        <p>From small growers in Catalonia, France and Italy, poured from pale to dark. Read down the list and the glass changes with it.</p>
+      </div>
+    </div>
+
+    <div class="wines-body">
+      <figure class="pour" id="pour" aria-hidden="true">
+        <div class="pour-glass">
+          <svg id="pour-svg" viewBox="150 455 720 900" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.5"/></filter>
+            </defs>
+            <image href="https://images.unsplash.com/photo-1662738221889-2344690f7dc1?w=1200&q=80&auto=format" width="1200" height="1799"/>
+            <path class="tint" filter="url(#soft)" d="M 356 918 C 352 880 430 860 508 861 C 590 860 664 880 660 916 C 664 980 640 1040 580 1054 C 545 1062 470 1062 430 1048 C 375 1030 352 975 356 918 Z"/>
+            <path class="shade" filter="url(#soft)" d="M 356 918 C 352 880 430 860 508 861 C 590 860 664 880 660 916 C 664 980 640 1040 580 1054 C 545 1062 470 1062 430 1048 C 375 1030 352 975 356 918 Z"/>
+          </svg>
+        </div>
+        <figcaption class="pour-cap"><span class="k">In the glass</span><span class="n" id="pour-name">Xarel·lo pét-nat “Bombolla”</span><span class="p" id="pour-price">7.50</span></figcaption>
+      </figure>
+
+      <div class="groups" id="wine-list">
+        <section class="group" aria-labelledby="g-sparkling">
+          <h3 id="g-sparkling">Sparkling</h3>
+          <ul>
+            <li class="wine" style="--dot: oklch(0.88 0.075 96)" data-tint="oklch(0.9 0.08 98)" data-ta="0.5" data-shade="oklch(0.99 0.01 95)">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="wine-name">Xarel·lo pét-nat <span translate="no">“Bombolla”</span></p>
+              <p class="wine-price">7.50</p>
+              <p class="wine-meta"><span translate="no">Can Tòfol</span>, Penedès. Cloudy, green apple, bread crust</p>
+            </li>
+            <li class="wine" style="--dot: oklch(0.9 0.055 100)" data-tint="oklch(0.9 0.06 100)" data-ta="0.55" data-shade="oklch(0.99 0.01 95)">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="wine-name">Glera col fondo</p>
+              <p class="wine-price">6.50</p>
+              <p class="wine-meta"><span translate="no">Ca’ Lanzetta</span>, Veneto. Bone dry, yeasty, pear skin</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="group" aria-labelledby="g-white">
+          <h3 id="g-white">White</h3>
+          <ul>
+            <li class="wine" style="--dot: oklch(0.89 0.07 100)" data-tint="oklch(0.9 0.08 98)" data-ta="0.4" data-shade="oklch(0.99 0.01 95)">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="wine-name">Malvasia de Sitges</p>
+              <p class="wine-price">8.00</p>
+              <p class="wine-meta"><span translate="no">Celler Racó de Mar</span>, Garraf. Jasmine, lemon peel, sea air</p>
+            </li>
+            <li class="wine" style="--dot: oklch(0.87 0.09 94)" data-tint="oklch(0.87 0.09 92)" data-ta="0.3" data-shade="oklch(0.98 0.02 90)">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="wine-name">Garnatxa blanca</p>
+              <p class="wine-price">7.50</p>
+              <p class="wine-meta"><span translate="no">Celler Ermita Nova</span>, Terra Alta. Fennel, ripe pear, round</p>
+            </li>
+            <li class="wine" style="--dot: oklch(0.85 0.11 88)" data-tint="oklch(0.85 0.11 85)" data-ta="0.15" data-shade="oklch(0.96 0.03 85)">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="wine-name">Chenin blanc <span translate="no">“Les Rocailles”</span></p>
+              <p class="wine-price">10.00</p>
+              <p class="wine-meta"><span translate="no">Julie Arnaud</span>, Anjou. Quince, beeswax, a salty finish</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="group" aria-labelledby="g-skin">
+          <h3 id="g-skin">Skin contact</h3>
+          <ul>
+            <li class="wine" style="--dot: oklch(0.81 0.12 76)" data-tint="oklch(0.78 0.13 72)" data-ta="0.7" data-shade="oklch(0.92 0.07 72)">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="wine-name">Macabeu, 12&nbsp;days on skins</p>
+              <p class="wine-price">8.00</p>
+              <p class="wine-meta"><span translate="no">Mas Pujó</span>, Empordà. Apricot, black tea, a gentle grip</p>
+            </li>
+            <li class="wine" style="--dot: oklch(0.75 0.14 64)" data-tint="oklch(0.74 0.15 62)" data-ta="0.85" data-shade="oklch(0.86 0.1 62)">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="wine-name">Muscat <span translate="no">“Pell”</span></p>
+              <p class="wine-price">9.00</p>
+              <p class="wine-meta"><span translate="no">Domaine Bénac</span>, Roussillon. Rose petal, bitter orange, dry</p>
+            </li>
+            <li class="wine" style="--dot: oklch(0.67 0.14 52)" data-tint="oklch(0.66 0.15 52)" data-ta="1" data-shade="oklch(0.78 0.12 52)">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="wine-name">Malvasia, three weeks on skins</p>
+              <p class="wine-price">11.00</p>
+              <p class="wine-meta"><span translate="no">Zanut</span>, Carso. Orange peel, dried herbs, long</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="group" aria-labelledby="g-light">
+          <h3 id="g-light">Pink and light red</h3>
+          <ul>
+            <li class="wine" style="--dot: oklch(0.78 0.1 38)" data-tint="oklch(0.76 0.11 28)" data-ta="0.9" data-shade="oklch(0.95 0.04 28)">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="wine-name">Sumoll rosat</p>
+              <p class="wine-price">7.00</p>
+              <p class="wine-meta"><span translate="no">Can Tòfol</span>, Penedès. Wild strawberry, served cold</p>
+            </li>
+            <li class="wine" style="--dot: oklch(0.56 0.15 22)" data-tint="oklch(0.55 0.16 22)" data-ta="1" data-shade="oklch(0.62 0.13 22)">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="wine-name">Trepat</p>
+              <p class="wine-price">8.00</p>
+              <p class="wine-meta"><span translate="no">Vins de la Teula</span>, Conca de Barberà. Pomegranate, white pepper</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="group" aria-labelledby="g-red">
+          <h3 id="g-red">Red</h3>
+          <ul>
+            <li class="wine" style="--dot: oklch(0.47 0.15 12)" data-tint="oklch(0.45 0.16 12)" data-ta="1" data-shade="oklch(0.47 0.13 12)">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="wine-name">Gamay <span translate="no">“Pif”</span></p>
+              <p class="wine-price">9.50</p>
+              <p class="wine-meta"><span translate="no">Thomas Peyrolle</span>, Beaujolais. Crunchy cherry, best a little cool</p>
+            </li>
+            <li class="wine" style="--dot: oklch(0.5 0.13 26)" data-tint="oklch(0.5 0.13 26)" data-ta="1" data-shade="oklch(0.5 0.11 26)">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="wine-name">Nerello Mascalese <span translate="no">“Sciara”</span></p>
+              <p class="wine-price">11.00</p>
+              <p class="wine-meta"><span translate="no">Tenuta Ferlito</span>, Etna. Redcurrant, smoke, fine and dry</p>
+            </li>
+          </ul>
+        </section>
+
+        <p class="list-note">Prices in euros, by the glass. The dot is the colour in the glass.</p>
+      </div>
+    </div>
+
+    <div class="bottles">
+      <figure class="bottles-photo" data-clip>
+        <img
+          src="https://images.unsplash.com/photo-1705917893237-87fbd7dcff11?w=1000&q=80&auto=format&fit=crop"
+          srcset="https://images.unsplash.com/photo-1705917893237-87fbd7dcff11?w=600&q=80&auto=format&fit=crop 600w,
+                  https://images.unsplash.com/photo-1705917893237-87fbd7dcff11?w=1000&q=80&auto=format&fit=crop 1000w"
+          sizes="(max-width: 760px) 24rem, 40vw"
+          width="1000" height="1500" loading="lazy"
+          alt="Cloudy pét-nats and skin-contact whites lined up on the shelf by the door">
+      </figure>
+      <div class="bottles-text" data-reveal>
+        <p class="bottles-line">Twenty-eight more by the bottle: ask at the bar</p>
+        <p>Forty wines in all. Natural means grapes farmed without chemicals and next to nothing added in the cellar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="plates" id="plates" aria-labelledby="plates-title">
+    <div class="table" id="table">
+      <figure class="table-photo" id="table-photo">
+        <img
+          src="https://images.unsplash.com/photo-1780821531390-d381eb3fc3e9?w=2000&q=80&auto=format&fit=crop"
+          srcset="https://images.unsplash.com/photo-1780821531390-d381eb3fc3e9?w=900&q=80&auto=format&fit=crop 900w,
+                  https://images.unsplash.com/photo-1780821531390-d381eb3fc3e9?w=1400&q=80&auto=format&fit=crop 1400w,
+                  https://images.unsplash.com/photo-1780821531390-d381eb3fc3e9?w=2000&q=80&auto=format&fit=crop 2000w"
+          sizes="100vw" width="2000" height="3000" loading="lazy"
+          alt="Mushrooms and a tomato stew in clay cassolas on blue-rimmed plates, on a wooden table">
+      </figure>
+      <div class="card" id="card">
+        <header class="card-head">
+          <h2 id="plates-title">To eat</h2>
+          <p class="card-brand"><span translate="no">Bodega Llum</span> <span class="when">· 1 to 5 December</span></p>
+          <p class="card-intro">Eight plates to share, cooked to go with what’s open. Two or three each is about right.</p>
+        </header>
+        <ul>
+          <li class="dish"><div class="dish-row"><span class="dish-name" lang="ca" translate="no">Pa amb tomàquet</span><span class="leader" aria-hidden="true"></span><span class="dish-price">5.00</span></div><p class="dish-meta">Glass bread, ripe tomato, Arbequina oil</p></li>
+          <li class="dish"><div class="dish-row"><span class="dish-name">Gordal olives</span><span class="leader" aria-hidden="true"></span><span class="dish-price">5.00</span></div><p class="dish-meta">Orange peel, fennel seed</p></li>
+          <li class="dish"><div class="dish-row"><span class="dish-name">Anchovies from L’Escala</span><span class="leader" aria-hidden="true"></span><span class="dish-price">9.00</span></div><p class="dish-meta">Cultured butter, toast</p></li>
+          <li class="dish"><div class="dish-row"><span class="dish-name">Roast pumpkin</span><span class="leader" aria-hidden="true"></span><span class="dish-price">9.00</span></div><p class="dish-meta">Romesco, toasted hazelnuts</p></li>
+          <li class="dish"><div class="dish-row"><span class="dish-name">Mussels in escabeche</span><span class="leader" aria-hidden="true"></span><span class="dish-price">10.00</span></div><p class="dish-meta">Made here, with bay and sherry vinegar</p></li>
+          <li class="dish"><div class="dish-row"><span class="dish-name">Rovellons and black trumpets</span><span class="leader" aria-hidden="true"></span><span class="dish-price">12.00</span></div><p class="dish-meta">In a <span lang="ca">cassola</span>, garlic and parsley</p></li>
+          <li class="dish"><div class="dish-row"><span class="dish-name">Pork cheek braised in Trepat</span><span class="leader" aria-hidden="true"></span><span class="dish-price">16.00</span></div><p class="dish-meta">Potato purée, crisp shallots</p></li>
+          <li class="dish"><div class="dish-row"><span class="dish-name" lang="ca" translate="no">Xocolata amb pa</span><span class="leader" aria-hidden="true"></span><span class="dish-price">6.00</span></div><p class="dish-meta">Dark chocolate on toast, olive oil, flaky salt</p></li>
+        </ul>
+        <p class="card-foot">Allergies, or no meat? Tell us when you book and the kitchen will cook around it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="book wrap" id="book" aria-labelledby="book-title">
+    <div class="ticket" id="ticket">
+      <div class="ticket-main">
+        <div class="ticket-head">
+          <h2 id="book-title">Book a table</h2>
+          <div class="notes">
+            <p>Tables for up to eight. For a bigger group, write to <a href="mailto:hola@bodegallum.cat">hola@bodegallum.cat</a>.</p>
+            <p>The bar is never booked: walk in, take a stool, and we’ll pour.</p>
+          </div>
+        </div>
+        <noscript><p>Online booking needs JavaScript. Write to <a href="mailto:hola@bodegallum.cat">hola@bodegallum.cat</a> and we’ll hold a table.</p></noscript>
+        <form id="booking" novalidate aria-labelledby="book-title">
+          <fieldset class="field">
+            <legend>Day</legend>
+            <div class="days" id="days"></div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Time</legend>
+            <div class="times" id="times"></div>
+          </fieldset>
+
+          <div class="row two">
+            <div class="field-people">
+              <span class="label" id="people-label">People</span>
+              <div class="stepper" role="group" aria-labelledby="people-label">
+                <button type="button" data-step="-1" aria-label="One person fewer">−</button>
+                <output id="people-out" aria-live="polite">2</output>
+                <button type="button" data-step="1" aria-label="One person more">+</button>
+              </div>
+              <p class="hint" id="people-hint" hidden>More than eight? <a href="mailto:hola@bodegallum.cat">Write to us</a></p>
+            </div>
+            <div class="field-name">
+              <label class="label" for="name">Name</label>
+              <input class="input" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+              <p class="error" id="name-error" hidden>Add the name for the booking</p>
+            </div>
+            <div class="field-email">
+              <label class="label" for="email">Email</label>
+              <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-describedby="email-error">
+              <p class="error" id="email-error" hidden>Enter an email like name@example.com</p>
+            </div>
+          </div>
+        </form>
+
+        <div class="done" id="done" hidden tabindex="-1" aria-live="polite">
+          <h3 id="done-title">See you soon</h3>
+          <p id="done-summary"></p>
+          <p>We hold the table for 15&nbsp;minutes. If you’re running late, reply to the email and we’ll keep it a little longer.</p>
+          <button class="btn" type="button" id="again">Change the booking</button>
+        </div>
+      </div>
+
+      <div class="ticket-stub">
+        <p class="stub-day" id="stub-day">Today</p>
+        <p class="stub-time" id="stub-time">20:30</p>
+        <p class="stub-people" id="stub-people">2 people, a table inside</p>
+        <div class="stub-foot">
+          <button class="btn btn-ink" type="submit" form="booking" id="submit">Book this table</button>
+          <p class="fine">We hold it for 15&nbsp;minutes. Change or cancel from the confirmation email.</p>
+        </div>
+        <div class="stamp" id="stamp" hidden aria-hidden="true">Booked<small translate="no">Bodega Llum</small></div>
+      </div>
+    </div>
+  </section>
+
+  <figure class="room" id="room">
+    <img
+      src="https://images.unsplash.com/photo-1596641069082-b1d5ac2b6fc1?w=2000&q=80&auto=format&fit=crop"
+      srcset="https://images.unsplash.com/photo-1596641069082-b1d5ac2b6fc1?w=900&q=80&auto=format&fit=crop 900w,
+              https://images.unsplash.com/photo-1596641069082-b1d5ac2b6fc1?w=1400&q=80&auto=format&fit=crop 1400w,
+              https://images.unsplash.com/photo-1596641069082-b1d5ac2b6fc1?w=2000&q=80&auto=format&fit=crop 2000w"
+      sizes="100vw" width="2000" height="1333" loading="lazy"
+      alt="Rush-seat chairs, wooden tables and the wall of bottles inside">
+  </figure>
+</main>
+
+<footer class="site-footer" id="find" aria-labelledby="find-title">
+  <h2 id="find-title" class="sr-only">Find us</h2>
+  <p class="foot-address" data-reveal><span class="small">Carrer de</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Carrer+de+Pujades+112+Barcelona">Pujades&nbsp;112</a></p>
+  <div class="foot-grid">
+    <div>
+      <p>Carrer de Pujades&nbsp;112, 08005 Barcelona. Two minutes from Llacuna metro (L4).</p>
+      <p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Carrer+de+Pujades+112+Barcelona">Open in Maps</a></p>
+    </div>
+    <div>
+      <h3>Hours</h3>
+      <p>Tuesday to Saturday<br>18:00 to midnight</p>
+      <p class="muted">Kitchen until 23:00. Closed Sunday and Monday.</p>
+    </div>
+    <div>
+      <h3>Write to us</h3>
+      <p><a class="text-link" href="mailto:hola@bodegallum.cat">hola@bodegallum.cat</a></p>
+      <p class="muted">Groups, private hire and anything else.</p>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span translate="no">Bodega Llum</span>
+    <span id="foot-status">Natural wine and small plates in Poblenou</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const phone = matchMedia('(max-width: 760px)');
+  const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+
+  const OPEN_DAYS = [2, 3, 4, 5, 6];
+  const SLOTS = ['18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00', '22:30'];
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const today = new Date(now); today.setHours(0, 0, 0, 0);
+  const sameDay = (a, b) => a.toDateString() === b.toDateString();
+  const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+  const fmt = (d, o) => new Intl.DateTimeFormat('en-GB', o).format(d);
+
+  // Today, in the hero and the footer
+  const openToday = OPEN_DAYS.includes(now.getDay());
+  const status = !openToday ? 'Closed today. Back on Tuesday at 18:00'
+    : now.getHours() >= 18 ? 'Open now, until midnight' : 'Open tonight from 18:00';
+  document.getElementById('status').textContent = status;
+  document.getElementById('foot-status').textContent = status;
+
+  /* ---------- Hero light ---------- */
+  const stage = document.getElementById('stage');
+  const lit = document.getElementById('hero-lit');
+  const frame = document.getElementById('hero-frame');
+  const heroImg = document.getElementById('hero-img');
+  const IMG_RATIO = 2400 / 1601;
+  // Where the glasses sit in the photo (fractions of its width and height)
+  const GLASSES = { x: 0.44, y: 0.5 };
+  let rest = { x: 50, y: 50 };
+
+  const placeFrame = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    const wide = w / h > 1.05;
+    // On wide screens, push the photo so the glasses sit right of centre, over the bar
+    const scale = wide ? 1.22 : 1;
+    const posX = wide ? 0 : 0.46;
+    frame.style.transform = wide ? `scale(${scale})` : '';
+    frame.style.transformOrigin = wide ? '0% 52%' : '';
+    lit.style.setProperty('--hero-pos', `${posX * 100}% 52%`);
+    heroImg.style.setProperty('--hero-pos', `${posX * 100}% 52%`);
+    const s = Math.max(w / IMG_RATIO, h) ;
+    const rw = s * IMG_RATIO, rh = s;
+    const ox = (w - rw) * posX, oy = (h - rh) * 0.52;
+    rest = { x: ((ox + GLASSES.x * rw) / w) * 100, y: ((oy + GLASSES.y * rh) / h) * 100 };
+    lit.style.setProperty('--lx', rest.x + '%');
+    lit.style.setProperty('--ly', rest.y + '%');
+  };
+  placeFrame();
+  addEventListener('resize', placeFrame);
+
+  if (finePointer && motionOK) {
+    let tx = rest.x, ty = rest.y, x = rest.x, y = rest.y, raf = null;
+    const tick = () => {
+      x += (tx - x) * 0.09; y += (ty - y) * 0.09;
+      lit.style.setProperty('--lx', x.toFixed(2) + '%');
+      lit.style.setProperty('--ly', y.toFixed(2) + '%');
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.05 ? requestAnimationFrame(tick) : null;
+    };
+    const kick = () => { raf ??= requestAnimationFrame(tick); };
+    stage.addEventListener('pointermove', e => {
+      const r = frame.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width) * 100;
+      ty = ((e.clientY - r.top) / r.height) * 100;
+      kick();
+    });
+    stage.addEventListener('pointerleave', () => { tx = rest.x; ty = rest.y; kick(); });
+    addEventListener('resize', () => { tx = x = rest.x; ty = y = rest.y; });
+  }
+
+  /* ---------- The glass that pours the list ---------- */
+  const pour = document.getElementById('pour');
+  const pourSvg = document.getElementById('pour-svg');
+  const pourName = document.getElementById('pour-name');
+  const pourPrice = document.getElementById('pour-price');
+  const wines = [...document.querySelectorAll('.wine')];
+  let poured = null, scrolled = wines[0];
+  const pourWine = li => {
+    if (!li || li === poured) return;
+    poured?.classList.remove('is-poured');
+    li.classList.add('is-poured');
+    poured = li;
+    pour.style.setProperty('--tint', li.dataset.tint);
+    pour.style.setProperty('--ta', li.dataset.ta);
+    pour.style.setProperty('--shade', li.dataset.shade);
+    pourName.textContent = li.querySelector('.wine-name').textContent;
+    pourPrice.textContent = li.querySelector('.wine-price').textContent;
+  };
+  const frameGlass = () => pourSvg.setAttribute('viewBox', phone.matches ? '170 760 680 400' : '150 455 720 900');
+  frameGlass();
+  phone.addEventListener('change', frameGlass);
+  pourWine(wines[0]);
+
+  let line = null;
+  const watchLine = () => {
+    line?.disconnect();
+    const top = phone.matches ? 58 : 52;
+    line = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { scrolled = en.target; if (!hovering) pourWine(en.target); } });
+    }, { rootMargin: `-${top}% 0px -${99 - top}% 0px` });
+    wines.forEach(w => line.observe(w));
+  };
+  let hovering = false;
+  watchLine();
+  phone.addEventListener('change', watchLine);
+  if (finePointer) {
+    const list = document.getElementById('wine-list');
+    wines.forEach(w => w.addEventListener('pointerenter', () => { hovering = true; pourWine(w); }));
+    list.addEventListener('pointerleave', () => { hovering = false; pourWine(scrolled); });
+  }
+
+  /* ---------- Compact bar ---------- */
+  const bar = document.getElementById('bar');
+  new IntersectionObserver(([en]) => bar.classList.toggle('is-on', !en.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe(stage);
+
+  /* ---------- Motion: load sequence and scroll ---------- */
+  if (hasGsap && motionOK) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({ lerp: 0.12, anchors: { offset: -64 } });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // Lights on
+    const night = stage.querySelector('.hero-night');
+    gsap.set(night, { opacity: 0.94 });
+    gsap.set(lit, { '--r': '0vmax' });
+    gsap.set('.h1-a > span, .h1-b > span', { y: 0, yPercent: 110 });
+    gsap.set('.hero-top, .hero-side', { autoAlpha: 0, y: 12, filter: 'blur(4px)' });
+    root.classList.remove('intro');
+
+    const lightsOn = () => {
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .to(night, { opacity: 0.52, duration: 1.4, ease: 'power2.out' }, 0)
+        .to(lit, { '--r': '26vmax', duration: 1.6 }, 0.1)
+        .to('.h1-a > span', { yPercent: 0, duration: 1.1 }, 0.25)
+        .to('.h1-b > span', { yPercent: 0, duration: 1.25 }, 0.32)
+        .to('.hero-top, .hero-side', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.7, ease: 'power3.out', stagger: 0.08, clearProps: 'filter' }, 0.75);
+    };
+    heroImg.complete ? lightsOn() : (heroImg.addEventListener('load', lightsOn, { once: true }), heroImg.addEventListener('error', lightsOn, { once: true }), setTimeout(() => { if (night.style.opacity === '0.94') lightsOn(); }, 1200));
+
+    // Hero drifts as you leave it
+    gsap.to('.hero-media', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero h1', { y: () => -stage.clientHeight * 0.12, ease: 'none', scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom top', scrub: true } });
+
+    // Reveals, once
+    const reveal = gsap.utils.toArray('[data-reveal]');
+    gsap.set(reveal, { autoAlpha: 0, y: 32 });
+    ScrollTrigger.batch(reveal, {
+      once: true, start: 'top 90%',
+      onEnter: b => gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 }),
+    });
+    gsap.utils.toArray('[data-clip]').forEach(el => {
+      gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, {
+        clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+      });
+    });
+
+    // The card lies on the table
+    gsap.fromTo('#table-photo', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '#table', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('#card', { y: 90, rotate: 1.5 }, { y: -40, rotate: -2.2, ease: 'none', scrollTrigger: { trigger: '#table', start: 'top bottom', end: 'bottom 30%', scrub: true } });
+    gsap.fromTo('#room img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '#room', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+    addEventListener('load', () => ScrollTrigger.refresh());
+  } else {
+    root.classList.remove('intro');
+  }
+
+  /* ---------- Booking ---------- */
+  const ticket = document.getElementById('ticket');
+  const stub = ticket.querySelector('.ticket-stub');
+  new ResizeObserver(() => ticket.style.setProperty('--cut', stub.offsetTop + 'px')).observe(ticket);
+  const form = document.getElementById('booking');
+  const daysEl = document.getElementById('days');
+  const timesEl = document.getElementById('times');
+  const submit = document.getElementById('submit');
+  const out = document.getElementById('people-out');
+  const hint = document.getElementById('people-hint');
+  const [minus, plus] = form.querySelectorAll('[data-step]');
+  const done = document.getElementById('done');
+  const stamp = document.getElementById('stamp');
+  const stubDay = document.getElementById('stub-day');
+  const stubTime = document.getElementById('stub-time');
+  const stubPeople = document.getElementById('stub-people');
+  let people = 2;
+
+  const isFull = (d, s) => (d.getDay() === 5 || d.getDay() === 6) && (s === '21:00' || s === '21:30');
+  const isPast = (d, s) => sameDay(d, today) && toMin(s) <= nowMin + 45;
+  const slotsFor = d => SLOTS.map(s => ({ s, off: isPast(d, s) || isFull(d, s) }));
+
+  const days = [];
+  for (let i = 0; days.length < 8 && i < 40; i++) {
+    const d = new Date(today); d.setDate(today.getDate() + i);
+    if (!OPEN_DAYS.includes(d.getDay())) continue;
+    if (slotsFor(d).every(x => x.off)) continue;
+    days.push(d);
+  }
+
+  const chip = (cls, name, value, face, checked, disabled, label) => {
+    const l = document.createElement('label');
+    l.className = 'chip ' + cls;
+    const input = Object.assign(document.createElement('input'), { type: 'radio', name, value, checked, disabled });
+    if (label) input.setAttribute('aria-label', label);
+    const span = document.createElement('span');
+    span.className = 'chip-face';
+    span.innerHTML = face;
+    l.append(input, span);
+    return l;
+  };
+
+  days.forEach((d, i) => {
+    const dow = sameDay(d, today) ? 'Today' : fmt(d, { weekday: 'short' });
+    const long = (sameDay(d, today) ? 'Today, ' : '') + fmt(d, { weekday: 'long', day: 'numeric', month: 'long' });
+    daysEl.append(chip('day', 'day', d.toISOString(), `<span class="dow">${dow}</span><span class="dom">${fmt(d, { day: 'numeric', month: 'short' })}</span>`, i === 0, false, long));
+  });
+
+  const selectedDay = () => days[[...daysEl.querySelectorAll('input')].findIndex(x => x.checked)];
+  const selectedTime = () => form.querySelector('input[name="time"]:checked')?.value;
+
+  const renderTimes = () => {
+    const d = selectedDay();
+    const keep = selectedTime();
+    const slots = slotsFor(d);
+    const pick = [keep, '20:30', '21:00', ...SLOTS].find(s => slots.some(x => x.s === s && !x.off));
+    timesEl.replaceChildren(...slots.map(({ s, off }) =>
+      chip('time', 'time', s, s, s === pick, off, off ? `${s}, ${isFull(d, s) ? 'fully booked' : 'no longer available'}` : null)));
+    update();
+  };
+
+  const update = () => {
+    const d = selectedDay(), t = selectedTime();
+    stubDay.textContent = sameDay(d, today) ? 'Tonight' : fmt(d, { weekday: 'long', day: 'numeric', month: 'short' });
+    stubTime.textContent = t || '–';
+    stubPeople.textContent = `${people} ${people === 1 ? 'person' : 'people'}, a table inside`;
+    const when = sameDay(d, today) ? 'tonight' : 'on ' + fmt(d, { weekday: 'long' });
+    submit.textContent = t ? 'Book this table' : 'Choose a time';
+    submit.setAttribute('aria-label', t ? `Book a table for ${people} ${when} at ${t}` : 'Choose a time');
+    submit.disabled = !t;
+  };
+
+  const setPeople = n => {
+    people = Math.min(8, Math.max(1, n));
+    out.textContent = people;
+    minus.disabled = people === 1;
+    plus.disabled = people === 8;
+    hint.hidden = people < 8;
+    update();
+  };
+
+  daysEl.addEventListener('change', renderTimes);
+  timesEl.addEventListener('change', update);
+  form.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => setPeople(people + Number(b.dataset.step))));
+
+  const fields = {
+    name: { el: form.elements.name, ok: v => v.trim().length > 0 },
+    email: { el: form.elements.email, ok: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) },
+  };
+  const check = key => {
+    const f = fields[key], valid = f.ok(f.el.value);
+    f.el.setAttribute('aria-invalid', String(!valid));
+    document.getElementById(key + '-error').hidden = valid;
+    return valid;
+  };
+  Object.keys(fields).forEach(k => fields[k].el.addEventListener('blur', () => { if (fields[k].el.value) check(k); }));
+  Object.keys(fields).forEach(k => fields[k].el.addEventListener('input', () => { if (fields[k].el.getAttribute('aria-invalid') === 'true') check(k); }));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = Object.keys(fields).filter(k => !check(k));
+    if (bad.length) { fields[bad[0]].el.focus(); return; }
+    const d = selectedDay(), t = selectedTime();
+    submit.setAttribute('aria-busy', 'true');
+    submit.disabled = true;
+    submit.textContent = 'Booking…';
+    setTimeout(() => {
+      const name = fields.name.el.value.trim();
+      document.getElementById('done-title').textContent = sameDay(d, today) ? 'See you tonight' : `See you on ${fmt(d, { weekday: 'long' })}`;
+      document.getElementById('done-summary').textContent =
+        `A table for ${people} at ${t} on ${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}, under ${name}. The confirmation is on its way to ${fields.email.el.value.trim()}.`;
+      form.hidden = true;
+      done.hidden = false;
+      ticket.classList.add('is-booked');
+      stamp.hidden = false;
+      stamp.classList.add('is-new');
+      submit.hidden = true;
+      done.focus();
+      submit.removeAttribute('aria-busy');
+    }, 700);
+  });
+
+  document.getElementById('again').addEventListener('click', () => {
+    done.hidden = true;
+    form.hidden = false;
+    ticket.classList.remove('is-booked');
+    stamp.hidden = true;
+    stamp.classList.remove('is-new');
+    submit.hidden = false;
+    update();
+    daysEl.querySelector('input:checked')?.focus();
+  });
+
+  renderTimes();
+  setPeople(2);
+})();
+</script>
+</body>
+</html>

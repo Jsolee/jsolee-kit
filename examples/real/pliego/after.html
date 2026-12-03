@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pliego · Invoicing for autónomos in Spain</title>
+<meta name="description" content="Send invoices that already meet Spanish rules (VeriFactu, IRPF, VAT) from your phone or laptop. Pliego drafts your Modelo 303 from them. €9 a month, first three months free.">
+<meta name="theme-color" content="#163029">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5.5 11.4 7v13L3 18.5z' fill='%23142621'/%3E%3Cpath d='M12.6 7 21 5.5v13L12.6 20z' fill='%23bf511e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500&family=Ibarra+Real+Nova:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Pliego",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, iOS, Android",
+  "description": "Invoicing for freelancers in Spain: VeriFactu, IRPF withholding and VAT on every invoice, and a draft Modelo 303 every quarter.",
+  "offers": {
+    "@type": "Offer",
+    "price": "9.00",
+    "priceCurrency": "EUR",
+    "description": "€9 a month, first three months free, cancel any time"
+  }
+}
+</script>
+<style>
+  :root {
+    --paper: #fbfdfc;
+    --sheet: #fffefb;
+    --sage: #e2eae6;
+    --ink: #142621;
+    --muted: #4d5b56;
+    --line: #d5ddd9;
+    --green: #163029;
+    --green-line: #2c4a41;
+    --green-deep: #10241e;
+    --on-green: #b4c6bf;
+    --accent: #bf511e;
+    --accent-press: #a8461a;
+    --ok: #2f6b55;
+    --display: "Ibarra Real Nova", "Iowan Old Style", Georgia, serif;
+    --text: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+    --m: clamp(20px, 4.5vw, 64px);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --paper-shadow:
+      0 0 0 1px rgba(16, 30, 26, 0.05),
+      0 1px 1px rgba(16, 30, 26, 0.10),
+      0 4px 8px -2px rgba(16, 30, 26, 0.10),
+      0 24px 48px -14px rgba(16, 30, 26, 0.32),
+      0 64px 96px -32px rgba(16, 30, 26, 0.30);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
+  h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+  [id] { scroll-margin-top: 24px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .vh {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  ::selection { background: #f3d3c2; color: var(--ink); }
+
+  .skip {
+    position: absolute; left: var(--m); top: 12px; z-index: 20;
+    background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 8px;
+    transform: translateY(-160%); transition: transform 200ms var(--ease-out);
+  }
+  .skip:focus { transform: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .display {
+    font-family: var(--display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 24px; border: 0; border-radius: 10px;
+    font: inherit; font-weight: 500; font-size: 1.0625rem; text-decoration: none; cursor: pointer;
+    background: var(--accent); color: #fff;
+    transition-property: transform, background-color, box-shadow;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .btn svg { flex: none; transition: transform 200ms var(--ease-out); }
+  .btn:not(:disabled):active { transform: scale(0.96); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover { transform: translateY(-1px); background: var(--accent-press); box-shadow: 0 6px 18px -8px rgba(80, 30, 8, 0.45); }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn:not(:disabled):active { transform: scale(0.96); }
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 160ms ease, color 160ms ease;
+  }
+  .link:hover { text-decoration-color: currentColor; }
+
+  /* Nav */
+  .nav {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 84px; padding: 0 var(--m);
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1;
+  }
+  .brand svg { flex: none; transform: translateY(1px); }
+  .nav-links { display: flex; align-items: center; gap: 30px; font-size: 0.9375rem; }
+  .nav-links a:not(.btn) { text-decoration: none; padding: 10px 0; }
+  .nav-links a:not(.btn):hover { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+  .nav .btn { min-height: 42px; padding: 0 18px; font-size: 0.9375rem; background: var(--ink); color: var(--paper); }
+  @media (hover: hover) and (pointer: fine) {
+    .nav .btn:hover { background: #0b1714; box-shadow: none; }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative; z-index: 2;
+    min-height: clamp(700px, 100svh, 1040px);
+    padding: clamp(104px, 14vh, 140px) var(--m) 0 var(--hero-left);
+    --hero-left: clamp(20px, 13.9vw, 264px);
+    --h1: min(11vw, 17vh, 176px);
+  }
+  .hero-media {
+    position: absolute; inset: 0; z-index: -1; overflow: hidden;
+    background: #d3d8d3;
+  }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform-origin: 55% 40%; }
+  .hero h1 {
+    font-size: var(--h1);
+    line-height: 0.92;
+    max-width: 12em;
+  }
+  .ln { display: block; overflow: hidden; padding: 0.04em 0 0.2em; margin: -0.04em 0 -0.2em; }
+  .ln > span { display: block; }
+
+  .hero-row {
+    display: grid;
+    grid-template-columns: clamp(360px, 33.5vw, 520px) minmax(0, 34rem);
+    column-gap: clamp(48px, 7vw, 120px);
+    align-items: start;
+    margin-top: clamp(20px, 3.4vh, 40px);
+  }
+  .hero-ask { padding-top: 8px; }
+  .hero-lede { font-size: clamp(1.125rem, 1.45vw, 1.3125rem); line-height: 1.45; max-width: 24em; }
+  .hero-cta { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .hero-price { font-size: 0.9375rem; }
+  .hero-price strong { font-weight: 500; }
+
+  /* The invoice, as paper */
+  .sheet-wrap { margin-bottom: -400px; position: relative; }
+  .sheet {
+    position: relative;
+    background: var(--sheet); color: var(--ink);
+    border-radius: 2px;
+    padding: 32px 36px 30px;
+    box-shadow: var(--paper-shadow);
+    transform: rotate(-1.4deg);
+    transform-origin: 40% 100%;
+    font-size: 0.9375rem; line-height: 1.4;
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .sheet-title { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 600; font-size: 2.375rem; line-height: 1; }
+  .sheet-meta { text-align: end; font-size: 0.8125rem; color: var(--muted); line-height: 1.45; font-variant-numeric: tabular-nums; }
+  .sheet-meta strong { color: var(--ink); font-weight: 500; }
+  .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+  .parties strong { display: block; color: var(--ink); font-weight: 500; font-size: 0.875rem; }
+  .label { color: var(--muted); font-size: 0.8125rem; }
+
+  .sheet-line {
+    margin-top: 18px; padding: 12px 0 14px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  }
+  .field {
+    display: flex; align-items: center; gap: 4px;
+    width: 9.5em; height: 44px; padding: 0 12px;
+    border: 1px solid #c4ceca; border-radius: 8px; background: #fff;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .field:hover { border-color: #9fb0a9; }
+  .field:focus-within, .field.is-typing { border-color: var(--accent); box-shadow: 0 0 0 3px #f6e1d6; }
+  .field span { color: var(--muted); }
+  .field input {
+    width: 100%; min-width: 0; border: 0; padding: 0; background: transparent; outline: none;
+    font: inherit; font-size: 1rem; font-weight: 500; color: var(--ink); text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sum { margin-top: 8px; }
+  .sum-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 34px; }
+  .sum-row dt { display: flex; align-items: center; gap: 10px; }
+  .sum-row dd { font-variant-numeric: tabular-nums; }
+
+  .seg { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--sage); border: 0; margin: 0; }
+  .seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label {
+    position: relative;
+    min-width: 46px; min-height: 28px; padding: 0 8px; border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.8125rem; font-weight: 500; color: var(--muted); cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  }
+  .seg label::after { content: ""; position: absolute; inset: -8px -2px; }
+  .seg label:hover { color: var(--ink); }
+  .seg input:checked + label { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(16, 30, 26, 0.14); }
+  .seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .irpf-hint { color: var(--muted); font-size: 0.8125rem; margin-top: 0; }
+
+  .sheet-total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 12px; padding-top: 12px; border-top: 1.5px solid var(--ink);
+  }
+  .sheet-total span { font-weight: 500; }
+  .sheet-total output { font-size: 2rem; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+  .sheet-note {
+    margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: var(--sage);
+    display: flex; gap: 10px; align-items: flex-start; font-size: 0.875rem; line-height: 1.4;
+    transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
+  }
+  .sheet-note svg { flex: none; margin-top: 1px; color: var(--ok); }
+  .typing-pending .sheet-note { opacity: 0; transform: translateY(6px); }
+  .sheet-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 16px; }
+  .qr { display: flex; align-items: center; gap: 10px; font-size: 0.75rem; line-height: 1.3; color: var(--muted); }
+  .qr svg { flex: none; }
+  .qr strong { display: block; color: var(--ink); font-weight: 500; font-size: 0.8125rem; }
+  .send {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px;
+    border: 0; border-radius: 9px; background: var(--ink); color: var(--paper);
+    font: inherit; font-weight: 500; font-size: 0.9375rem; cursor: pointer; white-space: nowrap;
+    transition-property: transform, background-color;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .send:not(:disabled):active { transform: scale(0.96); }
+  @media (hover: hover) and (pointer: fine) {
+    .send:hover { background: #0b1714; transform: translateY(-1px); }
+    .send:not(:disabled):active { transform: scale(0.96); }
+  }
+  .send .send-label { display: grid; }
+  .send .send-label > span { grid-area: 1 / 1; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), filter 200ms var(--ease-out); }
+  .send .is-sent { opacity: 0; transform: translateY(4px); filter: blur(4px); }
+  .send.sent .is-send { opacity: 0; transform: translateY(-4px); filter: blur(4px); }
+  .send.sent .is-sent { opacity: 1; transform: none; filter: none; }
+
+  /* The quarter */
+  .quarter {
+    position: relative; z-index: 1;
+    background: var(--green); color: var(--paper);
+    padding: clamp(200px, 21vw, 300px) 0 clamp(120px, 12vw, 180px);
+  }
+  .q-grid {
+    max-width: 1568px; margin: 0 auto; padding: 0 var(--m);
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(32px, 5vw, 88px);
+  }
+  .q-intro { padding-bottom: 8vh; }
+  .q-intro h2 { font-size: clamp(2.75rem, 5vw, 4.75rem); line-height: 1; max-width: 9.5em; }
+  .q-intro p { margin-top: 24px; font-size: 1.1875rem; color: var(--on-green); max-width: 26em; }
+
+  .q-ch {
+    min-height: min(70vh, 660px);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 48px 0;
+  }
+  .q-ch h3 { font-family: var(--display); font-size: clamp(4rem, 8.4vw, 8.25rem); line-height: 0.9; letter-spacing: -0.02em; }
+  .q-ch p { margin-top: 22px; font-size: 1.1875rem; color: var(--on-green); max-width: 23em; }
+  .q-fig { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .q-fig div { display: flex; flex-direction: column; }
+  .q-fig dt { color: var(--on-green); font-size: 0.875rem; }
+  .q-fig dd { font-size: 1.375rem; font-weight: 500; color: var(--paper); }
+  .q-done h3 { color: var(--paper); }
+  .q-done h3 em { font-style: normal; display: block; font-size: 0.42em; line-height: 1.1; margin-top: 0.25em; color: #f0b494; }
+
+  .q-stage-wrap { position: relative; }
+  .q-stage {
+    position: sticky; top: 0;
+    height: 100vh; max-height: 1000px; min-height: 720px;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: clamp(36px, 5vh, 60px);
+  }
+  .stacks { display: flex; gap: clamp(20px, 2.8vw, 44px); align-items: flex-end; }
+  .stack { width: clamp(124px, 11.4vw, 176px); }
+  .pile { position: relative; aspect-ratio: 1 / 1.414; }
+  .pile::before {
+    content: ""; position: absolute; inset: 0; border-radius: 2px;
+    border: 1px solid var(--green-line);
+  }
+  .stack-label { margin-top: 22px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.9375rem; color: var(--on-green); }
+  .stack-label b { color: var(--paper); font-weight: 500; }
+
+  .mini {
+    position: absolute; inset: 0;
+    background: var(--sheet); color: var(--ink); border-radius: 2px;
+    padding: 9% 10% 8%;
+    display: flex; flex-direction: column;
+    font-size: clamp(7px, 0.62vw, 9.5px); line-height: 1.35;
+    box-shadow: 0 0 0 1px rgba(16, 30, 26, 0.06), 0 1px 1px rgba(0, 0, 0, 0.18), 0 8px 18px -6px rgba(0, 0, 0, 0.38);
+    transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r, 0deg));
+  }
+  .mini-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .mini-title { margin-top: 10%; font-family: var(--display); font-weight: 600; font-size: 2.1em; line-height: 1; }
+  .mini-to { margin-top: 6%; font-weight: 500; font-size: 1.12em; }
+  .mini-rows { margin-top: auto; font-variant-numeric: tabular-nums; }
+  .mini-rows div { display: flex; justify-content: space-between; color: var(--muted); }
+  .mini-total { display: flex; justify-content: space-between; margin-top: 4%; padding-top: 4%; border-top: 1px solid var(--ink); font-weight: 500; font-size: 1.2em; font-variant-numeric: tabular-nums; }
+
+  .m303 {
+    background: var(--sheet); color: var(--ink); border-radius: 2px;
+    padding: clamp(20px, 2vw, 28px) clamp(22px, 2.3vw, 32px);
+    box-shadow: 0 0 0 1px rgba(16, 30, 26, 0.06), 0 2px 2px rgba(0, 0, 0, 0.16), 0 24px 48px -18px rgba(0, 0, 0, 0.5);
+    max-width: 640px;
+    transform: rotate(-0.5deg);
+  }
+  .m303-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .m303-head h3 { font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1; }
+  .m303-head p { color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .m303-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; border-top: 1.5px solid var(--ink); }
+  .box { padding: 14px 14px 4px 0; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 6px; align-items: start; }
+  .box + .box { padding-left: 14px; border-left: 1px solid var(--line); }
+  .box-n {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 28px; height: 22px; padding: 0 4px; border: 1px solid var(--ink); border-radius: 2px;
+    font-size: 0.75rem; font-weight: 500; font-variant-numeric: tabular-nums;
+  }
+  .box-l { font-size: 0.8125rem; color: var(--muted); line-height: 1.3; }
+  .box-v { grid-column: 1 / -1; font-size: clamp(1.25rem, 1.75vw, 1.625rem); font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.2; white-space: nowrap; transition: color 500ms ease; }
+  .m303.tick .box-v { color: var(--ok); transition-duration: 60ms; }
+  .m303-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+  .m303-foot strong { font-weight: 500; }
+  .m303-state { display: grid; justify-items: end; }
+  .m303-state > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap; }
+  .m303-state .is-draft { color: var(--muted); visibility: hidden; }
+  .m303-state .is-ready { color: var(--ok); }
+
+  /* The rules */
+  .rules { max-width: 1568px; margin: 0 auto; padding: clamp(120px, 13vw, 200px) var(--m) clamp(120px, 12vw, 180px); }
+  .rules-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+  .rules-head h2 { grid-column: 1 / span 8; font-size: clamp(3.25rem, 8.2vw, 8.25rem); line-height: 0.92; }
+  .rules-head p { grid-column: 9 / -1; font-size: 1.1875rem; color: var(--muted); max-width: 22em; padding-bottom: 0.6em; }
+
+  .anat { position: relative; margin: clamp(56px, 6vw, 88px) auto 0; width: min(100%, 600px); }
+  .doc {
+    position: relative;
+    background: var(--sheet); border-radius: 2px;
+    padding: 44px 48px 40px; font-size: 0.8125rem; line-height: 1.5;
+    box-shadow: var(--paper-shadow);
+  }
+  .doc-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+  .doc-title { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 600; font-size: 2.125rem; line-height: 1; }
+  .doc-meta { text-align: end; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .doc-meta strong { color: var(--ink); font-weight: 500; }
+  .doc-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; color: var(--muted); }
+  .doc-parties strong { display: block; color: var(--ink); font-weight: 500; font-size: 0.875rem; }
+  .doc-table { width: 100%; border-collapse: collapse; margin-top: 32px; font-variant-numeric: tabular-nums; }
+  .doc-table th { text-align: start; font-weight: 400; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .doc-table td { padding: 12px 0; }
+  .doc-table .r { text-align: end; }
+  .doc-totals { margin: 4px 0 0 auto; width: 58%; font-variant-numeric: tabular-nums; }
+  .doc-totals div { display: flex; justify-content: space-between; padding: 4px 0; }
+  .doc-totals .grand { border-top: 1.5px solid var(--ink); margin-top: 8px; padding-top: 10px; font-weight: 500; font-size: 1rem; }
+  .doc-foot { display: flex; align-items: center; gap: 14px; margin-top: 40px; color: var(--muted); }
+  .doc-foot strong { color: var(--ink); font-weight: 500; }
+  .mark-hl { position: relative; }
+
+  .annos { list-style: none; margin: 0; padding: 0; }
+  .anno { font-size: 1rem; line-height: 1.35; }
+  .anno strong { display: block; font-weight: 500; font-size: 1.0625rem; }
+  .anno span { color: var(--muted); font-size: 0.9375rem; }
+  @media (min-width: 1100px) {
+    .anno { position: absolute; width: 240px; }
+    .anno.l { right: calc(100% + 40px); text-align: right; }
+    .anno.r { left: calc(100% + 40px); }
+    .anno::before {
+      content: ""; position: absolute; top: 0.68em; height: 1px; background: var(--ink);
+      width: calc(40px + var(--reach)); transform-origin: var(--from);
+    }
+    .anno::after {
+      content: ""; position: absolute; top: calc(0.68em - 3px); width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+    }
+    .anno.l::before { left: calc(100% + 12px); --from: left; width: calc(28px + var(--reach)); }
+    .anno.l::after { left: calc(100% + 12px + 28px + var(--reach) - 3px); }
+    .anno.r::before { right: calc(100% + 12px); --from: right; width: calc(28px + var(--reach)); }
+    .anno.r::after { right: calc(100% + 12px + 28px + var(--reach) - 3px); }
+    .a-num { top: 46px; --reach: 64px; }
+    .a-ids { top: 120px; --reach: 64px; }
+    .a-irpf { top: 278px; --reach: 70px; }
+    .a-qr { top: 404px; --reach: 70px; }
+    .anno::before { transform: scaleX(0); transition: transform 700ms var(--ease-out) calc(var(--d, 0) * 120ms + 300ms); }
+    .anno::after { transform: scale(0); transition: transform 400ms var(--ease-out) calc(var(--d, 0) * 120ms + 800ms); }
+    .is-drawn .anno::before { transform: scaleX(1); }
+    .is-drawn .anno::after { transform: scale(1); }
+  }
+
+  /* Anywhere */
+  .anywhere { background: var(--sage); overflow: hidden; }
+  .anywhere-in {
+    max-width: 1568px; margin: 0 auto; padding: clamp(104px, 11vw, 168px) var(--m) 0;
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start;
+  }
+  .anywhere-copy { grid-column: 1 / span 6; padding-bottom: clamp(96px, 10vw, 160px); }
+  .anywhere-copy h2 { font-size: clamp(3rem, 6.4vw, 6.25rem); line-height: 0.95; }
+  .anywhere-copy p { margin-top: 28px; font-size: 1.1875rem; color: var(--muted); max-width: 25em; }
+  .anywhere-facts { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; max-width: 34rem; }
+  .anywhere-facts dt { font-weight: 500; }
+  .anywhere-facts dd { color: var(--muted); font-size: 0.9375rem; margin-top: 4px; }
+  .phone-col { grid-column: 8 / span 4; justify-self: center; align-self: end; }
+  .phone {
+    width: 318px; height: 650px; margin-bottom: -96px;
+    border-radius: 52px; background: #0f1c19; padding: 10px;
+    box-shadow: 0 0 0 1px #2a3a35 inset, 0 2px 4px rgba(16, 30, 26, 0.16), 0 40px 80px -24px rgba(16, 30, 26, 0.45);
+    transform: rotate(3deg); transform-origin: 50% 100%;
+  }
+  .screen { height: 100%; border-radius: 42px; background: #fff; padding: 58px 20px 20px; overflow: hidden; font-size: 0.875rem; line-height: 1.35; }
+  .screen-head { display: flex; justify-content: space-between; align-items: center; }
+  .screen-head h3 { font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1; }
+  .screen-new { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--ink); color: var(--paper); font-weight: 500; font-size: 0.8125rem; }
+  .screen-q { margin-top: 20px; padding: 14px; border-radius: 12px; background: var(--sage); }
+  .screen-q p:last-child { font-size: 1.375rem; font-weight: 500; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .screen-group { margin-top: 20px; color: var(--muted); font-size: 0.75rem; }
+  .screen-list { list-style: none; margin: 6px 0 0; padding: 0; }
+  .screen-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 10px 0; }
+  .screen-list .who { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .screen-list .amt { font-weight: 500; font-variant-numeric: tabular-nums; text-align: end; }
+  .screen-list .meta, .screen-list .st { color: var(--muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+  .screen-list .st { text-align: end; }
+  .screen-list .st.paid { color: var(--ok); }
+
+  /* Made in Valencia */
+  .made {
+    padding: clamp(120px, 13vw, 200px) var(--m) 0 0;
+    display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: clamp(40px, 6vw, 104px); align-items: stretch;
+  }
+  .made-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; max-height: 920px; width: 100%; background: #a79d92; }
+  .made-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .made-photo::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+  .made-copy { display: flex; flex-direction: column; justify-content: flex-end; gap: 40px; padding: 8px 0 4px; max-width: 46rem; }
+  .made-copy h2 { font-size: clamp(2.5rem, 4.4vw, 4.25rem); line-height: 1; max-width: 11em; }
+  .made-quote { font-family: var(--display); font-size: clamp(1.5rem, 2.3vw, 2.125rem); line-height: 1.3; max-width: 22em; }
+  .made-sign { margin-top: 28px; color: var(--muted); font-size: 0.9375rem; }
+
+  /* Price */
+  .price {
+    max-width: 1568px; margin: 0 auto; padding: clamp(120px, 14vw, 220px) var(--m) clamp(120px, 12vw, 180px);
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center;
+  }
+  .price-copy { grid-column: 1 / span 7; }
+  .price h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.12em; }
+  .price-big { font-family: var(--display); font-size: clamp(9rem, 22vw, 21rem); line-height: 0.78; letter-spacing: -0.02em; }
+  .price-unit { font-family: var(--display); font-size: clamp(2.25rem, 4vw, 3.75rem); line-height: 1; }
+  .price-copy > p { margin-top: 40px; font-size: 1.25rem; max-width: 26em; }
+  .incl { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; }
+  .incl li { display: flex; gap: 12px; align-items: flex-start; }
+  .incl svg { flex: none; margin-top: 3px; color: var(--ok); }
+
+  .signup {
+    grid-column: 9 / -1;
+    background: var(--sheet); border-radius: 2px; padding: 36px 36px 32px;
+    box-shadow: var(--paper-shadow);
+    transform: rotate(1deg);
+  }
+  .signup h3 { font-family: var(--display); font-weight: 600; font-size: 2rem; line-height: 1.05; }
+  .signup .price-line { margin-top: 10px; color: var(--muted); }
+  .signup .price-line strong { color: var(--ink); font-weight: 500; }
+  .signup label { display: block; margin-top: 26px; font-weight: 500; font-size: 0.9375rem; }
+  .signup input {
+    display: block; width: 100%; height: 52px; margin-top: 8px; padding: 0 14px;
+    border: 1px solid #b9c4c0; border-radius: 10px; background: #fff;
+    font: inherit; font-size: 1rem; color: var(--ink);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .signup input:hover { border-color: #8fa29b; }
+  .signup input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px #f6e1d6; }
+  .signup input[aria-invalid="true"] { border-color: #b3261e; }
+  .signup .error { margin-top: 8px; color: #b3261e; font-size: 0.875rem; min-height: 1.4em; }
+  .signup .btn { width: 100%; margin-top: 4px; }
+  .signup .fine { margin-top: 14px; color: var(--muted); font-size: 0.875rem; }
+  .signup-done { display: none; }
+  .signup.is-done .signup-form { display: none; }
+  .signup.is-done .signup-done { display: block; }
+  .signup-done p { margin-top: 12px; color: var(--muted); }
+
+  /* Footer */
+  .foot { background: var(--green); color: var(--paper); overflow: hidden; }
+  .foot-in {
+    max-width: 1568px; margin: 0 auto; padding: clamp(88px, 9vw, 136px) var(--m) 0;
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 48px;
+  }
+  .colophon { grid-column: 1 / span 8; font-family: var(--display); font-size: clamp(1.375rem, 2.2vw, 2rem); line-height: 1.35; color: var(--paper); max-width: 30em; }
+  .colophon em { font-style: normal; color: #f0b494; }
+  .foot-nav { grid-column: 10 / -1; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 1rem; }
+  .foot-nav a { text-decoration: none; color: var(--on-green); padding: 6px 0; transition: color 160ms ease; }
+  .foot-nav a:hover { color: var(--paper); }
+  .foot-small { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--on-green); font-size: 0.875rem; }
+  .foot-word {
+    font-family: var(--display); font-weight: 600;
+    font-size: 30.5vw; line-height: 0.74; letter-spacing: -0.02em;
+    color: #23443a; text-align: center;
+    margin: 24px 0 -0.14em; user-select: none;
+  }
+
+  @media (max-width: 1333px) { .rules-head h2 { letter-spacing: -0.015em; } }
+  @media (max-width: 1099px) { .made-copy h2, .q-intro h2 { letter-spacing: 0; } }
+
+  /* Tablet */
+  @media (max-width: 1099px) {
+    .hero { padding-left: var(--m); }
+    .hero h1 { font-size: clamp(3.5rem, 12.4vw, 8.5rem); }
+    .hero-row { grid-template-columns: 1fr; row-gap: 40px; }
+    .hero-ask { order: -1; padding-top: 0; }
+    .sheet-wrap { width: min(520px, 100%); margin-bottom: -160px; }
+    .quarter { padding-top: 260px; }
+    .q-grid { grid-template-columns: 1fr; }
+    .q-text { display: contents; }
+    .q-stage-wrap { order: 1; }
+    .q-ch { order: 2; }
+    .q-stage { position: relative; height: auto; min-height: 0; max-height: none; padding: 40px 0 24px; }
+    .q-ch { min-height: 0; padding: 40px 0; }
+    .q-intro { padding-bottom: 24px; }
+    .rules-head h2, .rules-head p { grid-column: 1 / -1; }
+    .rules-head p { margin-top: 24px; }
+    .annos { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
+    .anywhere-copy { grid-column: 1 / -1; padding-bottom: 56px; }
+    .phone-col { grid-column: 1 / -1; }
+    .made { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
+    .price-copy, .signup { grid-column: 1 / -1; }
+    .signup { margin-top: 64px; max-width: 520px; }
+    .colophon, .foot-nav { grid-column: 1 / -1; }
+    .foot-nav { flex-direction: row; flex-wrap: wrap; gap: 4px 28px; }
+  }
+
+  /* Phone */
+  @media (max-width: 720px) {
+    body { font-size: 1rem; }
+    .nav { height: 72px; }
+    .nav-links a:not(.btn) { display: none; }
+    .hero { padding-top: 104px; min-height: 0; background: var(--green); }
+    .hero-media { bottom: auto; height: 600px; }
+    .hero-media img { object-position: 50% 0; }
+    .hero-cta { flex-direction: column-reverse; align-items: stretch; gap: 14px; margin-top: 18px; }
+    .hero h1 { font-size: clamp(3rem, 15.4vw, 4.5rem); letter-spacing: -0.015em; }
+    .hero-lede { font-size: 1.125rem; }
+    .hero-cta .btn { width: 100%; }
+    .sheet { padding: 22px 20px 20px; transform: rotate(-1deg); }
+    .sheet-title { font-size: 2rem; }
+    .parties { grid-template-columns: 1fr; gap: 10px; }
+    .sheet-line { grid-template-columns: 1fr; gap: 10px; }
+    .field { width: 100%; }
+    .sum-row dt { flex-wrap: wrap; row-gap: 4px; }
+    .sheet-total output { font-size: 1.625rem; }
+    .sheet-foot { flex-wrap: wrap; }
+    .quarter { padding-top: 220px; }
+    .stacks { gap: 12px; }
+    .stack { width: calc((100% - 24px) / 3); }
+    .stack-label { flex-direction: column; gap: 0; font-size: 0.8125rem; margin-top: 14px; }
+    .mini { font-size: 6.2px; }
+    .m303-boxes { grid-template-columns: 1fr; }
+    .box, .box + .box { padding: 12px 0; border-left: 0; grid-template-columns: auto 1fr auto; align-items: center; }
+    .box + .box { border-top: 1px solid var(--line); }
+    .box-v { grid-column: auto; font-size: 1.125rem; }
+    .m303-foot { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .m303-state { justify-items: start; }
+    .q-ch h3 { font-size: 3.75rem; }
+    .doc { padding: 28px 22px 26px; font-size: 0.75rem; }
+    .doc-parties { grid-template-columns: 1fr; gap: 14px; }
+    .doc-totals { width: 78%; }
+    .annos { grid-template-columns: 1fr; }
+    .anywhere-facts { grid-template-columns: 1fr; }
+    .phone { width: 290px; height: 600px; }
+    .made { display: block; padding-left: 0; padding-right: 0; }
+    .made-photo { width: calc(100% - var(--m)); }
+    .made-copy { margin-top: 40px; padding: 0 var(--m); }
+    .signup { padding: 28px 22px 24px; transform: none; }
+    .foot-word { margin-bottom: -0.06em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="qr" viewBox="-2 -2 29 29"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path fill="#142621" d="M0 0h7v1h-7zM10 0h1v1h-1zM12 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM12 1h5v1h-5zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM12 3h1v1h-1zM14 3h3v1h-3zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM13 4h1v1h-1zM15 4h2v1h-2zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM9 7h4v1h-4zM15 7h1v1h-1zM5 8h2v1h-2zM8 8h1v1h-1zM12 8h1v1h-1zM16 8h4v1h-4zM22 8h3v1h-3zM2 9h1v1h-1zM11 9h1v1h-1zM13 9h2v1h-2zM16 9h2v1h-2zM19 9h1v1h-1zM23 9h1v1h-1zM2 10h1v1h-1zM4 10h3v1h-3zM10 10h2v1h-2zM13 10h1v1h-1zM16 10h2v1h-2zM21 10h4v1h-4zM1 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM9 11h4v1h-4zM17 11h2v1h-2zM22 11h2v1h-2zM3 12h2v1h-2zM6 12h1v1h-1zM10 12h1v1h-1zM12 12h4v1h-4zM18 12h2v1h-2zM21 12h2v1h-2zM3 13h1v1h-1zM7 13h2v1h-2zM10 13h4v1h-4zM15 13h1v1h-1zM17 13h1v1h-1zM23 13h1v1h-1zM1 14h1v1h-1zM5 14h2v1h-2zM13 14h2v1h-2zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h4v1h-4zM2 15h1v1h-1zM10 15h2v1h-2zM15 15h5v1h-5zM21 15h2v1h-2zM24 15h1v1h-1zM1 16h2v1h-2zM6 16h4v1h-4zM11 16h1v1h-1zM14 16h7v1h-7zM23 16h2v1h-2zM9 17h3v1h-3zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h2v1h-2zM0 18h7v1h-7zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h3v1h-3zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM12 20h1v1h-1zM15 20h6v1h-6zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h2v1h-2zM14 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM9 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM19 22h6v1h-6zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM23 23h2v1h-2zM0 24h7v1h-7zM8 24h1v1h-1zM12 24h3v1h-3zM16 24h3v1h-3zM20 24h2v1h-2zM24 24h1v1h-1z"/></symbol>
+  <symbol id="mark" viewBox="0 0 24 24"><path d="M3 5.5 11.4 7v13L3 18.5z" fill="#142621"/><path d="M12.6 7 21 5.5v13L12.6 20z" fill="#bf511e"/></symbol>
+  <symbol id="check" viewBox="0 0 20 20"><path d="M4.5 10.5 8.2 14 15.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 20 20"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top" translate="no" aria-label="Pliego, home">
+    <svg width="26" height="26" aria-hidden="true"><use href="#mark"/></svg>Pliego
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#price">Price</a>
+    <a href="/signin">Sign in</a>
+    <a class="btn" href="#start">Start free</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width: 900px)"
+          srcset="https://images.unsplash.com/photo-1654372066425-d0a1eccb2549?rect=2400,1560,1100,2400&w=480&q=80&auto=format 480w,
+                  https://images.unsplash.com/photo-1654372066425-d0a1eccb2549?rect=2400,1560,1100,2400&w=800&q=80&auto=format 800w,
+                  https://images.unsplash.com/photo-1654372066425-d0a1eccb2549?rect=2400,1560,1100,2400&w=1200&q=80&auto=format 1200w"
+          sizes="100vw">
+        <img
+          src="https://images.unsplash.com/photo-1654372066425-d0a1eccb2549?rect=1150,1350,3500,2188&w=1920&q=80&auto=format"
+          srcset="https://images.unsplash.com/photo-1654372066425-d0a1eccb2549?rect=1150,1350,3500,2188&w=1280&q=80&auto=format 1280w,
+                  https://images.unsplash.com/photo-1654372066425-d0a1eccb2549?rect=1150,1350,3500,2188&w=1920&q=80&auto=format 1920w,
+                  https://images.unsplash.com/photo-1654372066425-d0a1eccb2549?rect=1150,1350,3500,2188&w=2560&q=78&auto=format 2560w,
+                  https://images.unsplash.com/photo-1654372066425-d0a1eccb2549?rect=1150,1350,3500,2188&w=3200&q=74&auto=format 3200w"
+          sizes="100vw"
+          alt="A tall sash window on a grey morning, a string of felt balls across the glass and a dark green desk lamp leaning in from the right"
+          fetchpriority="high">
+      </picture>
+    </div>
+
+    <h1 class="display" id="hero-title">
+      <span class="ln"><span>Your quarter is</span></span>
+      <span class="ln"><span>already done</span></span>
+    </h1>
+
+    <div class="hero-row">
+      <div class="sheet-wrap">
+        <article class="sheet" id="inv" aria-label="Example invoice you can edit">
+          <header class="sheet-head">
+            <p class="sheet-title"><svg width="26" height="26" aria-hidden="true"><use href="#mark"/></svg>Invoice</p>
+            <p class="sheet-meta"><strong>No. 2026-047</strong><br>3 Dec 2026</p>
+          </header>
+          <div class="parties">
+            <p><span class="label">From</span><strong translate="no">Marta Soler Ribes</strong>NIF 21345678E · València</p>
+            <p><span class="label">Bill to</span><strong translate="no">Taller Albufera SL</strong>CIF B46218731 · València</p>
+          </div>
+          <div class="sheet-line">
+            <label for="amount">Brand identity, second round<span class="vh">, amount in euros</span></label>
+            <div class="field" id="field">
+              <span aria-hidden="true">€</span>
+              <input id="amount" inputmode="decimal" autocomplete="off" value="1,200.00" aria-describedby="irpf-hint">
+            </div>
+          </div>
+          <dl class="sum">
+            <div class="sum-row"><dt>VAT 21%</dt><dd id="o-vat">+252.00</dd></div>
+            <div class="sum-row">
+              <dt>
+                IRPF
+                <fieldset class="seg">
+                  <legend>IRPF withholding rate</legend>
+                  <input type="radio" name="irpf" id="irpf15" value="15" checked><label for="irpf15">15%</label>
+                  <input type="radio" name="irpf" id="irpf7" value="7"><label for="irpf7">7%</label>
+                </fieldset>
+              </dt>
+              <dd id="o-irpf">−180.00</dd>
+            </div>
+          </dl>
+          <p class="irpf-hint" id="irpf-hint">7% the year you register and the two after</p>
+          <div class="sheet-total">
+            <span>Total</span>
+            <output id="o-total" for="amount irpf15 irpf7">€1,272.00</output>
+          </div>
+          <p class="sheet-note" id="o-note">
+            <svg width="18" height="18" aria-hidden="true"><use href="#check"/></svg>
+            <span><span id="o-note-vat">€252.00</span> of VAT added to your Q4 Modelo&nbsp;303 draft</span>
+          </p>
+          <footer class="sheet-foot">
+            <div class="qr">
+              <svg width="44" height="44" aria-hidden="true"><use href="#qr"/></svg>
+              <span><strong translate="no">VERI*FACTU</strong>Verifiable with the Agencia Tributaria</span>
+            </div>
+            <button class="send" type="button" id="send">
+              <span class="send-label"><span class="is-send">Send invoice</span><span class="is-sent" aria-hidden="true">Sent</span></span>
+            </button>
+          </footer>
+        </article>
+      </div>
+
+      <div class="hero-ask">
+        <p class="hero-lede">Invoices with VeriFactu, IRPF and VAT already right, from your phone or your laptop. <span translate="no">Pliego</span> drafts your Modelo&nbsp;303 from them as you go.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#start">Start three months free <svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p class="hero-price">Then <strong>€9 a month</strong>. Cancel any time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quarter" id="how" aria-labelledby="q-title">
+    <div class="q-grid">
+      <div class="q-text">
+        <header class="q-intro">
+          <h2 class="display" id="q-title">Every invoice you send fills in your Modelo&nbsp;303</h2>
+          <p>Here is one quarter for <span translate="no">Marta</span>, a designer in València: eighteen invoices, and a VAT return that kept up with every one.</p>
+        </header>
+
+        <article class="q-ch" aria-labelledby="q-oct">
+          <h3 id="q-oct">October</h3>
+          <p>Six invoices. Each one adds its VAT to the draft the moment it’s sent.</p>
+          <dl class="q-fig">
+            <div><dt>Invoiced</dt><dd>€7,350.00</dd></div>
+            <div><dt>VAT</dt><dd>€1,543.50</dd></div>
+          </dl>
+        </article>
+        <article class="q-ch" aria-labelledby="q-nov">
+          <h3 id="q-nov">November</h3>
+          <p>Seven more. Nothing to copy into a spreadsheet, nothing to add up at the end.</p>
+          <dl class="q-fig">
+            <div><dt>Invoiced</dt><dd>€10,050.00</dd></div>
+            <div><dt>VAT</dt><dd>€2,110.50</dd></div>
+          </dl>
+        </article>
+        <article class="q-ch" aria-labelledby="q-dec">
+          <h3 id="q-dec">December</h3>
+          <p>Five more, the first of them the invoice at the top of this page.</p>
+          <dl class="q-fig">
+            <div><dt>Invoiced</dt><dd>€7,000.00</dd></div>
+            <div><dt>VAT</dt><dd>€1,470.00</dd></div>
+          </dl>
+        </article>
+        <article class="q-ch q-done" aria-labelledby="q-done">
+          <h3 id="q-done">Done<em>before 30 January</em></h3>
+          <p>The quarter closes with the draft complete: €24,400.00 invoiced, €5,124.00 of VAT. Check it and file it, with a month to spare.</p>
+        </article>
+      </div>
+
+      <div class="q-stage-wrap">
+        <div class="q-stage" id="stage" aria-hidden="true">
+          <div class="stacks">
+            <div class="stack"><div class="pile" data-month="0"></div><p class="stack-label"><b>October</b><span id="c0">6 invoices</span></p></div>
+            <div class="stack"><div class="pile" data-month="1"></div><p class="stack-label"><b>November</b><span id="c1">7 invoices</span></p></div>
+            <div class="stack"><div class="pile" data-month="2"></div><p class="stack-label"><b>December</b><span id="c2">5 invoices</span></p></div>
+          </div>
+
+          <div class="m303" id="m303">
+            <div class="m303-head">
+              <h3>Modelo 303</h3>
+              <p>VAT return · Q4 2026 · from <span id="q-count">18</span> invoices</p>
+            </div>
+            <div class="m303-boxes">
+              <div class="box"><span class="box-n">07</span><span class="box-l">Taxable base at 21%</span><span class="box-v" id="b07">€24,400.00</span></div>
+              <div class="box"><span class="box-n">09</span><span class="box-l">VAT at 21%</span><span class="box-v" id="b09">€5,124.00</span></div>
+              <div class="box"><span class="box-n">27</span><span class="box-l">Total VAT charged</span><span class="box-v" id="b27">€5,124.00</span></div>
+            </div>
+            <div class="m303-foot">
+              <p>Due by <strong>30 January 2027</strong></p>
+              <p class="m303-state">
+                <span class="is-draft" id="st-draft">Draft, updating</span>
+                <span class="is-ready" id="st-ready"><svg width="18" height="18"><use href="#check"/></svg>Ready to check and file</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules" aria-labelledby="rules-title">
+    <div class="rules-head">
+      <h2 class="display" id="rules-title">The rules are built in</h2>
+      <p>You write the client and the amount. <span translate="no">Pliego</span> adds everything else the Agencia Tributaria expects to see.</p>
+    </div>
+
+    <figure class="anat" id="anat">
+      <div class="doc" role="img" aria-label="Invoice 2026-046 from Marta Soler Ribes to Editorial Marjal SL: illustrations for the spring catalogue, base €2,400.00, VAT €504.00, IRPF withholding €360.00, total €2,544.00, with the VeriFactu QR code">
+        <div class="doc-top">
+          <p class="doc-title"><svg width="24" height="24"><use href="#mark"/></svg>Invoice</p>
+          <p class="doc-meta"><strong>No. 2026-046</strong><br>28 Nov 2026</p>
+        </div>
+        <div class="doc-parties">
+          <p><span>From</span><strong translate="no">Marta Soler Ribes</strong>NIF 21345678E<br>Carrer de Sueca 14, 46006 València</p>
+          <p><span>To</span><strong translate="no">Editorial Marjal SL</strong>CIF B97031454<br>Gran Via Ferran el Catòlic 9, 46008 València</p>
+        </div>
+        <table class="doc-table">
+          <thead><tr><th>Description</th><th class="r">Amount</th></tr></thead>
+          <tbody><tr><td>Illustrations for the spring catalogue</td><td class="r">2,400.00</td></tr></tbody>
+        </table>
+        <div class="doc-totals">
+          <div><span>Base</span><span>2,400.00</span></div>
+          <div><span>VAT 21%</span><span>504.00</span></div>
+          <div><span>IRPF 15%</span><span>−360.00</span></div>
+          <div class="grand"><span>Total</span><span>€2,544.00</span></div>
+        </div>
+        <div class="doc-foot">
+          <svg width="56" height="56"><use href="#qr"/></svg>
+          <p><strong>VERI*FACTU</strong><br>Factura verificable en la sede electrónica de la AEAT</p>
+        </div>
+      </div>
+      <figcaption>
+        <ul class="annos">
+          <li class="anno r a-num" style="--d:0"><strong>Numbered in order</strong><span>One series, no gaps, phone and laptop alike</span></li>
+          <li class="anno l a-ids" style="--d:1"><strong>Both tax IDs</strong><span>Yours and your client’s, with their addresses</span></li>
+          <li class="anno r a-irpf" style="--d:2"><strong>IRPF withheld</strong><span>15%, or 7% in your first three years</span></li>
+          <li class="anno l a-qr" style="--d:3"><strong>The VeriFactu QR</strong><span>Each invoice registered and verifiable with the Agencia Tributaria</span></li>
+        </ul>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="anywhere" aria-labelledby="any-title">
+    <div class="anywhere-in">
+      <div class="anywhere-copy">
+        <h2 class="display" id="any-title">On your phone or your laptop</h2>
+        <p>Send the invoice when the job is done, wherever you are. Both share the same numbering and the same records.</p>
+        <dl class="anywhere-facts">
+          <div><dt>What to set aside</dt><dd>The VAT you owe this quarter, kept up to date as you invoice</dd></div>
+          <div><dt>Who has paid</dt><dd>Paid and due, on every invoice in the list</dd></div>
+        </dl>
+      </div>
+      <div class="phone-col">
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <div class="screen-head"><h3>Invoices</h3><span class="screen-new">+ New</span></div>
+            <div class="screen-q">
+              <p class="label">VAT to set aside for Q4</p>
+              <p>€3,906.00</p>
+            </div>
+            <p class="screen-group">December</p>
+            <ul class="screen-list">
+              <li><span class="who">Taller Albufera SL</span><span class="amt">€1,272.00</span><span class="meta">2026-047</span><span class="st">Sent today</span></li>
+            </ul>
+            <p class="screen-group">November</p>
+            <ul class="screen-list">
+              <li><span class="who">Editorial Marjal SL</span><span class="amt">€2,544.00</span><span class="meta">2026-046</span><span class="st">Due 28 Dec</span></li>
+              <li><span class="who">Cafès Russafa SL</span><span class="amt">€636.00</span><span class="meta">2026-045</span><span class="st paid">Paid</span></li>
+              <li><span class="who">Taller Albufera SL</span><span class="amt">€1,908.00</span><span class="meta">2026-044</span><span class="st paid">Paid</span></li>
+              <li><span class="who">Estudi Malva SL</span><span class="amt">€2,332.00</span><span class="meta">2026-043</span><span class="st paid">Paid</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="made" aria-labelledby="made-title">
+    <figure class="made-photo" id="made-photo">
+      <img src="https://images.unsplash.com/photo-1654372066425-d0a1eccb2549?rect=450,3500,2200,2750&w=1000&q=80&auto=format"
+        srcset="https://images.unsplash.com/photo-1654372066425-d0a1eccb2549?rect=450,3500,2200,2750&w=600&q=80&auto=format 600w,
+                https://images.unsplash.com/photo-1654372066425-d0a1eccb2549?rect=450,3500,2200,2750&w=1000&q=80&auto=format 1000w,
+                https://images.unsplash.com/photo-1654372066425-d0a1eccb2549?rect=450,3500,2200,2750&w=1400&q=78&auto=format 1400w"
+        sizes="(max-width: 720px) 100vw, 46vw"
+        alt="The same desk up close: a begonia in a jute pot, a bowl of oranges, a film camera and a blank sheet of paper"
+        loading="lazy">
+    </figure>
+    <div class="made-copy">
+      <h2 class="display" id="made-title">Made in Valencia by two former freelancers</h2>
+      <p class="made-quote">We were autónomos for ten years. That’s forty quarterly VAT returns, and <span translate="no">Pliego</span> is the tool we wanted for every one of them.</p>
+    </div>
+  </section>
+
+  <section class="price" id="price" aria-labelledby="price-title">
+    <div class="price-copy">
+      <h2 id="price-title"><span class="vh">One plan, </span><span class="price-big">€9</span><span class="price-unit">a month</span></h2>
+      <p>One plan with everything in it. The first three months are free, and you can cancel any time.</p>
+      <ul class="incl">
+        <li><svg width="20" height="20" aria-hidden="true"><use href="#check"/></svg>Invoices with VeriFactu, IRPF and VAT</li>
+        <li><svg width="20" height="20" aria-hidden="true"><use href="#check"/></svg>On your phone and your laptop</li>
+        <li><svg width="20" height="20" aria-hidden="true"><use href="#check"/></svg>Your Modelo 303 drafted every quarter</li>
+      </ul>
+    </div>
+
+    <div class="signup" id="start">
+      <form class="signup-form" id="signup" action="/signup" method="post" novalidate>
+        <h3>Start your free months</h3>
+        <p class="price-line">Free until <strong id="trial-end">three months from today</strong>, then €9 a month</p>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="marta@estudio.es" aria-describedby="email-error" required>
+        <p class="error" id="email-error" aria-live="polite"></p>
+        <button class="btn" type="submit">Start three months free</button>
+        <p class="fine">Cancel any time before then and you pay nothing.</p>
+      </form>
+      <div class="signup-done" aria-live="polite">
+        <h3>Check your inbox</h3>
+        <p>We sent a link to <strong id="done-email" style="color:var(--ink);font-weight:500"></strong> to finish setting up your account.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p class="colophon"><span translate="no">Pliego</span> is made in Valencia by two former autónomos. It is set in Ibarra Real Nova, from the types Gerónimo Gil cut for the <em>Quixote</em> Joaquín Ibarra printed in 1780, and in Atkinson Hyperlegible Next, drawn so that no figure can be mistaken for another.</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#start">Start free</a>
+      <a href="/signin">Sign in</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+    <div class="foot-small">
+      <span>Invoicing for autónomos · València</span>
+      <span>© 2026 <span translate="no">Pliego</span></span>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true" translate="no">Pliego</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const fmt = new Intl.NumberFormat('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const eur = (n) => '€' + fmt.format(n);
+  const $ = (id) => document.getElementById(id);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* The invoice: amount, VAT and IRPF follow every keystroke */
+  const amount = $('amount'), field = $('field'), inv = $('inv');
+  const parse = (s) => {
+    let v = String(s).replace(/[^\d.,]/g, '');
+    if (v.includes(',') && !v.includes('.')) v = v.replace(',', '.');
+    else v = v.replace(/,/g, '');
+    const n = parseFloat(v);
+    return Number.isFinite(n) ? Math.min(n, 9999999) : 0;
+  };
+  const pct = () => Number(document.querySelector('input[name="irpf"]:checked').value);
+  const render = () => {
+    const base = parse(amount.value);
+    const vat = Math.round(base * 21) / 100;
+    const irpf = Math.round(base * pct()) / 100;
+    $('o-vat').textContent = '+' + fmt.format(vat);
+    $('o-irpf').textContent = '−' + fmt.format(irpf);
+    $('o-total').textContent = eur(base + vat - irpf);
+    $('o-note-vat').textContent = eur(vat);
+  };
+  amount.addEventListener('input', render);
+  amount.addEventListener('blur', () => { amount.value = fmt.format(parse(amount.value)); render(); });
+  document.querySelectorAll('input[name="irpf"]').forEach((r) => r.addEventListener('change', render));
+
+  const send = $('send');
+  let sentTimer;
+  send.addEventListener('click', () => {
+    send.classList.add('sent');
+    send.setAttribute('aria-label', 'Sent');
+    clearTimeout(sentTimer);
+    sentTimer = setTimeout(() => { send.classList.remove('sent'); send.removeAttribute('aria-label'); }, 2200);
+  });
+
+  const typeIn = (delay) => {
+    const target = '1200';
+    amount.value = '';
+    inv.classList.add('typing-pending');
+    field.classList.add('is-typing');
+    render();
+    let i = 0;
+    const done = () => { field.classList.remove('is-typing'); inv.classList.remove('typing-pending'); };
+    const step = () => {
+      if (document.activeElement === amount) { done(); return; }
+      amount.value = target.slice(0, ++i);
+      render();
+      if (i < target.length) setTimeout(step, 110);
+      else setTimeout(() => { amount.value = fmt.format(parse(target)); render(); done(); }, 220);
+    };
+    setTimeout(step, delay);
+  };
+  $('o-total').setAttribute('aria-live', 'polite');
+
+  /* The quarter: eighteen invoices, October to December */
+  const Q = [
+    [0, '034', 'Editorial Marjal SL', 1450], [0, '035', 'Cafès Russafa SL', 600], [0, '036', 'Taller Albufera SL', 1800],
+    [0, '037', 'Estudi Malva SL', 950], [0, '038', 'Editorial Marjal SL', 1200], [0, '039', 'Horta Viva Coop. V.', 1350],
+    [1, '040', 'Ceràmica Manises SL', 900], [1, '041', 'La Barraca Films SL', 1500], [1, '042', 'Cafès Russafa SL', 650],
+    [1, '043', 'Estudi Malva SL', 2200], [1, '044', 'Taller Albufera SL', 1800], [1, '045', 'Cafès Russafa SL', 600],
+    [1, '046', 'Editorial Marjal SL', 2400],
+    [2, '047', 'Taller Albufera SL', 1200], [2, '048', 'Horta Viva Coop. V.', 1600], [2, '049', 'Ceràmica Manises SL', 850],
+    [2, '050', 'La Barraca Films SL', 2100], [2, '051', 'Editorial Marjal SL', 1250],
+  ];
+  const piles = document.querySelectorAll('.pile');
+  const depth = [0, 0, 0];
+  const minis = Q.map(([m, n, who, base], i) => {
+    const k = depth[m]++;
+    const el = document.createElement('div');
+    el.className = 'mini';
+    el.style.setProperty('--r', (((i * 37) % 7) - 3) * 0.55 + 'deg');
+    el.style.setProperty('--dx', (((i * 53) % 5) - 2) * 1.4 + 'px');
+    el.style.setProperty('--dy', -k * 1.6 + 'px');
+    const vat = base * 0.21, irpf = base * 0.15;
+    el.innerHTML =
+      `<div class="mini-top"><svg width="12" height="12"><use href="#mark"/></svg><span>2026-${n}</span></div>` +
+      `<p class="mini-title">Invoice</p><p class="mini-to">${who}</p>` +
+      `<div class="mini-rows"><div><span>Base</span><span>${fmt.format(base)}</span></div>` +
+      `<div><span>VAT 21%</span><span>${fmt.format(vat)}</span></div>` +
+      `<div><span>IRPF 15%</span><span>−${fmt.format(irpf)}</span></div></div>` +
+      `<p class="mini-total"><span>Total</span><span>${eur(base + vat - irpf)}</span></p>`;
+    piles[m].appendChild(el);
+    return el;
+  });
+  let shown = -1;
+  const showQuarter = (n) => {
+    if (n === shown) return;
+    shown = n;
+    const base = Q.slice(0, n).reduce((s, q) => s + q[3], 0);
+    const vat = Math.round(base * 21) / 100;
+    $('b07').textContent = eur(base);
+    $('b09').textContent = eur(vat);
+    $('b27').textContent = eur(vat);
+    $('q-count').textContent = n;
+    [0, 1, 2].forEach((m) => {
+      const c = Q.slice(0, n).filter((q) => q[0] === m).length;
+      $('c' + m).textContent = c === 1 ? '1 invoice' : c + ' invoices';
+    });
+    const form = $('m303');
+    form.classList.add('tick');
+    clearTimeout(form._t);
+    form._t = setTimeout(() => form.classList.remove('tick'), 160);
+  };
+
+  /* Trial end date, three months from today */
+  const end = new Date();
+  end.setMonth(end.getMonth() + 3);
+  $('trial-end').textContent = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(end);
+
+  /* Sign-up */
+  const form = $('signup'), email = $('email'), err = $('email-error');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    email.setAttribute('aria-invalid', String(!ok));
+    err.textContent = ok ? '' : 'Enter an email address like name@example.com';
+    if (!ok) { email.focus(); return; }
+    $('done-email').textContent = email.value.trim();
+    form.parentElement.classList.add('is-done');
+  });
+
+  /* Motion. Without GSAP or with reduced motion, everything stays in its finished state. */
+  if (calm || !window.gsap || !window.ScrollTrigger) {
+    $('anat').classList.add('is-drawn');
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Load: the window settles, the promise rises, the invoice slides up under the lamp and fills itself in.
+  const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  intro
+    .from('.hero-media img', { scale: 1.06, duration: 1.9, ease: 'power2.out' }, 0)
+    .from('.hero h1 .ln > span', { yPercent: 108, duration: 1.05, stagger: 0.1, ease: 'power4.out' }, 0.08)
+    .from('.sheet', { y: 180, rotation: -5, duration: 1.15 }, 0.28)
+    .from('.hero-ask > *', { y: 18, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.5)
+    .from('.nav > *', { autoAlpha: 0, duration: 0.8, ease: 'power2.out' }, 0.2);
+  typeIn(880);
+
+  // The quarter: invoices land month by month and the 303 fills itself in. Scrubbed on wide screens,
+  // played once on narrow ones. Once it reaches "done" it stays done.
+  const mm = gsap.matchMedia();
+  mm.add({ wide: '(min-width: 1100px)', narrow: '(max-width: 1099px)' }, (ctx) => {
+    const { wide } = ctx.conditions;
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+    const landAt = [];
+    let t = 0;
+    [0, 1, 2].forEach((m) => {
+      const inMonth = minis.filter((_, i) => Q[i][0] === m);
+      const step = 1 / inMonth.length;
+      inMonth.forEach((el, j) => {
+        const at = t + j * step;
+        tl.fromTo(el, { yPercent: -48, rotation: '-=6' }, { yPercent: 0, rotation: '+=6', duration: step * 1.4 }, at)
+          .fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: step * 0.3, ease: 'none' }, at);
+        landAt.push(at + step * 0.9);
+      });
+      t += 1;
+    });
+    tl.fromTo('#st-ready', { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.3 }, t + 0.05)
+      .fromTo('#st-draft', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2 }, t + 0.05)
+      .fromTo('#m303', { y: 0 }, { y: -8, duration: 0.4 }, t + 0.05)
+      .set({}, {}, t + 0.6);
+    const sync = () => {
+      const now = tl.time();
+      let n = 0;
+      while (n < landAt.length && landAt[n] <= now) n++;
+      showQuarter(n);
+    };
+    tl.eventCallback('onUpdate', sync);
+    showQuarter(0);
+
+    let st;
+    if (wide) {
+      st = ScrollTrigger.create({
+        trigger: '.q-ch', start: 'top 75%',
+        endTrigger: '.q-done', end: 'top 50%',
+        scrub: 0.7, animation: tl,
+        onLeave: (self) => { self.kill(false); tl.progress(1); },
+      });
+    } else {
+      st = ScrollTrigger.create({
+        trigger: '#stage', start: 'top 70%', once: true,
+        onEnter: () => tl.duration(3.6).play(),
+      });
+    }
+    return () => { st && st.kill(); tl.progress(1).kill(); showQuarter(Q.length); };
+  });
+
+  // Once reveals, for the rest of the page
+  const reveal = (targets, vars, trigger) => gsap.from(targets, {
+    ...vars, ease: vars.ease || 'power3.out',
+    scrollTrigger: { trigger: trigger || targets, start: 'top 86%', once: true },
+  });
+  reveal('.doc', { y: 60, rotation: 1.5, duration: 1.1 });
+  ScrollTrigger.create({ trigger: '#anat', start: 'top 70%', once: true, onEnter: () => $('anat').classList.add('is-drawn') });
+  reveal('.anno', { autoAlpha: 0, y: 10, duration: 0.7, stagger: 0.12 }, '#anat');
+  reveal('.phone', { y: 140, rotation: 8, duration: 1.2 });
+  gsap.fromTo('#made-photo', { clipPath: 'inset(18% 0% 0% 0%)' }, {
+    clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.out',
+    scrollTrigger: { trigger: '#made-photo', start: 'top 86%', once: true },
+  });
+  gsap.from('#made-photo img', { scale: 1.12, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: '#made-photo', start: 'top 86%', once: true } });
+  reveal('.price-big', { yPercent: 18, autoAlpha: 0, duration: 1.1 });
+  reveal('.signup', { y: 70, rotation: 4, duration: 1.1 }, '.price');
+
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+});
+</script>
+</body>
+</html>
