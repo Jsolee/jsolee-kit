@@ -6,9 +6,10 @@ Pick by the section you are designing. Take 2-3 references, name what you borrow
 
 | Section | Site |
 |---|---|
-| Whole landing pages | [land-book.com](https://land-book.com), [onepagelove.com](https://onepagelove.com), [awwwards.com](https://www.awwwards.com) (Sites of the Day), [landdding.com](https://landdding.com) (new ones daily, by category) |
+| Whole landing pages | [land-book.com](https://land-book.com), [onepagelove.com](https://onepagelove.com), [awwwards.com](https://www.awwwards.com) (Sites of the Day), [landdding.com](https://landdding.com) (new ones daily, by category), [godly.website](https://godly.website) (motion-led sites, each with a video preview), [siteinspire.com](https://www.siteinspire.com) (by style, type and subject) |
 | Dark sites | [dark.design](https://www.dark.design) |
 | Across websites, brands and motion | [coolest.design](https://coolest.design), [recent.design](https://recent.design) (also launch videos, OG images, app screenshots and icons) |
+| Mood boards | [savee.com](https://savee.com) (references curated by designers, searchable by word, color or image; its MCP server comes with Pro) |
 | Hero sections | [supahero.io](https://supahero.io), [header.design](https://header.design) (prompts for animated heroes: change the direction before you paste one) |
 | Navbars | [navbar.gallery](https://www.navbar.gallery) |
 | Calls to action | [cta.gallery](https://www.cta.gallery) |
@@ -16,12 +17,17 @@ Pick by the section you are designing. Take 2-3 references, name what you borrow
 | Testimonials, social proof | [socialproofexamples.com](https://socialproofexamples.com) |
 | Pricing pages | [pricingpages.design](https://pricingpages.design) |
 | Product flows: onboarding, checkout, settings | [pageflows.com](https://pageflows.com) (recordings of real apps, paid) |
+| App screens and flows | [mobbin.com](https://mobbin.com) (real iOS, Android and web apps, screen by screen; paid, with an MCP server) |
+| Mobile motion | [60fps.design](https://60fps.design) (UI animations from the best iOS apps, by pattern: onboarding, loading, empty states, pricing) |
+| App Store screenshots, onboarding, paywalls, icons | [before.click](https://before.click) (iPhone and Mac apps; its `aso` skill is in [skills.md](skills.md)) |
 | Interface components | [collectui.com](https://collectui.com) (use for one component, not a whole style) |
 | OG / share images | [ogimage.gallery](https://www.ogimage.gallery) |
 | Transactional and marketing email | [reallygoodemails.com](https://reallygoodemails.com) |
 | Logos and marks | [logosystem.co](https://www.logosystem.co), [logobook.com](https://logobook.com) |
 | The typeface behind a logo | [fontinlogo.com](https://www.fontinlogo.com) (check its Verified or Closest label) |
+| Type in real use | [fontsinuse.com](https://fontsinuse.com) (typefaces in real work, by era, place and industry: where to find a face from a specific place) |
 | Rebrands and brand systems | [underconsideration.com/brandnew](https://www.underconsideration.com/brandnew), [brandingstyleguides.com](https://brandingstyleguides.com) |
+| Design systems written for agents | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (DESIGN.md files of real brands: read two or three to see how a system gets written down, then write your own; drop one in as is and your page wears their brand) |
 | Pitch decks | [deck.gallery](https://www.deck.gallery) |
 | Social media posts | [posts.design](https://posts.design) |
 | Ads | [adfolio.design](https://adfolio.design) |
@@ -30,6 +36,7 @@ Pick by the section you are designing. Take 2-3 references, name what you borrow
 
 - [igloo.inc](https://www.igloo.inc): one 3D object that transforms with scroll, HUD labels anchored with lines.
 - [motionsites.ai](https://motionsites.ai): motion-heavy sites (for example "Particle Self", a particle bust). Their free [Claude skill](https://github.com/Motionsites-AI/claude-skill) is worth reading for `references/techniques/` (video loops, scroll stories, text motion, Three.js, with code) and the screenshot-and-fix loop in `references/review.md`. Don't install it as is: it ends every reply with an ad for their paid plan, and its examples lean on liquid glass and serif italics.
+- [motionin.design](https://www.motionin.design): interactive web sections (portfolio, hero, product showcase, immersive), each with the long prompt that builds it. Read the prompt for the mechanics, then change the direction before you paste it.
 - [docs.pmnd.rs](https://docs.pmnd.rs): React Three Fiber and drei docs.
 - [transitions.dev](https://transitions.dev): essential UI transitions for web apps, to copy or to use through its [skill](https://github.com/Jakubantalik/transitions.dev). Free and paid.
 - [storytold/effectcraft](https://github.com/storytold/effectcraft): open source motion graphics and compositing.
@@ -40,6 +47,7 @@ Pick by the section you are designing. Take 2-3 references, name what you borrow
 Take one component, background or texture into a page you've already designed. Don't let a library pick the style: run what you take through the default look and the house rules.
 
 - [21st.dev](https://21st.dev): React components and backgrounds to drop in.
+- [React Bits](https://reactbits.dev): 215+ animated React components and backgrounds (text, cursor, micro-interactions), in JS or TS with CSS or Tailwind, through the shadcn CLI or its MCP server. MIT with the Commons Clause: use them in a product, don't resell them. Its glow and aurora backgrounds get the Aceternity rule below.
 - [Arc UI](https://uiarc.dev): animated React components and blocks for shadcn and Next.js. Add them with the shadcn CLI or through its MCP server. Free components and a paid Pro tier.
 - [Bencho](https://bencho.dev): interactive React components and micro-interactions, live, to explore and tweak before you take them.
 - [HorizonX](https://horizonx.so): animated shader backgrounds, textures, mockups, Figma UI kits and React components, with an MCP server. Free and paid.

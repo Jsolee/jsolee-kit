@@ -8,13 +8,20 @@ What the kit points to and where it comes from. `install.sh` installs the core s
 |---|---|---|
 | ★ impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Design vocabulary: shape, critique, audit, polish, bolder/quieter |
 | ★ design-taste-frontend | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Anti-slop art direction with variance / motion / density dials |
+| ★ hallmark | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | Builds a page from its job in one of fifty materials, with real photos, then lints it in a real browser; `/hallmark audit` and `/hallmark redesign` for pages that exist. The browser checks need `npm i -g puppeteer-core` and Chrome |
+| ★ jury | [juliobsz/skills](https://github.com/juliobsz/skills) | Scores any site the way an Awwwards jury would (design 40 %, usability 30 %, creativity 20 %, content 10 %), from screenshots and measurements alone. The last check of the gallery pass |
+| awwwards | same repo | Builds an award-style site from one line. It skips the kit's direction step: fine for a portfolio or a launch, then judge it with `jury` |
+| clone-site, remix-site | [cth9191/site-clone](https://github.com/cth9191/site-clone) | A measured teardown of a live page (`TEARDOWN.md`, tokens, exact motion values) and a pixel-checked rebuild. Use `--analyze-only` to learn from a reference; never ship someone else's page. Install: clone the repo, then `cp -r site-clone/skills/* ~/.claude/skills/` |
+| ★ humanizer | [blader/humanizer](https://github.com/blader/humanizer) | Rewrites text that reads as AI-written, built on Wikipedia's Signs of AI writing, without changing what it says. The copy pass in step 06 |
 | ★ emil-design-eng | [emilkowalski/skills](https://github.com/emilkowalski/skills) | UI polish and animation decisions (Emil Kowalski) |
 | ★ ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Styles, palettes, font pairings by product type |
 | ★ brand | same repo | Brand voice, visual identity, messaging, style guides |
 | ★ design | same repo | Logo generation (needs `GEMINI_API_KEY`), corporate identity, icons, social images |
 | ★ banner-design | same repo | Social covers, ads and hero banners |
 | ui-styling, design-system, slides | same repo | Tokens, component styling, HTML slides |
+| ★ logo-design | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | Logo principles and process, 1,400+ real SVG logos to study, test sheets, and the favicon and app-icon set |
 | ★ ios-icon-gen | affaan-m/ECC | iOS app icons from SF Symbols or Iconify |
+| aso | [alexszczurek/before-skills](https://github.com/alexszczurek/before-skills) | App Store listings: name, subtitle, keyword field, screenshots, icon, from the team behind before.click |
 | ★ web-design-guidelines | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Vercel interface checklist |
 | ★ make-interfaces-feel-better | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Concrete design-engineering details |
 | ★ frontend-a11y, accessibility | affaan-m/ECC | WCAG 2.2 for React / Next.js and native |
@@ -52,11 +59,20 @@ By Jakub Krehel, who writes the [Interfaces](https://interfaces.dev) magazine. `
 | motion-advanced | affaan-m/ECC | Drag, gestures, SVG drawing, `useAnimate` |
 | ★ hyperframes, hyperframes-cli | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | HTML rendered to video |
 | remotion-video-creation | affaan-m/ECC | Video in React with Remotion |
+| animate | [cth9191/animate](https://github.com/cth9191/animate) | Short videos drawn in code on one canvas, in seven styles (cut paper, crosshatch, riso, sketchbook, math, pixel, isometric) or one matched from your references, with story, look and storyboard check-ins. Needs Playwright and ffmpeg. A plugin: `claude plugin marketplace add cth9191/animate`, then `claude plugin install animate@animate` |
+| oil-motion | [oil-oil/oil-motion](https://github.com/oil-oil/oil-motion) | Scroll, cursor, drag or tilt driving a subject that changes (a product opening into an exploded view, a face that follows the cursor), made from AI-generated video frames. Needs an AI video generator. Docs in Chinese, with an English README |
 | lemo-opuscar | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 66 film styles made in code (watercolor, ukiyo-e, satellite briefing, documentary), narrated and scored, with no video model. A plugin: `claude plugin marketplace add lemomo-ai/lemo-opuscar`, then `claude plugin install lemo-opuscar@lemolab`. It keeps its library in `~/lemo-opuscar` and updates it from GitHub on every run |
 | onetake | [feitangyuan/onetake](https://github.com/feitangyuan/onetake) | Launch films and feature demos in one continuous take, with a script that fails any beat that just replaces the last. **Noncommercial licence**: a film for a client or a business needs onetake Pro. Install: `git clone https://github.com/feitangyuan/onetake ~/.claude/skills/onetake` |
 | gbro-collage-broll | [pyang5166/gbro-collage-broll](https://github.com/pyang5166/gbro-collage-broll) | 5-second halftone paper-collage B-roll for vertical reels, approved in three steps: the idea in words, a still, then the video. Built for Codex: the still needs Codex's `image_gen` and the video a billed `GEMINI_API_KEY`. Docs in Chinese |
 | fresnel (MCP server) | [Fresnel](https://fresnel.jsolee.workers.dev), Joan's own Mac app | 3D device mockups and product films of a live app, directed from Claude. The first choice for mockup videos. Install it from its site, then `claude mcp add --scope user fresnel -- /Applications/Fresnel.app/Contents/MacOS/fresnel mcp` |
 | ★ manim-explainer-video | this repo, [`skills/manim-explainer-video`](../../manim-explainer-video/SKILL.md) | Narrated 3Blue1Brown-style explainers on any topic, 6 to 20 minutes: a grilling session, storyboard, Manim scenes in 2D and 3D, ElevenLabs narration synced word by word, a 4K render with frame review and a YouTube package. Needs Manim, MacTeX and an ElevenLabs key |
+
+## 3D
+
+| Skill | Repo | Use |
+|---|---|---|
+| blender-by-parts, blender-to-web | [cth9191/blender-to-web](https://github.com/cth9191/blender-to-web) | Agents build a detailed model in Blender from a file of numbers, then take it to a live Three.js page where you can drag, recolor and pull it apart. Needs Blender 5, Python with Pillow, and Node |
+| anymachine | [apekshik/anymachine](https://github.com/apekshik/anymachine) | Not a skill but a pipeline an agent follows: working machines (hinges, hydraulics, rigs) built in Blender Python from a reference image. Pair it with `blender-to-web` to put one on a page |
 
 ## Stack
 
