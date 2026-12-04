@@ -45,7 +45,7 @@ https://github.com/user-attachments/assets/19045482-570b-427d-b8f8-fcce59630b8a
 
 ## Quick start
 
-Pick one. All three take under a minute.
+Pick one. The first three take under a minute; the whole pack takes a few.
 
 **1 · The skill alone** (works with any agent the [`skills`](https://github.com/vercel-labs/skills) CLI supports)
 
@@ -60,7 +60,7 @@ curl -fsSL https://raw.githubusercontent.com/Jsolee/jsolee-kit/main/install.sh |
 ```
 
 > [!TIP]
-> Never pipe a script you haven't read. [`install.sh`](install.sh) is 43 lines: one `npx skills add` per upstream repo. Comment out what you don't want.
+> Never pipe a script you haven't read. [`install.sh`](install.sh) is one `npx skills add` per upstream repo, plus, for `--all`, two `git clone`s and three `claude plugin install`s. Comment out what you don't want.
 
 **3 · As a Claude Code plugin**, with the mod
 
@@ -70,6 +70,16 @@ curl -fsSL https://raw.githubusercontent.com/Jsolee/jsolee-kit/main/install.sh |
 ```
 
 Answer `y` to add the marketplace, then pick a scope. From a shell, use `claude plugin install <name> --marketplace Jsolee/jsolee-kit`. In the desktop app, click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `Jsolee/jsolee-kit`, then **Add plugin**.
+
+**4 · The whole pack**: the kit, its core skills, every other skill in the [catalog](skills/jsolee-kit/references/skills.md) (the Awwwards builder, site teardowns, App Store listings, 3D in Blender, Office files, Obsidian…), the comunitat mod and the animate and lemo-opuscar plugins. About a hundred skills.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Jsolee/jsolee-kit/main/install.sh | bash -s -- --all
+```
+
+Or, with the plugin installed, type `/jsolee-kit:setup` in Claude Code: it reads the installer, tells you what it adds and runs it.
+
+Left out on purpose: onetake (noncommercial licence), gbro-collage-broll (built for Codex), Fresnel (a Mac app), anymachine (a method, not a skill), and the plugins that change how Claude Code behaves (ponytail, ECC, claude-mem, gsd).
 
 Then restart Claude Code and ask for UI work. The skill loads on its own when you ask to design, redesign or polish an interface, or when you ask for inspiration. You can also call it by name: `/jsolee-kit`.
 
@@ -291,7 +301,8 @@ jsolee-kit/
 ├── plugins/comunitat/           the mod: subagents drawn as crabs, plus a map of the repo
 ├── examples/real/               six fictional businesses: the kit against staged AI slop
 ├── examples/                    the honest test: six prompts, with and without the kit
-├── install.sh                   both skills and the 58 they point to, in one go
+├── install.sh                   both skills and the 58 they point to; --all for the whole pack
+├── commands/setup.md            /jsolee-kit:setup, the whole pack from inside Claude Code
 └── .claude-plugin/              the marketplace behind /plugin install
 ```
 
@@ -532,7 +543,7 @@ When you need something, this is the skill to reach for.
 <summary><b>The full catalog</b>: every skill the kit points to, by category</summary>
 <br>
 
-★ means `install.sh` installs it. Anything else: `npx skills add <repo> --skill <name> -g -a claude-code`.
+★ means `install.sh` installs it, and `install.sh --all` installs the rest except onetake, gbro-collage-broll, Fresnel and anymachine. One at a time: `npx skills add <repo> --skill <name> -g -a claude-code`.
 
 **Design and UI**
 
