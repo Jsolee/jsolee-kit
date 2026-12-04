@@ -1,6 +1,6 @@
 # Skills catalog
 
-What the kit points to and where it comes from. `install.sh` installs the core set (marked ★); the rest install with `npx skills add <repo> --skill <name> -g -a claude-code`.
+What the kit points to and where it comes from. `install.sh` installs the core set (marked ★). `install.sh --all`, or `/jsolee-kit:setup` from the plugin, installs the rest too, except onetake, gbro-collage-broll, Fresnel, anymachine and the plugins section. One at a time: `npx skills add <repo> --skill <name> -g -a claude-code`.
 
 ## Design and UI
 
