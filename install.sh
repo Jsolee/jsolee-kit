@@ -11,6 +11,10 @@ add Jsolee/jsolee-kit --skill jsolee-kit --skill manim-explainer-video
 # Design and UI
 add pbakaus/impeccable --skill impeccable
 add Leonxlnx/taste-skill --skill design-taste-frontend
+add Nutlope/hallmark --skill hallmark
+add juliobsz/skills --skill jury
+add blader/humanizer --skill humanizer
+add kaankiziltug/logo-design-skill --skill logo-design
 add emilkowalski/skills --skill emil-design-eng
 add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max --skill brand --skill design --skill banner-design
 add vercel-labs/agent-skills --skill web-design-guidelines --skill vercel-react-best-practices

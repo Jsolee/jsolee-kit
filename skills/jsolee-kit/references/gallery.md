@@ -18,6 +18,7 @@ A calm, correct, attractive page is the floor. A client-facing page should go fu
 2. Capture three to five live award-winning sites in the same category (restaurant, fintech, co-op, identity) and name what you take from each.
 3. Rebuild, then go round at least three times: the first screen as a still (it must hold frozen), the full page after scrolling (no content stuck invisible), mid-scroll frames, 390 px. Fix the three weakest spots each round.
 4. Check every photo for anything that breaks the story: foreign signage, brands, a season that doesn't match.
+5. Score it with `jury`. It judges from screenshots and measurements alone, the way an Awwwards jury weighs a site: design 40 %, usability 30 %, creativity 20 %, content 10 %. Sites of the Day average about 7.6 out of 10, so aim for 8 in every category: fix its top findings and score again.
 
 ## Examples
 

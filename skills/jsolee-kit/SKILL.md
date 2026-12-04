@@ -9,37 +9,38 @@ How we build interfaces: direction first, real references, one signature moment,
 
 ## Workflow
 
-1. **Direction before code.** Read `PRODUCT.md` / `DESIGN.md` if the repo has them. Write three directions that differ in type, color and layout, each from something true about this product. Throw away the first one you thought of: it's the default. Keep the one a competitor couldn't wear and name it in one line. Then fix the register (brand page vs product UI), one committed color, a type pair. Use `impeccable` (shape, critique) or `design-taste-frontend` (variance / motion / density dials).
-2. **Pull 2-3 references per section** from [references/inspiration.md](references/inspiration.md). Say what you take from each one (layout, rhythm, type, motion). Never copy a page.
+1. **Direction before code.** Read `PRODUCT.md` / `DESIGN.md` if the repo has them. Write three directions that differ in type, color and layout, each from something true about this product. Throw away the first one you thought of: it's the default. Keep the one a competitor couldn't wear and name it in one line. Then fix the register (brand page vs product UI), one committed color, a type pair. Pick one all-round design skill: `impeccable` when the site already exists (it iterates live in the browser), `design-taste-frontend` for a bolder page built on big images, `hallmark` to start from one of fifty materials.
+2. **Pull 2-3 references per section** from [references/inspiration.md](references/inspiration.md). Say what you take from each one (layout, rhythm, type, motion). Never copy a page. To see how one is built, `explain-interface` or a measured teardown with `/clone-site <url> --analyze-only`; never ship the clone.
 3. **Build** with the stack skills (see map below). For a component, background or texture, check the libraries in [references/inspiration.md](references/inspiration.md) before drawing it from scratch.
 4. **One signature motion moment**, not everything moving. GSAP for scroll and timelines, Motion for component state. Honor `prefers-reduced-motion`; anything looping more than 5 s gets a pause control (WCAG 2.2.2).
-5. **Polish** with `emil-design-eng` and `make-interfaces-feel-better`, then the `web-design-guidelines` checklist. For a client-facing page, then take it to gallery level with [references/gallery.md](references/gallery.md).
-6. **Audit**: `impeccable` audit, `frontend-a11y`, a copy pass that removes phrases that sound like AI, then the 20 signals in [references/slop.md](references/slop.md).
+5. **Polish** with `emil-design-eng` and `make-interfaces-feel-better`, then the `web-design-guidelines` checklist. For a client-facing page, then take it to gallery level with [references/gallery.md](references/gallery.md) and score it with `jury`.
+6. **Audit**: `impeccable` audit or `/hallmark audit`, `frontend-a11y`, a copy pass with `humanizer`, then the 20 signals in [references/slop.md](references/slop.md).
 
 ## Skill map
 
 | Need | Reach for |
 |---|---|
-| Art direction, critique, audit, polish | `impeccable`, `design-taste-frontend` |
+| Art direction, critique, audit, polish | `impeccable`, `design-taste-frontend`, `hallmark` |
 | Palettes, type pairings, UI styles by product type | `ui-ux-pro-max` |
 | Micro-interactions, feel, details | `emil-design-eng`, `make-interfaces-feel-better` |
 | Vercel interface checklist | `web-design-guidelines` |
-| Scroll, timelines, text/SVG animation | `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react` |
+| Scroll, timelines, text/SVG animation | `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`; `oil-motion` when the subject itself must change (a product opening into an exploded view) |
 | Component and page transitions in React | `motion-foundations`, `motion-patterns` |
 | Accessibility | `frontend-a11y` |
-| One ranked review of a screen, a flow or a PR | `better-interface`, `interface-review` (Interfaces) |
+| One ranked review of a screen, a flow or a PR; a score the way an Awwwards jury gives it | `better-interface`, `interface-review` (Interfaces); `jury` |
+| Copy that sounds like a person | `humanizer`, `better-writing` |
 | How a site, effect or animation was built | `explain-interface` |
 | Every state of a component, a stress test, variants | `state-machine`, `break`, `variant` |
-| React / Next.js code and perf | `react-patterns`, `vercel-react-best-practices` |
-| Prisma schema and queries | `prisma-patterns` |
-| Expo / React Native | `react-native-patterns` |
+| React / Next.js, Prisma, Expo code | `react-patterns`, `vercel-react-best-practices`, `prisma-patterns`, `react-native-patterns` |
 | Launch video or motion piece from HTML | `hyperframes`; `onetake` for one continuous take (noncommercial licence: say so before using it for a business) |
 | 3D device mockups and product films of a live app | Fresnel, through its `fresnel` MCP server (Joan's own Mac app; the first choice when it's installed), otherwise Ultramock |
 | Narrated explainer on any topic, 3Blue1Brown style (6 to 20 min) | `manim-explainer-video` (ships with this kit; needs Manim, MacTeX and an ElevenLabs key) |
-| Short film in a ready-made style | `lemo-opuscar` (plugin) |
+| Short film or explainer in a drawn style | `animate` (cut paper, riso, math, pixel), `lemo-opuscar` (plugin) |
+| A real 3D object on the page, built in Blender | `blender-to-web` |
 | Slide deck in the browser | `frontend-slides` |
 | Emails: transactional, lifecycle, launches | [references/email.md](references/email.md), then `react-email`, `email-best-practices`, `resend` |
-| Logo and brand identity | [references/brand.md](references/brand.md), then `brand`, `design`, `banner-design`, `ios-icon-gen` |
+| Logo and brand identity | [references/brand.md](references/brand.md), then `logo-design`, `brand`, `design`, `banner-design`, `ios-icon-gen` |
+| App Store listing and screenshots | `aso`, with before.click from [references/inspiration.md](references/inspiration.md) |
 | Plan, debug, verify | `brainstorming`, `systematic-debugging`, `verification-before-completion` |
 
 Full catalog with source repos: [references/skills.md](references/skills.md).
