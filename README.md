@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/Jsolee/jsolee-kit/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Jsolee/jsolee-kit?style=flat-square&labelColor=0E0E0E&color=F2EEE6"></a>
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-skill_%2B_mods-F2EEE6?style=flat-square&labelColor=0E0E0E">
-  <img alt="58 skills" src="https://img.shields.io/badge/skills-58-F2EEE6?style=flat-square&labelColor=0E0E0E">
+  <img alt="59 skills" src="https://img.shields.io/badge/skills-59-F2EEE6?style=flat-square&labelColor=0E0E0E">
   <img alt="58 references" src="https://img.shields.io/badge/references-58-F2EEE6?style=flat-square&labelColor=0E0E0E">
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-F2EEE6?style=flat-square&labelColor=0E0E0E"></a>
   <a href="#contributing"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-F2EEE6?style=flat-square&labelColor=0E0E0E"></a>
@@ -28,7 +28,7 @@
 
 Ask an AI for a website and you get the page everyone else got: a purple gradient, a ✨ pill, emoji in rounded tiles, three feature cards. Newer models traded it for a warm off-white page with a serif headline, tiny mono captions and Geist. Either way, nobody would paint it on their bakery's awning.
 
-**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 58 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 58 skills it points to, each linked to its source. It's tuned for real jobs: a wine bar's website, a clinic's front desk, a bakery's identity. It also ships the mod I built to watch Claude's subagents work.
+**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 58 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 59 skills it points to, each linked to its source. It's tuned for real jobs: a wine bar's website, a clinic's front desk, a bakery's identity. It also ships the mod I built to watch Claude's subagents work.
 
 It's opinionated on purpose. Fork it and make the rules yours.
 
@@ -53,7 +53,7 @@ Pick one. The first three take under a minute; the whole pack takes a few.
 npx skills add Jsolee/jsolee-kit --skill jsolee-kit -g -a claude-code
 ```
 
-**2 · Both skills of the kit plus the 58 they point to**: impeccable, Hallmark, taste, an Awwwards-style jury, humanizer, Jakub Krehel's Interfaces skills, Emil Kowalski's design engineering, the official GSAP skills, Vercel's guidelines, Resend's email skills, logo and brand skills, React / Prisma / Expo patterns from ECC, superpowers…
+**2 · Both skills of the kit plus the 59 they point to**: impeccable, Hallmark, taste, antialgorithm, an Awwwards-style jury, humanizer, Jakub Krehel's Interfaces skills, Emil Kowalski's design engineering, the official GSAP skills, Vercel's guidelines, Resend's email skills, logo and brand skills, React / Prisma / Expo patterns from ECC, superpowers…
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Jsolee/jsolee-kit/main/install.sh | bash
@@ -301,7 +301,7 @@ jsolee-kit/
 ├── plugins/comunitat/           the mod: subagents drawn as crabs, plus a map of the repo
 ├── examples/real/               six fictional businesses: the kit against staged AI slop
 ├── examples/                    the honest test: six prompts, with and without the kit
-├── install.sh                   both skills and the 58 they point to; --all for the whole pack
+├── install.sh                   both skills and the 59 they point to; --all for the whole pack
 ├── commands/setup.md            /jsolee-kit:setup, the whole pack from inside Claude Code
 └── .claude-plugin/              the marketplace behind /plugin install
 ```
@@ -319,7 +319,7 @@ jsolee-kit/
 
 | Step | What happens | Reach for |
 |---|---|---|
-| **01 Direction** | Read `PRODUCT.md` / `DESIGN.md` if the repo has them. Write three directions from something true about the product, throw away the first one you thought of, and keep the one a competitor couldn't wear. Then fix the register, one committed color and a type pair. No code yet. | `impeccable` for a site that exists, `design-taste-frontend` for a bold page on big images, `hallmark` to start from one of fifty materials |
+| **01 Direction** | Read `PRODUCT.md` / `DESIGN.md` if the repo has them. Write three directions from something true about the product, throw away the first one you thought of, and keep the one a competitor couldn't wear. Then fix the register, one committed color and a type pair. No code yet. | `impeccable` for a site that exists, `design-taste-frontend` for a bold page on big images, `hallmark` to start from one of fifty materials, `antialgorithm` to name the default before moving off it |
 | **02 References** | Two or three sites per section from the [reference library](#reference-library). Write one line per site about what you're taking: layout, rhythm, type or motion. Never copy a page; to learn exactly how one is built, take it apart. | `jsolee-kit` references, `explain-interface`, `clone-site --analyze-only` |
 | **03 Build** | Real product, real data, real copy. Stack skills for the code. | `react-patterns`, `prisma-patterns`, `react-native-patterns` |
 | **04 Motion** | One signature moment, not everything moving. GSAP for scroll and timelines, Motion for component state. | `gsap-scrolltrigger`, `motion-patterns` |
@@ -513,7 +513,7 @@ When you need something, this is the skill to reach for.
 
 | You need | Reach for |
 |---|---|
-| Art direction, critique, audit, polish | [`impeccable`](https://github.com/pbakaus/impeccable), [`design-taste-frontend`](https://github.com/Leonxlnx/taste-skill), [`hallmark`](https://github.com/Nutlope/hallmark) |
+| Art direction, critique, audit, polish | [`impeccable`](https://github.com/pbakaus/impeccable), [`design-taste-frontend`](https://github.com/Leonxlnx/taste-skill), [`hallmark`](https://github.com/Nutlope/hallmark); [`antialgorithm`](https://github.com/mankidev/antialgorithm) for any choice left open |
 | Palettes, type pairings, UI styles per product type | [`ui-ux-pro-max`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 | Micro-interactions and feel | [`emil-design-eng`](https://github.com/emilkowalski/skills), [`make-interfaces-feel-better`](https://github.com/affaan-m/ECC) |
 | Vercel's interface checklist | [`web-design-guidelines`](https://github.com/vercel-labs/agent-skills) |
@@ -551,6 +551,7 @@ When you need something, this is the skill to reach for.
 |---|---|---|
 | ★ impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Design vocabulary: shape, critique, audit, polish, bolder, quieter |
 | ★ design-taste-frontend | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Anti-slop art direction with variance, motion and density dials |
+| ★ antialgorithm | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm) | Names the default pick in one line and moves off it for a reason from the project: names, copy, ideas, posters, UI. Rolls a seed when the brief is thin and logs each escape. The kit's house rules win over its seeds |
 | ★ hallmark | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | Builds a page from its job in one of fifty materials, with real photos, then lints it in a real browser; `/hallmark audit` and `/hallmark redesign` for pages that exist |
 | ★ jury | [juliobsz/skills](https://github.com/juliobsz/skills) | Scores any site the way an Awwwards jury would (design 40 %, usability 30 %, creativity 20 %, content 10 %), from screenshots and measurements alone |
 | awwwards | same repo | Builds an award-style site from one line. It skips the kit's direction step: fine for a portfolio or a launch, then judge it with `jury` |
@@ -759,7 +760,7 @@ The skill does: `SKILL.md` is plain Markdown, and the `skills` CLI installs it i
 </details>
 
 <details>
-<summary><b>Why not copy the 58 skills into this repo?</b></summary>
+<summary><b>Why not copy the 59 skills into this repo?</b></summary>
 <br>
 
 Licenses, and freshness. Each skill installs from its author's repo, keeps its license, and stays current with `npx skills update`. This repo only holds what's mine.
@@ -814,7 +815,7 @@ Keep `SKILL.md` short: if it grows past 100 lines, the extra goes into `referenc
 
 ## Credits
 
-The skills this kit points to belong to their authors: [Paul Bakaus](https://github.com/pbakaus/impeccable), [Jakub Krehel](https://github.com/jakubkrehel/skills), [Leonxlnx](https://github.com/Leonxlnx/taste-skill), [Together AI](https://github.com/Nutlope/hallmark), [juliobsz](https://github.com/juliobsz/skills), [blader](https://github.com/blader/humanizer), [kaankiziltug](https://github.com/kaankiziltug/logo-design-skill), [cth9191](https://github.com/cth9191), [oil-oil](https://github.com/oil-oil/oil-motion), [alexszczurek](https://github.com/alexszczurek/before-skills), [Emil Kowalski](https://github.com/emilkowalski/skills), [nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [GreenSock](https://github.com/greensock/gsap-skills), [HeyGen](https://github.com/heygen-com/hyperframes), [Vercel](https://github.com/vercel-labs/agent-skills), [Resend](https://github.com/resend/resend-skills), [affaan-m](https://github.com/affaan-m/ECC), [obra](https://github.com/obra/superpowers), [zarazhangrui](https://github.com/zarazhangrui/frontend-slides), [Jeffallan](https://github.com/Jeffallan/claude-skills), [glittercowboy](https://github.com/glittercowboy/taches-cc-resources), [kepano](https://github.com/kepano/obsidian-skills) and [Anthropic](https://github.com/anthropics/skills). comunitat's pixel crab and its costumes come from [savvy-progress](https://github.com/JohnnyVizz/claude-kit) by johnnyvizz (MIT; the notice is in [`crab.ts`](plugins/comunitat/hooks/crab.ts)). The photos in [`examples/real/`](examples/real) come from Unsplash; each photographer is credited in [its README](examples/real/README.md#photos). The film was made with Fresnel. The earlier demo film used "Happy Beats / Business Moves Vol. 1" from [ende.app](https://ende.app/en) and sound effects by [Kenney](https://kenney.nl) (CC0).
+The skills this kit points to belong to their authors: [Paul Bakaus](https://github.com/pbakaus/impeccable), [Jakub Krehel](https://github.com/jakubkrehel/skills), [Leonxlnx](https://github.com/Leonxlnx/taste-skill), [Together AI](https://github.com/Nutlope/hallmark), [mankidev](https://github.com/mankidev/antialgorithm), [juliobsz](https://github.com/juliobsz/skills), [blader](https://github.com/blader/humanizer), [kaankiziltug](https://github.com/kaankiziltug/logo-design-skill), [cth9191](https://github.com/cth9191), [oil-oil](https://github.com/oil-oil/oil-motion), [alexszczurek](https://github.com/alexszczurek/before-skills), [Emil Kowalski](https://github.com/emilkowalski/skills), [nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [GreenSock](https://github.com/greensock/gsap-skills), [HeyGen](https://github.com/heygen-com/hyperframes), [Vercel](https://github.com/vercel-labs/agent-skills), [Resend](https://github.com/resend/resend-skills), [affaan-m](https://github.com/affaan-m/ECC), [obra](https://github.com/obra/superpowers), [zarazhangrui](https://github.com/zarazhangrui/frontend-slides), [Jeffallan](https://github.com/Jeffallan/claude-skills), [glittercowboy](https://github.com/glittercowboy/taches-cc-resources), [kepano](https://github.com/kepano/obsidian-skills) and [Anthropic](https://github.com/anthropics/skills). comunitat's pixel crab and its costumes come from [savvy-progress](https://github.com/JohnnyVizz/claude-kit) by johnnyvizz (MIT; the notice is in [`crab.ts`](plugins/comunitat/hooks/crab.ts)). The photos in [`examples/real/`](examples/real) come from Unsplash; each photographer is credited in [its README](examples/real/README.md#photos). The film was made with Fresnel. The earlier demo film used "Happy Beats / Business Moves Vol. 1" from [ende.app](https://ende.app/en) and sound effects by [Kenney](https://kenney.nl) (CC0).
 
 <br>
 
