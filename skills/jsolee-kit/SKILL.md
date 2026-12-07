@@ -5,7 +5,7 @@ description: Joan's frontend and fullstack working kit. Which skill to reach for
 
 # jsolee-kit
 
-How we build interfaces: direction first, real references, one signature moment, then polish and audit. Stack: TypeScript, Next.js App Router, React, Prisma + Postgres/Supabase, Expo for mobile.
+How we build interfaces: direction first, real references, one signature moment, then polish and audit. Stack: TypeScript, Next.js App Router, React, Prisma + Postgres/Supabase, Expo or SwiftUI for mobile.
 
 ## Workflow
 
@@ -21,22 +21,24 @@ How we build interfaces: direction first, real references, one signature moment,
 | Need | Reach for |
 |---|---|
 | Art direction, critique, audit, polish | `impeccable`, `design-taste-frontend`, `hallmark`; `antialgorithm` for any choice left open (a name, an idea, a layout) |
-| Palettes, type pairings, UI styles by product type | `ui-ux-pro-max` |
+| Palettes, type pairings, UI styles by product type | `ui-ux-pro-max`; `better-colors` to name tokens and measure contrast |
 | Micro-interactions, feel, details | `emil-design-eng`, `make-interfaces-feel-better` |
 | Vercel interface checklist | `web-design-guidelines` |
 | Scroll, timelines, text/SVG animation | `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`; `oil-motion` when the subject itself must change (a product opening into an exploded view) |
 | Component and page transitions in React | `motion-foundations`, `motion-patterns` |
 | Accessibility | `frontend-a11y` |
 | One ranked review of a screen, a flow or a PR; a score the way an Awwwards jury gives it | `better-interface`, `interface-review` (Interfaces); `jury` |
+| An award-style site from one line (portfolio, launch) | `awwwards`: it skips step 1, so judge it with `jury` after |
 | Copy that sounds like a person | `humanizer`, `better-writing` |
-| How a site, effect or animation was built | `explain-interface` |
+| How a site, effect or animation was built | `explain-interface`; `clone-site <url> --analyze-only` for a measured teardown; `remix-site` only to make your own clone yours |
 | Every state of a component, a stress test, variants | `state-machine`, `break`, `variant` |
+| Native iOS (SwiftUI): screens, Liquid Glass, accessibility | `swiftui-patterns`, `liquid-glass-design`, `accessibility`; audit from simulator screenshots in light and dark |
 | React / Next.js, Prisma, Expo code | `react-patterns`, `vercel-react-best-practices`, `prisma-patterns`, `react-native-patterns` |
 | Launch video or motion piece from HTML | `hyperframes`; `onetake` for one continuous take (noncommercial licence: say so before using it for a business) |
 | 3D device mockups and product films of a live app | Fresnel, through its `fresnel` MCP server (Joan's own Mac app; the first choice when it's installed), otherwise Ultramock |
 | Narrated explainer on any topic, 3Blue1Brown style (6 to 20 min) | `manim-explainer-video` (ships with this kit; needs Manim, MacTeX and an ElevenLabs key) |
 | Short film or explainer in a drawn style | `animate` (cut paper, riso, math, pixel), `lemo-opuscar` (plugin) |
-| A real 3D object on the page, built in Blender | `blender-to-web` |
+| A real 3D object on the page, built in Blender | `blender-by-parts` builds the model, `blender-to-web` puts it on the page |
 | Slide deck in the browser | `frontend-slides` |
 | Emails: transactional, lifecycle, launches | [references/email.md](references/email.md), then `react-email`, `email-best-practices`, `resend` |
 | Logo and brand identity | [references/brand.md](references/brand.md), then `logo-design`, `brand`, `design`, `banner-design`, `ios-icon-gen` |
