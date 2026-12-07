@@ -16,6 +16,7 @@ has_plugin jsolee-kit || add Jsolee/jsolee-kit --skill jsolee-kit --skill manim-
 # Design and UI
 add pbakaus/impeccable --skill impeccable
 add Leonxlnx/taste-skill --skill design-taste-frontend
+add mankidev/antialgorithm --skill antialgorithm
 add Nutlope/hallmark --skill hallmark
 add juliobsz/skills --skill jury
 add blader/humanizer --skill humanizer

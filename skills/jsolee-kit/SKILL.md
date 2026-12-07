@@ -9,7 +9,7 @@ How we build interfaces: direction first, real references, one signature moment,
 
 ## Workflow
 
-1. **Direction before code.** Read `PRODUCT.md` / `DESIGN.md` if the repo has them. Write three directions that differ in type, color and layout, each from something true about this product. Throw away the first one you thought of: it's the default. Keep the one a competitor couldn't wear and name it in one line. Then fix the register (brand page vs product UI), one committed color, a type pair. Pick one all-round design skill: `impeccable` when the site already exists (it iterates live in the browser), `design-taste-frontend` for a bolder page built on big images, `hallmark` to start from one of fifty materials.
+1. **Direction before code.** Read `PRODUCT.md` / `DESIGN.md` if the repo has them. Write three directions that differ in type, color and layout, each from something true about this product. Throw away the first one you thought of: it's the default. `antialgorithm` makes that a method: it names the default in one line, rolls a seed when the brief is thin, and logs each escape so the next one doesn't repeat it; the house rules below win over its seeds. Keep the one a competitor couldn't wear and name it in one line. Then fix the register (brand page vs product UI), one committed color, a type pair. Pick one all-round design skill: `impeccable` when the site already exists (it iterates live in the browser), `design-taste-frontend` for a bolder page built on big images, `hallmark` to start from one of fifty materials.
 2. **Pull 2-3 references per section** from [references/inspiration.md](references/inspiration.md). Say what you take from each one (layout, rhythm, type, motion). Never copy a page. To see how one is built, `explain-interface` or a measured teardown with `/clone-site <url> --analyze-only`; never ship the clone.
 3. **Build** with the stack skills (see map below). For a component, background or texture, check the libraries in [references/inspiration.md](references/inspiration.md) before drawing it from scratch.
 4. **One signature motion moment**, not everything moving. GSAP for scroll and timelines, Motion for component state. Honor `prefers-reduced-motion`; anything looping more than 5 s gets a pause control (WCAG 2.2.2).
@@ -20,7 +20,7 @@ How we build interfaces: direction first, real references, one signature moment,
 
 | Need | Reach for |
 |---|---|
-| Art direction, critique, audit, polish | `impeccable`, `design-taste-frontend`, `hallmark` |
+| Art direction, critique, audit, polish | `impeccable`, `design-taste-frontend`, `hallmark`; `antialgorithm` for any choice left open (a name, an idea, a layout) |
 | Palettes, type pairings, UI styles by product type | `ui-ux-pro-max` |
 | Micro-interactions, feel, details | `emil-design-eng`, `make-interfaces-feel-better` |
 | Vercel interface checklist | `web-design-guidelines` |
@@ -54,7 +54,7 @@ Left alone, today's models converge on one look. If your work could wear it, sta
 - Tiny mono captions, numbered eyebrows, hairline rules, one vermilion dot or underline.
 - Nav, headline left, blurb right, an app mockup in a card below.
 - Geist, Geist Mono, Inter, Newsreader, Fraunces, Instrument Serif, DM Mono, Schibsted Grotesk, Space Grotesk.
-- The usual escape is a default too: a flat yellow field with a black grotesk.
+- The usual escape is a default too: a flat yellow field with a black grotesk. So is the escape you used last time.
 - Its newer ornaments: dithered or halftone images, ASCII art, a rounded tile behind every icon, mesh-gradient backgrounds.
 
 ## Commit, at the right volume
