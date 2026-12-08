@@ -5,11 +5,11 @@ description: Joan's frontend and fullstack working kit. Which skill to reach for
 
 # jsolee-kit
 
-How we build interfaces: direction first, real references, one signature moment, then polish and audit. Stack: TypeScript, Next.js App Router, React, Prisma + Postgres/Supabase, Expo for mobile.
+How we build interfaces: direction first, real references, one signature moment, then polish and audit. Stack: TypeScript, Next.js App Router, React, Prisma + Postgres/Supabase, Expo or SwiftUI for mobile.
 
 ## Workflow
 
-1. **Direction before code.** Read `PRODUCT.md` / `DESIGN.md` if the repo has them. Write three directions that differ in type, color and layout, each from something true about this product. Throw away the first one you thought of: it's the default. `antialgorithm` makes that a method: it names the default in one line, rolls a seed when the brief is thin, and logs each escape so the next one doesn't repeat it; the house rules below win over its seeds. Keep the one a competitor couldn't wear and name it in one line. Then fix the register (brand page vs product UI), one committed color, a type pair. Pick one all-round design skill: `impeccable` when the site already exists (it iterates live in the browser), `design-taste-frontend` for a bolder page built on big images, `hallmark` to start from one of fifty materials.
+1. **Direction before code.** Read `PRODUCT.md` / `DESIGN.md` if the repo has them. For an app, name its genre first with [references/apps.md](references/apps.md). Write three directions that differ in type, color and layout, each from something true about this product. Throw away the first one you thought of: it's the default. `antialgorithm` makes that a method: it names the default in one line, rolls a seed when the brief is thin, and logs each escape so the next one doesn't repeat it; the house rules below win over its seeds. Keep the one a competitor couldn't wear and name it in one line. Then fix the register (brand page vs product UI), one committed color, a type pair. Pick one all-round design skill: `impeccable` when the site already exists (it iterates live in the browser), `design-taste-frontend` for a bolder page built on big images, `hallmark` to start from one of fifty materials.
 2. **Pull 2-3 references per section** from [references/inspiration.md](references/inspiration.md). Say what you take from each one (layout, rhythm, type, motion). Never copy a page. To see how one is built, `explain-interface` or a measured teardown with `/clone-site <url> --analyze-only`; never ship the clone.
 3. **Build** with the stack skills (see map below). For a component, background or texture, check the libraries in [references/inspiration.md](references/inspiration.md) before drawing it from scratch.
 4. **One signature motion moment**, not everything moving. GSAP for scroll and timelines, Motion for component state. Honor `prefers-reduced-motion`; anything looping more than 5 s gets a pause control (WCAG 2.2.2).
@@ -21,22 +21,22 @@ How we build interfaces: direction first, real references, one signature moment,
 | Need | Reach for |
 |---|---|
 | Art direction, critique, audit, polish | `impeccable`, `design-taste-frontend`, `hallmark`; `antialgorithm` for any choice left open (a name, an idea, a layout) |
-| Palettes, type pairings, UI styles by product type | `ui-ux-pro-max` |
-| Micro-interactions, feel, details | `emil-design-eng`, `make-interfaces-feel-better` |
-| Vercel interface checklist | `web-design-guidelines` |
+| Palettes, type pairings, UI styles by product type | `ui-ux-pro-max`; `better-colors` to name tokens and measure contrast |
+| Micro-interactions, feel, details; Vercel's checklist | `emil-design-eng`, `make-interfaces-feel-better`; `web-design-guidelines` |
 | Scroll, timelines, text/SVG animation | `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`; `oil-motion` when the subject itself must change (a product opening into an exploded view) |
 | Component and page transitions in React | `motion-foundations`, `motion-patterns` |
 | Accessibility | `frontend-a11y` |
 | One ranked review of a screen, a flow or a PR; a score the way an Awwwards jury gives it | `better-interface`, `interface-review` (Interfaces); `jury` |
+| An award-style site from one line (portfolio, launch) | `awwwards`: it skips step 1, so judge it with `jury` after |
 | Copy that sounds like a person | `humanizer`, `better-writing` |
-| How a site, effect or animation was built | `explain-interface` |
+| How a site, effect or animation was built | `explain-interface`; `clone-site <url> --analyze-only` for a measured teardown; `remix-site` only to make your own clone yours |
 | Every state of a component, a stress test, variants | `state-machine`, `break`, `variant` |
+| Native iOS (SwiftUI): screens, Liquid Glass, accessibility | [references/apps.md](references/apps.md) for the genre, then `swiftui-patterns`, `liquid-glass-design`, `accessibility`; audit from simulator screenshots in light and dark |
 | React / Next.js, Prisma, Expo code | `react-patterns`, `vercel-react-best-practices`, `prisma-patterns`, `react-native-patterns` |
 | Launch video or motion piece from HTML | `hyperframes`; `onetake` for one continuous take (noncommercial licence: say so before using it for a business) |
 | 3D device mockups and product films of a live app | Fresnel, through its `fresnel` MCP server (Joan's own Mac app; the first choice when it's installed), otherwise Ultramock |
-| Narrated explainer on any topic, 3Blue1Brown style (6 to 20 min) | `manim-explainer-video` (ships with this kit; needs Manim, MacTeX and an ElevenLabs key) |
-| Short film or explainer in a drawn style | `animate` (cut paper, riso, math, pixel), `lemo-opuscar` (plugin) |
-| A real 3D object on the page, built in Blender | `blender-to-web` |
+| Explainer or short film: narrated in 3Blue1Brown style (6 to 20 min), or drawn | `manim-explainer-video` (ships with this kit; needs Manim, MacTeX and an ElevenLabs key); `animate` (cut paper, riso, math, pixel), `lemo-opuscar` (plugin) |
+| A real 3D object on the page, built in Blender | `blender-by-parts` builds the model, `blender-to-web` puts it on the page |
 | Slide deck in the browser | `frontend-slides` |
 | Emails: transactional, lifecycle, launches | [references/email.md](references/email.md), then `react-email`, `email-best-practices`, `resend` |
 | Logo and brand identity | [references/brand.md](references/brand.md), then `logo-design`, `brand`, `design`, `banner-design`, `ios-icon-gen` |

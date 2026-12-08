@@ -292,6 +292,7 @@ jsolee-kit/
 │       ├── inspiration.md       58 reference sites, libraries and tools, sorted by section
 │       ├── email.md             how to build emails that survive real inboxes
 │       ├── brand.md             from a name to a logo and a one-page brand system
+│       ├── apps.md              five app genres, widgets and notifications, an app's own design language
 │       ├── slop.md              the 20 slop signals step 06 checks for
 │       ├── gallery.md           the bar for client-facing pages: from good to gallery level
 │       └── skills.md            every skill and plugin it points to, with its source repo
@@ -319,7 +320,7 @@ jsolee-kit/
 
 | Step | What happens | Reach for |
 |---|---|---|
-| **01 Direction** | Read `PRODUCT.md` / `DESIGN.md` if the repo has them. Write three directions from something true about the product, throw away the first one you thought of, and keep the one a competitor couldn't wear. Then fix the register, one committed color and a type pair. No code yet. | `impeccable` for a site that exists, `design-taste-frontend` for a bold page on big images, `hallmark` to start from one of fifty materials, `antialgorithm` to name the default before moving off it |
+| **01 Direction** | Read `PRODUCT.md` / `DESIGN.md` if the repo has them. For an app, name its [genre](skills/jsolee-kit/references/apps.md) first: Quiet, Character, Atmosphere, Data or Loud. Write three directions from something true about the product, throw away the first one you thought of, and keep the one a competitor couldn't wear. Then fix the register, one committed color and a type pair. No code yet. | `impeccable` for a site that exists, `design-taste-frontend` for a bold page on big images, `hallmark` to start from one of fifty materials, `antialgorithm` to name the default before moving off it |
 | **02 References** | Two or three sites per section from the [reference library](#reference-library). Write one line per site about what you're taking: layout, rhythm, type or motion. Never copy a page; to learn exactly how one is built, take it apart. | `jsolee-kit` references, `explain-interface`, `clone-site --analyze-only` |
 | **03 Build** | Real product, real data, real copy. Stack skills for the code. | `react-patterns`, `prisma-patterns`, `react-native-patterns` |
 | **04 Motion** | One signature moment, not everything moving. GSAP for scroll and timelines, Motion for component state. | `gsap-scrolltrigger`, `motion-patterns` |
@@ -514,7 +515,7 @@ When you need something, this is the skill to reach for.
 | You need | Reach for |
 |---|---|
 | Art direction, critique, audit, polish | [`impeccable`](https://github.com/pbakaus/impeccable), [`design-taste-frontend`](https://github.com/Leonxlnx/taste-skill), [`hallmark`](https://github.com/Nutlope/hallmark); [`antialgorithm`](https://github.com/mankidev/antialgorithm) for any choice left open |
-| Palettes, type pairings, UI styles per product type | [`ui-ux-pro-max`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
+| Palettes, type pairings, UI styles per product type | [`ui-ux-pro-max`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill); [`better-colors`](https://github.com/jakubkrehel/skills) to name tokens and measure contrast |
 | Micro-interactions and feel | [`emil-design-eng`](https://github.com/emilkowalski/skills), [`make-interfaces-feel-better`](https://github.com/affaan-m/ECC) |
 | Vercel's interface checklist | [`web-design-guidelines`](https://github.com/vercel-labs/agent-skills) |
 | Scroll, timelines, text and SVG animation | [`gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`](https://github.com/greensock/gsap-skills); [`oil-motion`](https://github.com/oil-oil/oil-motion) when the subject itself changes, like a product opening into an exploded view |
@@ -522,17 +523,19 @@ When you need something, this is the skill to reach for.
 | Accessibility | `frontend-a11y` ([ECC](https://github.com/affaan-m/ECC)) |
 | One ranked review of a screen, a flow or a PR | [`better-interface`, `interface-review`](https://github.com/jakubkrehel/skills) |
 | A score the way an Awwwards jury gives it | [`jury`](https://github.com/juliobsz/skills) |
+| An award-style site from one line (portfolio, launch) | [`awwwards`](https://github.com/juliobsz/skills): it skips the direction step, so judge it with `jury` after |
 | Copy that sounds like a person | [`humanizer`](https://github.com/blader/humanizer), [`better-writing`](https://github.com/jakubkrehel/skills) |
-| How a site, effect or animation was built | [`explain-interface`](https://github.com/jakubkrehel/skills); [`clone-site --analyze-only`](https://github.com/cth9191/site-clone) for a measured teardown |
+| How a site, effect or animation was built | [`explain-interface`](https://github.com/jakubkrehel/skills); [`clone-site --analyze-only`](https://github.com/cth9191/site-clone) for a measured teardown; `remix-site` only to make your own clone yours |
 | Every state of a component, a stress test, variants | [`state-machine`, `break`, `variant`](https://github.com/jakubkrehel/skills) |
 | React and Next.js code and performance | `react-patterns` ([ECC](https://github.com/affaan-m/ECC)), [`vercel-react-best-practices`](https://github.com/vercel-labs/agent-skills) |
 | Prisma schemas and queries | `prisma-patterns` ([ECC](https://github.com/affaan-m/ECC)) |
 | Expo and React Native | `react-native-patterns` ([ECC](https://github.com/affaan-m/ECC)) |
+| Native iOS (SwiftUI): screens, Liquid Glass, accessibility | [`apps.md`](skills/jsolee-kit/references/apps.md) for the genre, then `swiftui-patterns`, `liquid-glass-design`, `accessibility` ([ECC](https://github.com/affaan-m/ECC)); audit from simulator screenshots in light and dark |
 | A launch video from HTML | [`hyperframes`](https://github.com/heygen-com/hyperframes); [`onetake`](https://github.com/feitangyuan/onetake) for one continuous take (noncommercial licence) |
 | 3D device mockups and product films of a live app | [Fresnel](https://fresnel.jsolee.workers.dev), my own Mac app, through its `fresnel` MCP server |
 | A narrated explainer on any topic, 3Blue1Brown style | [`manim-explainer-video`](skills/manim-explainer-video/SKILL.md), in this repo |
 | A short film or explainer in a drawn style | [`animate`](https://github.com/cth9191/animate) (cut paper, riso, math, pixel), [`lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) |
-| A real 3D object on the page, built in Blender | [`blender-to-web`](https://github.com/cth9191/blender-to-web) |
+| A real 3D object on the page, built in Blender | [`blender-by-parts`](https://github.com/cth9191/blender-to-web) builds the model, [`blender-to-web`](https://github.com/cth9191/blender-to-web) puts it on the page |
 | A slide deck in the browser | [`frontend-slides`](https://github.com/zarazhangrui/frontend-slides) |
 | An email: transactional, lifecycle, launch | [`email.md`](skills/jsolee-kit/references/email.md), then [`react-email`, `email-best-practices`, `resend`](https://github.com/resend/resend-skills) |
 | A logo and a brand identity | [`brand.md`](skills/jsolee-kit/references/brand.md), then [`logo-design`](https://github.com/kaankiziltug/logo-design-skill), [`brand`, `design`, `banner-design`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), `ios-icon-gen` ([ECC](https://github.com/affaan-m/ECC)) |
@@ -555,7 +558,7 @@ When you need something, this is the skill to reach for.
 | ★ hallmark | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | Builds a page from its job in one of fifty materials, with real photos, then lints it in a real browser; `/hallmark audit` and `/hallmark redesign` for pages that exist |
 | ★ jury | [juliobsz/skills](https://github.com/juliobsz/skills) | Scores any site the way an Awwwards jury would (design 40 %, usability 30 %, creativity 20 %, content 10 %), from screenshots and measurements alone |
 | awwwards | same repo | Builds an award-style site from one line. It skips the kit's direction step: fine for a portfolio or a launch, then judge it with `jury` |
-| clone-site · remix-site | [cth9191/site-clone](https://github.com/cth9191/site-clone) | A measured teardown of a live page and a pixel-checked rebuild. Use `--analyze-only` to learn from a reference; never ship someone else's page |
+| clone-site · remix-site (with dom-clone and shader-extract, which clone-site drives) | [cth9191/site-clone](https://github.com/cth9191/site-clone) | A measured teardown of a live page and a pixel-checked rebuild. Use `--analyze-only` to learn from a reference; never ship someone else's page |
 | ★ humanizer | [blader/humanizer](https://github.com/blader/humanizer) | Rewrites text that reads as AI-written, without changing what it says. The copy pass in step 06 |
 | ★ emil-design-eng | [emilkowalski/skills](https://github.com/emilkowalski/skills) | UI polish and animation decisions |
 | ★ ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Styles, palettes and font pairings per product type |
@@ -815,7 +818,7 @@ Keep `SKILL.md` short: if it grows past 100 lines, the extra goes into `referenc
 
 ## Credits
 
-The skills this kit points to belong to their authors: [Paul Bakaus](https://github.com/pbakaus/impeccable), [Jakub Krehel](https://github.com/jakubkrehel/skills), [Leonxlnx](https://github.com/Leonxlnx/taste-skill), [Together AI](https://github.com/Nutlope/hallmark), [mankidev](https://github.com/mankidev/antialgorithm), [juliobsz](https://github.com/juliobsz/skills), [blader](https://github.com/blader/humanizer), [kaankiziltug](https://github.com/kaankiziltug/logo-design-skill), [cth9191](https://github.com/cth9191), [oil-oil](https://github.com/oil-oil/oil-motion), [alexszczurek](https://github.com/alexszczurek/before-skills), [Emil Kowalski](https://github.com/emilkowalski/skills), [nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [GreenSock](https://github.com/greensock/gsap-skills), [HeyGen](https://github.com/heygen-com/hyperframes), [Vercel](https://github.com/vercel-labs/agent-skills), [Resend](https://github.com/resend/resend-skills), [affaan-m](https://github.com/affaan-m/ECC), [obra](https://github.com/obra/superpowers), [zarazhangrui](https://github.com/zarazhangrui/frontend-slides), [Jeffallan](https://github.com/Jeffallan/claude-skills), [glittercowboy](https://github.com/glittercowboy/taches-cc-resources), [kepano](https://github.com/kepano/obsidian-skills) and [Anthropic](https://github.com/anthropics/skills). comunitat's pixel crab and its costumes come from [savvy-progress](https://github.com/JohnnyVizz/claude-kit) by johnnyvizz (MIT; the notice is in [`crab.ts`](plugins/comunitat/hooks/crab.ts)). The photos in [`examples/real/`](examples/real) come from Unsplash; each photographer is credited in [its README](examples/real/README.md#photos). The film was made with Fresnel. The earlier demo film used "Happy Beats / Business Moves Vol. 1" from [ende.app](https://ende.app/en) and sound effects by [Kenney](https://kenney.nl) (CC0).
+The skills this kit points to belong to their authors: [Paul Bakaus](https://github.com/pbakaus/impeccable), [Jakub Krehel](https://github.com/jakubkrehel/skills), [Leonxlnx](https://github.com/Leonxlnx/taste-skill), [Together AI](https://github.com/Nutlope/hallmark), [mankidev](https://github.com/mankidev/antialgorithm), [juliobsz](https://github.com/juliobsz/skills), [blader](https://github.com/blader/humanizer), [kaankiziltug](https://github.com/kaankiziltug/logo-design-skill), [cth9191](https://github.com/cth9191), [oil-oil](https://github.com/oil-oil/oil-motion), [alexszczurek](https://github.com/alexszczurek/before-skills), [Emil Kowalski](https://github.com/emilkowalski/skills), [nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [GreenSock](https://github.com/greensock/gsap-skills), [HeyGen](https://github.com/heygen-com/hyperframes), [Vercel](https://github.com/vercel-labs/agent-skills), [Resend](https://github.com/resend/resend-skills), [affaan-m](https://github.com/affaan-m/ECC), [obra](https://github.com/obra/superpowers), [zarazhangrui](https://github.com/zarazhangrui/frontend-slides), [Jeffallan](https://github.com/Jeffallan/claude-skills), [glittercowboy](https://github.com/glittercowboy/taches-cc-resources), [kepano](https://github.com/kepano/obsidian-skills) and [Anthropic](https://github.com/anthropics/skills). comunitat's pixel crab and its costumes come from [savvy-progress](https://github.com/JohnnyVizz/claude-kit) by johnnyvizz (MIT; the notice is in [`crab.ts`](plugins/comunitat/hooks/crab.ts)). The photos in [`examples/real/`](examples/real) come from Unsplash; each photographer is credited in [its README](examples/real/README.md#photos). The five app genres in [`apps.md`](skills/jsolee-kit/references/apps.md) come from [Buildercult](https://www.youtube.com/watch?v=w7k7Z-6Cg44). The film was made with Fresnel. The earlier demo film used "Happy Beats / Business Moves Vol. 1" from [ende.app](https://ende.app/en) and sound effects by [Kenney](https://kenney.nl) (CC0).
 
 <br>
 
