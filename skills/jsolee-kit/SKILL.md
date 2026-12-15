@@ -14,7 +14,7 @@ How we build interfaces: direction first, real references, one signature moment,
 3. **Build** with the stack skills (see map below). For a component, background or texture, check the libraries in [references/inspiration.md](references/inspiration.md) before drawing it from scratch.
 4. **One signature motion moment**, not everything moving. GSAP for scroll and timelines, Motion for component state. Honor `prefers-reduced-motion`; anything looping more than 5 s gets a pause control (WCAG 2.2.2).
 5. **Polish** with `emil-design-eng` and `make-interfaces-feel-better`, then the `web-design-guidelines` checklist. For a client-facing page, then take it to gallery level with [references/gallery.md](references/gallery.md) and score it with `jury`.
-6. **Audit**: `impeccable` audit or `/hallmark audit`, `frontend-a11y`, `checklist-design audit` against the checklist for that page type, a copy pass with `humanizer`, then the 20 signals in [references/slop.md](references/slop.md).
+6. **Audit**: `impeccable` audit or `/hallmark audit`, `frontend-a11y`, `checklist-design audit` against the checklist for that page type, a copy pass with `humanizer`, then the 20 signals in [references/slop.md](references/slop.md) and the finish checklist in [references/finish.md](references/finish.md) (share tags, frame rate, eased gradients, focus ring, `svh`).
 
 ## Skill map
 
@@ -22,7 +22,7 @@ How we build interfaces: direction first, real references, one signature moment,
 |---|---|
 | Art direction, critique, audit, polish | `impeccable`, `design-taste-frontend`, `hallmark`; `antialgorithm` for any choice left open (a name, an idea, a layout) |
 | Palettes, type pairings, UI styles by product type | `ui-ux-pro-max`; `better-colors` to name tokens and measure contrast |
-| Micro-interactions, feel, details; Vercel's checklist | `emil-design-eng`, `make-interfaces-feel-better`; `web-design-guidelines` |
+| Micro-interactions, feel, details; Vercel's checklist | `emil-design-eng`, `make-interfaces-feel-better`, a menu of 18 with web and SwiftUI recipes in [references/micro.md](references/micro.md); `web-design-guidelines` |
 | Scroll, timelines, text/SVG animation | `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`; `oil-motion` when the subject itself must change (a product opening into an exploded view) |
 | Component and page transitions in React | `motion-foundations`, `motion-patterns` |
 | Accessibility | `frontend-a11y` |
@@ -31,12 +31,12 @@ How we build interfaces: direction first, real references, one signature moment,
 | Copy that sounds like a person | `humanizer`, `better-writing` |
 | How a site, effect or animation was built | `explain-interface`; `clone-site <url> --analyze-only` for a measured teardown; `remix-site` only to make your own clone yours |
 | Every state of a component, a stress test, variants | `state-machine`, `break`, `variant` |
-| Native iOS (SwiftUI): screens, Liquid Glass, accessibility | [references/apps.md](references/apps.md) for the genre, then `swiftui-patterns`, `liquid-glass-design`, `accessibility`; audit from simulator screenshots in light and dark |
+| Native iOS (SwiftUI): screens, Liquid Glass, accessibility | [references/apps.md](references/apps.md) for the genre, [references/native.md](references/native.md) for feel, rewards and simulator proof, then `swiftui-patterns`, `liquid-glass-design`, `accessibility`; audit from simulator screenshots in light and dark |
 | React / Next.js, Prisma, Expo code | `react-patterns`, `vercel-react-best-practices`, `prisma-patterns`, `react-native-patterns` |
 | Launch video or motion piece from HTML | `hyperframes`; `onetake` for one continuous take (noncommercial licence: say so before using it for a business) |
 | 3D device mockups and product films of a live app | Fresnel, through its `fresnel` MCP server (Joan's own Mac app; the first choice when it's installed), otherwise Ultramock |
 | Explainer or short film: narrated in 3Blue1Brown style (6 to 20 min), or drawn | `manim-explainer-video` (ships with this kit; needs Manim, MacTeX and an ElevenLabs key); `animate` (cut paper, riso, math, pixel), `lemo-opuscar` (plugin) |
-| A real 3D object on the page, built in Blender | `blender-by-parts` builds the model, `blender-to-web` puts it on the page |
+| A real 3D object, built in Blender | `blender-by-parts` builds the model, `blender-to-web` puts it on the page; when it is the brand and moves, breaks or is touched, draw it live: [references/realtime-3d.md](references/realtime-3d.md) |
 | Slide deck in the browser | `frontend-slides` |
 | Emails: transactional, lifecycle, launches | [references/email.md](references/email.md), then `react-email`, `email-best-practices`, `resend` |
 | Logo and brand identity | [references/brand.md](references/brand.md), then `logo-design`, `brand`, `design`, `banner-design`, `ios-icon-gen` |
