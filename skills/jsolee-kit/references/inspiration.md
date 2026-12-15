@@ -9,7 +9,7 @@ Pick by the section you are designing. Take 2-3 references, name what you borrow
 | Whole landing pages | [land-book.com](https://land-book.com), [onepagelove.com](https://onepagelove.com), [awwwards.com](https://www.awwwards.com) (Sites of the Day), [landdding.com](https://landdding.com) (new ones daily, by category), [godly.website](https://godly.website) (motion-led sites, each with a video preview), [siteinspire.com](https://www.siteinspire.com) (by style, type and subject) |
 | Dark sites | [dark.design](https://www.dark.design) |
 | Across websites, brands and motion | [coolest.design](https://coolest.design), [recent.design](https://recent.design) (also launch videos, OG images, app screenshots and icons) |
-| Mood boards | [savee.com](https://savee.com) (references curated by designers, searchable by word, color or image; its MCP server comes with Pro) |
+| Mood boards | [savee.com](https://savee.com) (references curated by designers, searchable by word, color or image; its MCP server comes with Pro), [cosmos.so](https://www.cosmos.so) (free; search by color, find similar images, hide images flagged as AI-generated) |
 | Hero sections | [supahero.io](https://supahero.io), [header.design](https://header.design) (prompts for animated heroes: change the direction before you paste one) |
 | Navbars | [navbar.gallery](https://www.navbar.gallery) |
 | Calls to action | [cta.gallery](https://www.cta.gallery) |
@@ -18,14 +18,16 @@ Pick by the section you are designing. Take 2-3 references, name what you borrow
 | Pricing pages | [pricingpages.design](https://pricingpages.design) |
 | Product flows: onboarding, checkout, settings | [pageflows.com](https://pageflows.com) (recordings of real apps, paid) |
 | App screens and flows | [mobbin.com](https://mobbin.com) (real iOS, Android and web apps, screen by screen; paid, with an MCP server) |
-| Mobile motion | [60fps.design](https://60fps.design) (UI animations from the best iOS apps, by pattern: onboarding, loading, empty states, pricing) |
+| Mobile motion | [60fps.design](https://60fps.design) (UI animations from the best iOS apps, by pattern: onboarding, loading, empty states, pricing), [spottedinprod.com](https://www.spottedinprod.com) (clips and screenshots of iOS details from apps in production, posted by designers) |
 | App Store screenshots, onboarding, paywalls, icons | [before.click](https://before.click) (iPhone and Mac apps; its `aso` skill is in [skills.md](skills.md)) |
 | Interface components | [collectui.com](https://collectui.com) (use for one component, not a whole style) |
+| Icons | [iconsax.io](https://iconsax.io) (50,000 icons in six styles, 7,000 of them free, for React, Vue, Svelte and Flutter. One set for the whole product, and not Lucide: every generated app already uses it) |
 | OG / share images | [ogimage.gallery](https://www.ogimage.gallery) |
 | Transactional and marketing email | [reallygoodemails.com](https://reallygoodemails.com) |
 | Logos and marks | [logosystem.co](https://www.logosystem.co), [logobook.com](https://logobook.com) |
 | The typeface behind a logo | [fontinlogo.com](https://www.fontinlogo.com) (check its Verified or Closest label) |
 | Type in real use | [fontsinuse.com](https://fontsinuse.com) (typefaces in real work, by era, place and industry: where to find a face from a specific place) |
+| Type pairings on real websites | [typewolf.com](https://www.typewolf.com) (the fonts behind each site, font lists and free alternatives; an archive now, its last site of the day is from December 2025) |
 | Rebrands and brand systems | [underconsideration.com/brandnew](https://www.underconsideration.com/brandnew), [brandingstyleguides.com](https://brandingstyleguides.com) |
 | Design systems written for agents | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (DESIGN.md files of real brands: read two or three to see how a system gets written down, then write your own; drop one in as is and your page wears their brand) |
 | Pitch decks | [deck.gallery](https://www.deck.gallery) |
@@ -57,6 +59,7 @@ Take one component, background or texture into a page you've already designed. D
 - [Jiro](https://jiro.build): 1,500+ real designs, each with a prompt and its source code. Free and paid.
 - [Backgrounds Supply](https://backgrounds.supply): backgrounds, wallpapers and gradients, plus a Gradient Lab that exports PNG or MP4. Free and paid. Same rule as Grainient: one as the signature moment.
 - [uberdesigner](https://uberdesigner.ai): website templates and UI components, each with a prompt for Claude, Codex or Cursor, the project and a Figma file. Free prompts with an account, paid for more. A template is everyone's starting point: change the direction before you ship it.
+- [Libraries.dev](https://libraries.dev): UI effects and on-device models for AI interfaces (a voice ring, thinking orbs, an image loader that becomes the image), with a skill that teaches your agent each one. Free and Pro. Border beams and orbs are the glow look: use one only where the product listens, thinks or generates.
 
 ## Tools for visuals
 
@@ -64,6 +67,7 @@ Take one component, background or texture into a page you've already designed. D
 - [animos](https://animos.app): animation templates for showing a design. Drop in images or video, tweak, and export MP4 or WebM in the browser.
 - [Ditther](https://ditther.com): photo and video effects (dithering, halftone, pixel art, ASCII and 160+ more), up to 4K. Free and paid. Its MCP server for Claude comes with Pro.
 - [Ultramock](https://www.ultramock.io): app and site screens turned into 3D mockups and launch videos, with a Chrome extension that captures a tab. Free and paid. Its MCP server, in beta, comes with Pro.
+- [playgrnd](https://www.playgrnd.tools): 52 free browser tools for posters, patterns, textures and backgrounds (cut-paper marbling, riso collage, op-art, botanical repeats). Nothing is uploaded. Skip the dithered and pixel ones: they are the default look's newer ornaments.
 
 ## Guidelines
 

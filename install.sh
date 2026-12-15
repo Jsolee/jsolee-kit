@@ -52,6 +52,7 @@ if $all; then
   add juliobsz/skills --skill awwwards
   add alexszczurek/before-skills --skill aso
   add oil-oil/oil-motion --skill oil-motion
+  add Checklist-Design/skills --skill checklist-design
   add affaan-m/ECC \
     --skill accessibility --skill liquid-glass-design --skill motion-advanced --skill remotion-video-creation \
     --skill postgres-patterns --skill database-migrations --skill swiftui-patterns --skill swift-concurrency-6-2
