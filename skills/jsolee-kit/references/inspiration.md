@@ -19,9 +19,10 @@ Pick by the section you are designing. Take 2-3 references, name what you borrow
 | Product flows: onboarding, checkout, settings | [pageflows.com](https://pageflows.com) (recordings of real apps, paid) |
 | App screens and flows | [mobbin.com](https://mobbin.com) (real iOS, Android and web apps, screen by screen; paid, with an MCP server) |
 | Mobile motion | [60fps.design](https://60fps.design) (UI animations from the best iOS apps, by pattern: onboarding, loading, empty states, pricing), [spottedinprod.com](https://www.spottedinprod.com) (clips and screenshots of iOS details from apps in production, posted by designers) |
+| iOS screens, flows, paywalls and store screenshots, step by step | [screensdesign.com](https://screensdesign.com) (real iOS apps; a lighter alternative to Mobbin) |
 | App Store screenshots, onboarding, paywalls, icons | [before.click](https://before.click) (iPhone and Mac apps; its `aso` skill is in [skills.md](skills.md)) |
 | Interface components | [collectui.com](https://collectui.com) (use for one component, not a whole style) |
-| Icons | [iconsax.io](https://iconsax.io) (50,000 icons in six styles, 7,000 of them free, for React, Vue, Svelte and Flutter. One set for the whole product, and not Lucide: every generated app already uses it) |
+| Icons | [iconly.pro](https://iconly.pro) (flat, 3D and animated; an app for Figma and Sketch), [iconsax.io](https://iconsax.io) (50,000 icons in six styles, 7,000 of them free, for React, Vue, Svelte and Flutter. One set for the whole product, and not Lucide: every generated app already uses it) |
 | OG / share images | [ogimage.gallery](https://www.ogimage.gallery) |
 | Transactional and marketing email | [reallygoodemails.com](https://reallygoodemails.com) |
 | Logos and marks | [logosystem.co](https://www.logosystem.co), [logobook.com](https://logobook.com) |
@@ -48,7 +49,7 @@ Pick by the section you are designing. Take 2-3 references, name what you borrow
 
 Take one component, background or texture into a page you've already designed. Don't let a library pick the style: run what you take through the default look and the house rules.
 
-- [21st.dev](https://21st.dev): React components and backgrounds to drop in.
+- [21st.dev](https://21st.dev): React, Tailwind and shadcn components and backgrounds to drop in. Copy a component or its prompt, then restyle it.
 - [React Bits](https://reactbits.dev): 215+ animated React components and backgrounds (text, cursor, micro-interactions), in JS or TS with CSS or Tailwind, through the shadcn CLI or its MCP server. MIT with the Commons Clause: use them in a product, don't resell them. Its glow and aurora backgrounds get the Aceternity rule below.
 - [Arc UI](https://uiarc.dev): animated React components and blocks for shadcn and Next.js. Add them with the shadcn CLI or through its MCP server. Free components and a paid Pro tier.
 - [Bencho](https://bencho.dev): interactive React components and micro-interactions, live, to explore and tweak before you take them.

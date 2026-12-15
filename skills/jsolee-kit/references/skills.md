@@ -25,7 +25,7 @@ What the kit points to and where it comes from. `install.sh` installs the core s
 | ★ ios-icon-gen | affaan-m/ECC | iOS app icons from SF Symbols or Iconify |
 | aso | [alexszczurek/before-skills](https://github.com/alexszczurek/before-skills) | App Store listings: name, subtitle, keyword field, screenshots, icon, from the team behind before.click |
 | ★ web-design-guidelines | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Vercel interface checklist |
-| ★ make-interfaces-feel-better | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Concrete design-engineering details |
+| ★ make-interfaces-feel-better | [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | Concrete design-engineering details |
 | ★ frontend-a11y, accessibility | affaan-m/ECC | WCAG 2.2 for React / Next.js and native |
 | liquid-glass-design | affaan-m/ECC | iOS 26 Liquid Glass in SwiftUI |
 | ★ frontend-slides | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | Slide decks as web pages |

@@ -31,6 +31,7 @@ add resend/resend-skills --skill react-email --skill email-best-practices --skil
 
 # Interfaces (Jakub Krehel): reviews, motion, color, type, writing and more
 add jakubkrehel/skills --skill '*'
+add jakubkrehel/make-interfaces-feel-better --skill make-interfaces-feel-better
 
 # Motion and video
 add greensock/gsap-skills --skill '*'
@@ -38,7 +39,7 @@ add heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli
 
 # Stack, a11y and motion patterns from ECC
 add affaan-m/ECC \
-  --skill make-interfaces-feel-better --skill frontend-a11y \
+  --skill frontend-a11y \
   --skill motion-foundations --skill motion-patterns \
   --skill react-patterns --skill react-performance --skill prisma-patterns \
   --skill react-native-patterns --skill error-handling --skill conventional-commit-review --skill ios-icon-gen
