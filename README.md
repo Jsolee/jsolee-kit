@@ -6,7 +6,7 @@
   <a href="https://github.com/Jsolee/jsolee-kit/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Jsolee/jsolee-kit?style=flat-square&labelColor=0E0E0E&color=F2EEE6"></a>
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-skill_%2B_mods-F2EEE6?style=flat-square&labelColor=0E0E0E">
   <img alt="59 skills" src="https://img.shields.io/badge/skills-59-F2EEE6?style=flat-square&labelColor=0E0E0E">
-  <img alt="58 references" src="https://img.shields.io/badge/references-58-F2EEE6?style=flat-square&labelColor=0E0E0E">
+  <img alt="64 references" src="https://img.shields.io/badge/references-64-F2EEE6?style=flat-square&labelColor=0E0E0E">
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-F2EEE6?style=flat-square&labelColor=0E0E0E"></a>
   <a href="#contributing"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-F2EEE6?style=flat-square&labelColor=0E0E0E"></a>
 </p>
@@ -28,7 +28,7 @@
 
 Ask an AI for a website and you get the page everyone else got: a purple gradient, a ✨ pill, emoji in rounded tiles, three feature cards. Newer models traded it for a warm off-white page with a serif headline, tiny mono captions and Geist. Either way, nobody would paint it on their bakery's awning.
 
-**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 58 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 59 skills it points to, each linked to its source. It's tuned for real jobs: a wine bar's website, a clinic's front desk, a bakery's identity. It also ships the mod I built to watch Claude's subagents work.
+**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 64 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 59 skills it points to, each linked to its source. It's tuned for real jobs: a wine bar's website, a clinic's front desk, a bakery's identity. It also ships the mod I built to watch Claude's subagents work.
 
 It's opinionated on purpose. Fork it and make the rules yours.
 
@@ -289,7 +289,7 @@ jsolee-kit/
 ├── skills/jsolee-kit/
 │   ├── SKILL.md                 workflow, skill map, house rules, ship checklist, motion tokens
 │   └── references/
-│       ├── inspiration.md       58 reference sites, libraries and tools, sorted by section
+│       ├── inspiration.md       64 reference sites, libraries and tools, sorted by section
 │       ├── email.md             how to build emails that survive real inboxes
 │       ├── brand.md             from a name to a logo and a one-page brand system
 │       ├── apps.md              five app genres, widgets and notifications, an app's own design language
@@ -325,7 +325,7 @@ jsolee-kit/
 | **03 Build** | Real product, real data, real copy. Stack skills for the code. | `react-patterns`, `prisma-patterns`, `react-native-patterns` |
 | **04 Motion** | One signature moment, not everything moving. GSAP for scroll and timelines, Motion for component state. | `gsap-scrolltrigger`, `motion-patterns` |
 | **05 Polish** | Hit areas, focus states, optical alignment, text wrapping, the details people feel and can't name. For a client-facing page, then the [gallery pass](skills/jsolee-kit/references/gallery.md): one big idea, bold photography, a signature moment, three rounds of screenshots, then a score from an Awwwards-style jury. | `emil-design-eng`, `make-interfaces-feel-better`, `web-design-guidelines`, `jury` |
-| **06 Audit** | Accessibility, a copy pass that removes sentences that sound like AI, every claim checked against the product, and the [20 slop signals](skills/jsolee-kit/references/slop.md). | `impeccable` audit or `/hallmark audit`, `frontend-a11y`, `humanizer` |
+| **06 Audit** | Accessibility, a copy pass that removes sentences that sound like AI, every claim checked against the product, and the [20 slop signals](skills/jsolee-kit/references/slop.md). | `impeccable` audit or `/hallmark audit`, `frontend-a11y`, `checklist-design`, `humanizer` |
 
 <br>
 
@@ -442,7 +442,7 @@ Pick by the section you're designing. Open two or three, write down what you're 
 | Whole landings | [land-book](https://land-book.com) · [One Page Love](https://onepagelove.com) · [Awwwards](https://www.awwwards.com) · [Landdding](https://landdding.com) · [Godly](https://godly.website) · [Siteinspire](https://www.siteinspire.com) | Section order, pacing, how much fits above the fold; Godly shows each site moving |
 | Dark sites | [dark.design](https://www.dark.design) | How depth and hierarchy work without a white page |
 | Across disciplines | [Coolest Design](https://coolest.design) · [Recent](https://recent.design) | Ideas from brands, motion and product, not just other websites; Recent adds launch videos, OG images and app icons |
-| Mood boards | [Savee](https://savee.com) | References curated by designers, searchable by word, color or image; its MCP server comes with Pro |
+| Mood boards | [Savee](https://savee.com) · [Cosmos](https://www.cosmos.so) | References curated by designers, searchable by word, color or image; Savee's MCP server comes with Pro, Cosmos is free and can hide images flagged as AI-generated |
 | Heroes | [supahero.io](https://supahero.io) · [Header Design](https://header.design) | Headline length, how the product shows in the first screen; Header Design sells prompts for animated heroes, so change the direction before you paste one |
 | Navbars | [navbar.gallery](https://www.navbar.gallery) | Scroll states, mobile menus, where the CTA sits |
 | CTAs | [CTA.gallery](https://www.cta.gallery) | The last ask: buttons, forms, modals and what they say |
@@ -451,14 +451,16 @@ Pick by the section you're designing. Open two or three, write down what you're 
 | Pricing | [pricingpages.design](https://pricingpages.design) | Plan naming, the comparison table, the annual toggle |
 | Product flows | [Page Flows](https://pageflows.com) (paid) | Recordings of real onboarding, checkout and settings flows, step by step |
 | App screens and flows | [Mobbin](https://mobbin.com) (paid) | Real iOS, Android and web apps, screen by screen, with an MCP server |
-| Mobile motion | [60fps](https://60fps.design) | UI animations from the best iOS apps, by pattern: onboarding, loading, empty states, pricing |
+| Mobile motion | [60fps](https://60fps.design) · [Spotted in Prod](https://www.spottedinprod.com) | UI animations from the best iOS apps, by pattern: onboarding, loading, empty states, pricing; Spotted in Prod adds clips and screenshots posted by designers |
 | App Store | [before.click](https://before.click) | Screenshots, onboarding, paywalls and icons from iPhone and Mac apps; its `aso` skill writes the listing |
 | Interface components | [Collect UI](https://collectui.com) | One component at a time: treat it as a starting point, not a style to copy |
+| Icons | [Iconsax](https://iconsax.io) | One set for the whole product, in six styles, 7,000 icons free; not Lucide, the set every generated app already uses |
 | Share images | [ogimage.gallery](https://www.ogimage.gallery) | OG cards that still read at 600 px |
 | Email | [reallygoodemails.com](https://reallygoodemails.com) | Transactional and lifecycle emails, filtered by type |
 | Logos | [Logo System](https://www.logosystem.co) · [Logobook](https://logobook.com) | Marks by shape and idea, in one color |
 | Logo type | [Font In Logo](https://www.fontinlogo.com) | The typeface behind a mark; check whether it's labeled Verified, Modified or just the closest |
 | Type in use | [Fonts In Use](https://fontsinuse.com) | Typefaces in real work, by era, place and industry: where a face from a specific place comes from |
+| Type on websites | [Typewolf](https://www.typewolf.com) | Which faces real sites pair, with free alternatives; an archive now, last updated December 2025 |
 | Brand systems | [Brand New](https://www.underconsideration.com/brandnew) · [Branding Style Guides](https://brandingstyleguides.com) | Rebrands explained, and how real guidelines are organized |
 | Design systems for agents | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | How real brands' systems get written down as a `DESIGN.md`. Read two or three, then write your own: dropped in as is, your page wears their brand |
 | Decks | [deck.gallery](https://www.deck.gallery) | One idea per slide |
@@ -494,6 +496,7 @@ Take one component, background or texture into a page you've already designed. D
 | [Jiro](https://jiro.build) | 1,500+ real designs, each with a prompt and its source code. Free and paid. |
 | [Backgrounds Supply](https://backgrounds.supply) | Backgrounds, wallpapers and gradients, plus a Gradient Lab that exports PNG or MP4. Free and paid. Use one as the signature moment, not behind every section. |
 | [uberdesigner](https://uberdesigner.ai) | Website templates and UI components, each with a prompt for Claude, Codex or Cursor, the project and a Figma file. Free prompts with an account. A template is everyone's starting point: change the direction before you ship. |
+| [Libraries.dev](https://libraries.dev) | UI effects and on-device models for AI interfaces: a voice ring, thinking orbs, an image loader that becomes the image, with a skill for your agent. Free and Pro. Border beams and orbs are the glow look: use one only where the product listens, thinks or generates. |
 
 **Tools for visuals**
 
@@ -503,6 +506,7 @@ Take one component, background or texture into a page you've already designed. D
 | [animos](https://animos.app) | Animation templates for showing a design: drop in images or video, export MP4 or WebM in the browser. |
 | [Ditther](https://ditther.com) | Photo and video effects (dithering, halftone, pixel art, ASCII and 160+ more), up to 4K. Free and paid; its MCP server for Claude comes with Pro. |
 | [Ultramock](https://www.ultramock.io) | Screens turned into 3D mockups and launch videos, with a Chrome extension that captures a tab. Free and paid; its MCP server, in beta, comes with Pro. |
+| [playgrnd](https://www.playgrnd.tools) | 52 free browser tools for posters, patterns, textures and backgrounds: cut-paper marbling, riso collage, op-art, botanical repeats. Skip the dithered and pixel ones, the default look's newer ornaments. |
 
 **Guidelines**: [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines), the checklist behind step 05. **Reading**: [Interfaces](https://interfaces.dev), Jakub Krehel's design engineering magazine on animation, typography, layout and color.
 
@@ -560,6 +564,7 @@ When you need something, this is the skill to reach for.
 | awwwards | same repo | Builds an award-style site from one line. It skips the kit's direction step: fine for a portfolio or a launch, then judge it with `jury` |
 | clone-site · remix-site (with dom-clone and shader-extract, which clone-site drives) | [cth9191/site-clone](https://github.com/cth9191/site-clone) | A measured teardown of a live page and a pixel-checked rebuild. Use `--analyze-only` to learn from a reference; never ship someone else's page |
 | ★ humanizer | [blader/humanizer](https://github.com/blader/humanizer) | Rewrites text that reads as AI-written, without changing what it says. The copy pass in step 06 |
+| checklist-design | [Checklist-Design/skills](https://github.com/Checklist-Design/skills) | 100+ checklists by page, component and flow (checkout, login, onboarding, settings). `audit` walks the one that matches a screen item by item, `critique` gives an opinion. It reviews what renders: a screenshot, a URL or localhost. Step 06 |
 | ★ emil-design-eng | [emilkowalski/skills](https://github.com/emilkowalski/skills) | UI polish and animation decisions |
 | ★ ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Styles, palettes and font pairings per product type |
 | ★ brand | same repo | Brand voice, visual identity, messaging, style guides |
@@ -818,7 +823,7 @@ Keep `SKILL.md` short: if it grows past 100 lines, the extra goes into `referenc
 
 ## Credits
 
-The skills this kit points to belong to their authors: [Paul Bakaus](https://github.com/pbakaus/impeccable), [Jakub Krehel](https://github.com/jakubkrehel/skills), [Leonxlnx](https://github.com/Leonxlnx/taste-skill), [Together AI](https://github.com/Nutlope/hallmark), [mankidev](https://github.com/mankidev/antialgorithm), [juliobsz](https://github.com/juliobsz/skills), [blader](https://github.com/blader/humanizer), [kaankiziltug](https://github.com/kaankiziltug/logo-design-skill), [cth9191](https://github.com/cth9191), [oil-oil](https://github.com/oil-oil/oil-motion), [alexszczurek](https://github.com/alexszczurek/before-skills), [Emil Kowalski](https://github.com/emilkowalski/skills), [nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [GreenSock](https://github.com/greensock/gsap-skills), [HeyGen](https://github.com/heygen-com/hyperframes), [Vercel](https://github.com/vercel-labs/agent-skills), [Resend](https://github.com/resend/resend-skills), [affaan-m](https://github.com/affaan-m/ECC), [obra](https://github.com/obra/superpowers), [zarazhangrui](https://github.com/zarazhangrui/frontend-slides), [Jeffallan](https://github.com/Jeffallan/claude-skills), [glittercowboy](https://github.com/glittercowboy/taches-cc-resources), [kepano](https://github.com/kepano/obsidian-skills) and [Anthropic](https://github.com/anthropics/skills). comunitat's pixel crab and its costumes come from [savvy-progress](https://github.com/JohnnyVizz/claude-kit) by johnnyvizz (MIT; the notice is in [`crab.ts`](plugins/comunitat/hooks/crab.ts)). The photos in [`examples/real/`](examples/real) come from Unsplash; each photographer is credited in [its README](examples/real/README.md#photos). The five app genres in [`apps.md`](skills/jsolee-kit/references/apps.md) come from [Buildercult](https://www.youtube.com/watch?v=w7k7Z-6Cg44). The film was made with Fresnel. The earlier demo film used "Happy Beats / Business Moves Vol. 1" from [ende.app](https://ende.app/en) and sound effects by [Kenney](https://kenney.nl) (CC0).
+The skills this kit points to belong to their authors: [Paul Bakaus](https://github.com/pbakaus/impeccable), [Jakub Krehel](https://github.com/jakubkrehel/skills), [Leonxlnx](https://github.com/Leonxlnx/taste-skill), [Together AI](https://github.com/Nutlope/hallmark), [mankidev](https://github.com/mankidev/antialgorithm), [juliobsz](https://github.com/juliobsz/skills), [blader](https://github.com/blader/humanizer), [Checklist Design](https://github.com/Checklist-Design/skills), [kaankiziltug](https://github.com/kaankiziltug/logo-design-skill), [cth9191](https://github.com/cth9191), [oil-oil](https://github.com/oil-oil/oil-motion), [alexszczurek](https://github.com/alexszczurek/before-skills), [Emil Kowalski](https://github.com/emilkowalski/skills), [nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [GreenSock](https://github.com/greensock/gsap-skills), [HeyGen](https://github.com/heygen-com/hyperframes), [Vercel](https://github.com/vercel-labs/agent-skills), [Resend](https://github.com/resend/resend-skills), [affaan-m](https://github.com/affaan-m/ECC), [obra](https://github.com/obra/superpowers), [zarazhangrui](https://github.com/zarazhangrui/frontend-slides), [Jeffallan](https://github.com/Jeffallan/claude-skills), [glittercowboy](https://github.com/glittercowboy/taches-cc-resources), [kepano](https://github.com/kepano/obsidian-skills) and [Anthropic](https://github.com/anthropics/skills). comunitat's pixel crab and its costumes come from [savvy-progress](https://github.com/JohnnyVizz/claude-kit) by johnnyvizz (MIT; the notice is in [`crab.ts`](plugins/comunitat/hooks/crab.ts)). The photos in [`examples/real/`](examples/real) come from Unsplash; each photographer is credited in [its README](examples/real/README.md#photos). The five app genres in [`apps.md`](skills/jsolee-kit/references/apps.md) come from [Buildercult](https://www.youtube.com/watch?v=w7k7Z-6Cg44). The film was made with Fresnel. The earlier demo film used "Happy Beats / Business Moves Vol. 1" from [ende.app](https://ende.app/en) and sound effects by [Kenney](https://kenney.nl) (CC0).
 
 <br>
 

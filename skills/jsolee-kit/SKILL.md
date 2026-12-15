@@ -14,7 +14,7 @@ How we build interfaces: direction first, real references, one signature moment,
 3. **Build** with the stack skills (see map below). For a component, background or texture, check the libraries in [references/inspiration.md](references/inspiration.md) before drawing it from scratch.
 4. **One signature motion moment**, not everything moving. GSAP for scroll and timelines, Motion for component state. Honor `prefers-reduced-motion`; anything looping more than 5 s gets a pause control (WCAG 2.2.2).
 5. **Polish** with `emil-design-eng` and `make-interfaces-feel-better`, then the `web-design-guidelines` checklist. For a client-facing page, then take it to gallery level with [references/gallery.md](references/gallery.md) and score it with `jury`.
-6. **Audit**: `impeccable` audit or `/hallmark audit`, `frontend-a11y`, a copy pass with `humanizer`, then the 20 signals in [references/slop.md](references/slop.md).
+6. **Audit**: `impeccable` audit or `/hallmark audit`, `frontend-a11y`, `checklist-design audit` against the checklist for that page type, a copy pass with `humanizer`, then the 20 signals in [references/slop.md](references/slop.md).
 
 ## Skill map
 

@@ -1,6 +1,6 @@
 # Skills catalog
 
-What the kit points to and where it comes from. `install.sh` installs the core set (marked ★). `install.sh --all`, or `/jsolee-kit:setup` from the plugin, installs the rest too, except onetake, gbro-collage-broll, Fresnel, anymachine and the plugins section. One at a time: `npx skills add <repo> --skill <name> -g -a claude-code`.
+What the kit points to and where it comes from. `install.sh` installs the core set (marked ★). `install.sh --all`, or `/jsolee-kit:setup` from the plugin, installs the rest too, except onetake, gbro-collage-broll, Fresnel, anymachine and the plugins section. One at a time: `npx skills add <repo> --skill <name> -g -a claude-code`. For UI skills not listed here, [ui-skills.com](https://www.ui-skills.com) ranks them by installs (`npx ui-skills`, or its MCP server).
 
 ## Design and UI
 
@@ -14,6 +14,7 @@ What the kit points to and where it comes from. `install.sh` installs the core s
 | awwwards | same repo | Builds an award-style site from one line. It skips the kit's direction step: fine for a portfolio or a launch, then judge it with `jury` |
 | clone-site, remix-site (with dom-clone and shader-extract, which clone-site drives) | [cth9191/site-clone](https://github.com/cth9191/site-clone) | A measured teardown of a live page (`TEARDOWN.md`, tokens, exact motion values) and a pixel-checked rebuild. Use `--analyze-only` to learn from a reference; never ship someone else's page. Install: clone the repo, then `cp -r site-clone/skills/* ~/.claude/skills/` |
 | ★ humanizer | [blader/humanizer](https://github.com/blader/humanizer) | Rewrites text that reads as AI-written, built on Wikipedia's Signs of AI writing, without changing what it says. The copy pass in step 06 |
+| checklist-design | [Checklist-Design/skills](https://github.com/Checklist-Design/skills) | 100+ checklists by page, component and flow (checkout, login, onboarding, settings). `audit` walks the one that matches a screen item by item and says which gaps matter; `critique` gives an opinion. It reviews what renders: a screenshot, a URL or localhost. Step 06 |
 | ★ emil-design-eng | [emilkowalski/skills](https://github.com/emilkowalski/skills) | UI polish and animation decisions (Emil Kowalski) |
 | ★ ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Styles, palettes, font pairings by product type |
 | ★ brand | same repo | Brand voice, visual identity, messaging, style guides |
