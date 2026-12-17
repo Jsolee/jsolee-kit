@@ -8,6 +8,7 @@ What the kit points to and where it comes from. `install.sh` installs the core s
 |---|---|---|
 | ★ impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Design vocabulary: shape, critique, audit, polish, bolder/quieter |
 | ★ design-taste-frontend | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Anti-slop art direction with variance / motion / density dials |
+| frontend-design | [anthropics/skills](https://github.com/anthropics/skills) | Anthropic's own: plan a small token system, check it against the brief and revise whatever any similar page would get, then build. Its list of AI defaults is folded into the kit's default look |
 | ★ antialgorithm | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm) | Names the default pick in one line and moves off it for a reason taken from the project: names, copy, ideas, posters, UI. Rolls a seed when the brief is thin and logs each escape so it doesn't become the next default. The kit's house rules win over its seeds. Its scripts need Python 3; `check.py` also needs numpy, Pillow and `rsvg-convert` |
 | ★ hallmark | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | Builds a page from its job in one of fifty materials, with real photos, then lints it in a real browser; `/hallmark audit` and `/hallmark redesign` for pages that exist. The browser checks need `npm i -g puppeteer-core` and Chrome |
 | ★ jury | [juliobsz/skills](https://github.com/juliobsz/skills) | Scores any site the way an Awwwards jury would (design 40 %, usability 30 %, creativity 20 %, content 10 %), from screenshots and measurements alone. The last check of the gallery pass |
@@ -108,3 +109,4 @@ By Jakub Krehel, who writes the [Interfaces](https://interfaces.dev) magazine. `
 | ponytail | `DietrichGebert/ponytail` | "Lazy senior dev": shortest working diff, no speculative code |
 | ECC (agents, commands, hooks) | `affaan-m/ECC` | Reviewers and build resolvers per language (`/react-review`, `/review-pr`) |
 | claude-mem | `thedotmack/claude-mem` | Memory across sessions |
+| figma | `claude-plugins-official` | Figma's MCP server and skills: build in Figma from code or a description, Figma to code, SwiftUI both ways, Code Connect. `claude plugin install figma@claude-plugins-official`; skip it if Figma is already connected in claude.ai |

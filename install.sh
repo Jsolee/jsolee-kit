@@ -61,7 +61,7 @@ if $all; then
   add Jeffallan/claude-skills --skill fullstack-guardian --skill spec-miner --skill the-fool --skill debugging-wizard
   add glittercowboy/taches-cc-resources --skill create-plans --skill debug-like-expert --skill create-agent-skills
   add kepano/obsidian-skills --skill obsidian-markdown --skill json-canvas --skill obsidian-bases
-  add anthropics/skills --skill skill-creator --skill docx --skill pdf --skill pptx --skill xlsx
+  add anthropics/skills --skill frontend-design --skill skill-creator --skill docx --skill pdf --skill pptx --skill xlsx
 
   # site-clone and blender-to-web install by copying their skills folder
   tmp=$(mktemp -d)

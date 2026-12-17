@@ -23,6 +23,7 @@ Pick by the section you are designing. Take 2-3 references, name what you borrow
 | App Store screenshots, onboarding, paywalls, icons | [before.click](https://before.click) (iPhone and Mac apps; its `aso` skill is in [skills.md](skills.md)) |
 | Interface components | [collectui.com](https://collectui.com) (use for one component, not a whole style) |
 | Icons | [iconly.pro](https://iconly.pro) (flat, 3D and animated; an app for Figma and Sketch), [iconsax.io](https://iconsax.io) (50,000 icons in six styles, 7,000 of them free, for React, Vue, Svelte and Flutter. One set for the whole product, and not Lucide: every generated app already uses it) |
+| Small details, easter eggs, delight | [designspells.com](https://designspells.com) (350+ details from real products, by tag: interaction, easter egg, 404, Dynamic Island, confetti) |
 | OG / share images | [ogimage.gallery](https://www.ogimage.gallery) |
 | Transactional and marketing email | [reallygoodemails.com](https://reallygoodemails.com) |
 | Logos and marks | [logosystem.co](https://www.logosystem.co), [logobook.com](https://logobook.com) |
@@ -61,6 +62,7 @@ Take one component, background or texture into a page you've already designed. D
 - [Backgrounds Supply](https://backgrounds.supply): backgrounds, wallpapers and gradients, plus a Gradient Lab that exports PNG or MP4. Free and paid. Same rule as Grainient: one as the signature moment.
 - [uberdesigner](https://uberdesigner.ai): website templates and UI components, each with a prompt for Claude, Codex or Cursor, the project and a Figma file. Free prompts with an account, paid for more. A template is everyone's starting point: change the direction before you ship it.
 - [Libraries.dev](https://libraries.dev): UI effects and on-device models for AI interfaces (a voice ring, thinking orbs, an image loader that becomes the image), with a skill that teaches your agent each one. Free and Pro. Border beams and orbs are the glow look: use one only where the product listens, thinks or generates.
+- [Fancy Components](https://www.fancycomponents.dev): free, open source (MIT) React components and micro-interactions: physics, text and cursor effects, playful. Pick one for the signature moment; a page full of them is a toy box.
 
 ## Tools for visuals
 
@@ -69,6 +71,7 @@ Take one component, background or texture into a page you've already designed. D
 - [Ditther](https://ditther.com): photo and video effects (dithering, halftone, pixel art, ASCII and 160+ more), up to 4K. Free and paid. Its MCP server for Claude comes with Pro.
 - [Ultramock](https://www.ultramock.io): app and site screens turned into 3D mockups and launch videos, with a Chrome extension that captures a tab. Free and paid. Its MCP server, in beta, comes with Pro.
 - [playgrnd](https://www.playgrnd.tools): 52 free browser tools for posters, patterns, textures and backgrounds (cut-paper marbling, riso collage, op-art, botanical repeats). Nothing is uploaded. Skip the dithered and pixel ones: they are the default look's newer ornaments.
+- [Unicorn Studio](https://www.unicorn.studio): interactive WebGL scenes (shader effects, 3D, scroll and hover), made by hand or with Claude through its MCP server, then published as a live embed, a clip or a still. Free and paid. One scene as the signature moment, the same rule as Grainient.
 
 ## Guidelines
 
