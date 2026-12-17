@@ -49,13 +49,13 @@ Full catalog with source repos: [references/skills.md](references/skills.md).
 
 Left alone, today's models converge on one look. If your work could wear it, start over, unless the brand truly calls for it:
 
-- A warm off-white background (`#f5f3ee` and friends), ruled lines or paper grain.
+- A warm off-white background (`#f5f3ee` and friends), ruled lines or paper grain, a terracotta accent (`#d97757`, Claude's own color).
 - A serif headline with one phrase in italics or underlined by hand.
 - Tiny mono captions, numbered eyebrows, hairline rules, one vermilion dot or underline.
 - Nav, headline left, blurb right, an app mockup in a card below.
 - Geist, Geist Mono, Inter, Newsreader, Fraunces, Instrument Serif, DM Mono, Schibsted Grotesk, Space Grotesk.
-- The usual escape is a default too: a flat yellow field with a black grotesk. So is the escape you used last time.
-- Its newer ornaments: dithered or halftone images, ASCII art, a rounded tile behind every icon, mesh-gradient backgrounds.
+- The usual escapes are defaults too: a flat yellow field with a black grotesk; near-black (`#0b0b0b`, `#111`) with one acid-green or vermilion accent; a broadsheet of hairline rules, zero radius and dense columns. So is the escape you used last time.
+- Its newer ornaments: dithered or halftone images, ASCII art, a rounded tile behind every icon, mesh-gradient backgrounds, meta joined with middle dots (A · B · C), a `→` after every link.
 
 ## Commit, at the right volume
 

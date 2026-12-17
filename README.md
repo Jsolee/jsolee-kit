@@ -6,7 +6,7 @@
   <a href="https://github.com/Jsolee/jsolee-kit/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Jsolee/jsolee-kit?style=flat-square&labelColor=0E0E0E&color=F2EEE6"></a>
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-skill_%2B_mods-F2EEE6?style=flat-square&labelColor=0E0E0E">
   <img alt="59 skills" src="https://img.shields.io/badge/skills-59-F2EEE6?style=flat-square&labelColor=0E0E0E">
-  <img alt="66 references" src="https://img.shields.io/badge/references-66-F2EEE6?style=flat-square&labelColor=0E0E0E">
+  <img alt="69 references" src="https://img.shields.io/badge/references-69-F2EEE6?style=flat-square&labelColor=0E0E0E">
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-F2EEE6?style=flat-square&labelColor=0E0E0E"></a>
   <a href="#contributing"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-F2EEE6?style=flat-square&labelColor=0E0E0E"></a>
 </p>
@@ -28,7 +28,7 @@
 
 Ask an AI for a website and you get the page everyone else got: a purple gradient, a ✨ pill, emoji in rounded tiles, three feature cards. Newer models traded it for a warm off-white page with a serif headline, tiny mono captions and Geist. Either way, nobody would paint it on their bakery's awning.
 
-**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 66 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 59 skills it points to, each linked to its source. It's tuned for real jobs: a wine bar's website, a clinic's front desk, a bakery's identity. It also ships the mod I built to watch Claude's subagents work.
+**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 69 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 59 skills it points to, each linked to its source. It's tuned for real jobs: a wine bar's website, a clinic's front desk, a bakery's identity. It also ships the mod I built to watch Claude's subagents work.
 
 It's opinionated on purpose. Fork it and make the rules yours.
 
@@ -289,7 +289,7 @@ jsolee-kit/
 ├── skills/jsolee-kit/
 │   ├── SKILL.md                 workflow, skill map, house rules, ship checklist, motion tokens
 │   └── references/
-│       ├── inspiration.md       66 reference sites, libraries and tools, sorted by section
+│       ├── inspiration.md       69 reference sites, libraries and tools, sorted by section
 │       ├── email.md             how to build emails that survive real inboxes
 │       ├── brand.md             from a name to a logo and a one-page brand system
 │       ├── apps.md              five app genres, widgets and notifications, an app's own design language
@@ -337,13 +337,13 @@ jsolee-kit/
 
 **First, the default look.** Left alone, today's models converge on it. If your work could wear it, start over, unless the brand truly calls for it:
 
-- A warm off-white background (`#f5f3ee` and friends), ruled lines or paper grain.
+- A warm off-white background (`#f5f3ee` and friends), ruled lines or paper grain, a terracotta accent (`#d97757`, Claude's own color).
 - A serif headline with one phrase in italics or underlined by hand.
 - Tiny mono captions, numbered eyebrows, hairline rules, one vermilion dot or underline.
 - Nav, headline left, blurb right, an app mockup in a card below.
 - Geist, Geist Mono, Inter, Newsreader, Fraunces, Instrument Serif, DM Mono, Schibsted Grotesk, Space Grotesk.
-- The usual escape is a default too: a flat yellow field with a black grotesk.
-- Its newer ornaments: dithered or halftone images, ASCII art, a rounded tile behind every icon, mesh-gradient backgrounds.
+- The usual escapes are defaults too: a flat yellow field with a black grotesk; near-black (`#0b0b0b`, `#111`) with one acid-green or vermilion accent; a broadsheet of hairline rules, zero radius and dense columns.
+- Its newer ornaments: dithered or halftone images, ASCII art, a rounded tile behind every icon, mesh-gradient backgrounds, meta joined with middle dots (A · B · C), a `→` after every link.
 
 **Then, commit.** Make it obvious from across the room:
 
@@ -460,6 +460,7 @@ Pick by the section you're designing. Open two or three, write down what you're 
 | App Store | [before.click](https://before.click) | Screenshots, onboarding, paywalls and icons from iPhone and Mac apps; its `aso` skill writes the listing |
 | Interface components | [Collect UI](https://collectui.com) | One component at a time: treat it as a starting point, not a style to copy |
 | Icons | [Iconsax](https://iconsax.io) · [Iconly](https://iconly.pro) | One set for the whole product: Iconsax in six styles with 7,000 icons free, Iconly flat, 3D and animated. Not Lucide, the set every generated app already uses |
+| Small details | [Design Spells](https://designspells.com) | 350+ details from real products that make people smile: easter eggs, 404s, Dynamic Island, confetti, by tag |
 | Share images | [ogimage.gallery](https://www.ogimage.gallery) | OG cards that still read at 600 px |
 | Email | [reallygoodemails.com](https://reallygoodemails.com) | Transactional and lifecycle emails, filtered by type |
 | Logos | [Logo System](https://www.logosystem.co) · [Logobook](https://logobook.com) | Marks by shape and idea, in one color |
@@ -502,6 +503,7 @@ Take one component, background or texture into a page you've already designed. D
 | [Backgrounds Supply](https://backgrounds.supply) | Backgrounds, wallpapers and gradients, plus a Gradient Lab that exports PNG or MP4. Free and paid. Use one as the signature moment, not behind every section. |
 | [uberdesigner](https://uberdesigner.ai) | Website templates and UI components, each with a prompt for Claude, Codex or Cursor, the project and a Figma file. Free prompts with an account. A template is everyone's starting point: change the direction before you ship. |
 | [Libraries.dev](https://libraries.dev) | UI effects and on-device models for AI interfaces: a voice ring, thinking orbs, an image loader that becomes the image, with a skill for your agent. Free and Pro. Border beams and orbs are the glow look: use one only where the product listens, thinks or generates. |
+| [Fancy Components](https://www.fancycomponents.dev) | Free, open source (MIT) React components and micro-interactions: physics, text and cursor effects. Pick one for the signature moment; a page full of them is a toy box. |
 
 **Tools for visuals**
 
@@ -512,6 +514,7 @@ Take one component, background or texture into a page you've already designed. D
 | [Ditther](https://ditther.com) | Photo and video effects (dithering, halftone, pixel art, ASCII and 160+ more), up to 4K. Free and paid; its MCP server for Claude comes with Pro. |
 | [Ultramock](https://www.ultramock.io) | Screens turned into 3D mockups and launch videos, with a Chrome extension that captures a tab. Free and paid; its MCP server, in beta, comes with Pro. |
 | [playgrnd](https://www.playgrnd.tools) | 52 free browser tools for posters, patterns, textures and backgrounds: cut-paper marbling, riso collage, op-art, botanical repeats. Skip the dithered and pixel ones, the default look's newer ornaments. |
+| [Unicorn Studio](https://www.unicorn.studio) | Interactive WebGL scenes (shader effects, 3D, scroll and hover), made by hand or with Claude through its MCP server, published as a live embed, a clip or a still. Free and paid. One scene as the signature moment. |
 
 **Guidelines**: [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines), the checklist behind step 05. **Reading**: [Interfaces](https://interfaces.dev), Jakub Krehel's design engineering magazine on animation, typography, layout and color.
 
@@ -556,7 +559,7 @@ When you need something, this is the skill to reach for.
 <summary><b>The full catalog</b>: every skill the kit points to, by category</summary>
 <br>
 
-★ means `install.sh` installs it, and `install.sh --all` installs the rest except onetake, gbro-collage-broll, Fresnel and anymachine. One at a time: `npx skills add <repo> --skill <name> -g -a claude-code`.
+★ means `install.sh` installs it, and `install.sh --all` installs the rest except onetake, gbro-collage-broll, Fresnel, anymachine and the Figma plugin. One at a time: `npx skills add <repo> --skill <name> -g -a claude-code`.
 
 **Design and UI**
 
@@ -564,6 +567,8 @@ When you need something, this is the skill to reach for.
 |---|---|---|
 | ★ impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Design vocabulary: shape, critique, audit, polish, bolder, quieter |
 | ★ design-taste-frontend | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Anti-slop art direction with variance, motion and density dials |
+| frontend-design | [anthropics/skills](https://github.com/anthropics/skills) | Anthropic's own: plan a small token system, check it against the brief and revise whatever any similar page would get, then build. Its list of AI defaults is folded into the kit's default look |
+| figma (plugin) | [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide) | Figma's MCP server and skills: build in Figma from code or a description, Figma to code, SwiftUI both ways, Code Connect. `claude plugin install figma@claude-plugins-official`; skip it if Figma is already connected in claude.ai |
 | ★ antialgorithm | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm) | Names the default pick in one line and moves off it for a reason from the project: names, copy, ideas, posters, UI. Rolls a seed when the brief is thin and logs each escape. The kit's house rules win over its seeds |
 | ★ hallmark | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | Builds a page from its job in one of fifty materials, with real photos, then lints it in a real browser; `/hallmark audit` and `/hallmark redesign` for pages that exist |
 | ★ jury | [juliobsz/skills](https://github.com/juliobsz/skills) | Scores any site the way an Awwwards jury would (design 40 %, usability 30 %, creativity 20 %, content 10 %), from screenshots and measurements alone |
