@@ -10,7 +10,7 @@ all=false; [ "${1:-}" = "--all" ] && all=true
 add() { npx -y skills@latest add "$@" -g -a claude-code -y; }
 has_plugin() { command -v claude >/dev/null && grep -q "❯ $1@" <<<"$(claude plugin list 2>/dev/null)"; }
 
-# The kit itself (workflow, house rules, inspiration sites), unless its plugin already brings it
+# The kit itself (method, references, skill map), unless its plugin already brings it
 has_plugin jsolee-kit || add Jsolee/jsolee-kit --skill jsolee-kit --skill manim-explainer-video
 
 # Design and UI
