@@ -45,4 +45,4 @@ A notification may be the screen people see most. Make it specific, well timed a
 2. Pull their real screens from Mobbin, their store pages from before.click ([inspiration.md](inspiration.md)).
 3. Name their genre and write their rules down as values: colors, type, spacing, corner radius, motion, voice.
 4. Find what they all do the same way. That's the default to break (`antialgorithm`).
-5. Add what's yours: your color, your character, your voice. Write it all into `DESIGN.md`; every screen reads it first (step 1).
+5. Add what's yours: your color, your character, your voice. Write it all into `DESIGN.md`; every screen reads it first.

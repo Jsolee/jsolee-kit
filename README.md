@@ -14,6 +14,7 @@
 <p align="center">
   <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="#six-real-situations">Examples</a> ·
+  <a href="#does-it-work">Does it work?</a> ·
   <a href="#the-workflow">Workflow</a> ·
   <a href="#house-rules">House rules</a> ·
   <a href="#ship-checklist">Checklist</a> ·
@@ -28,7 +29,7 @@
 
 Ask an AI for a website and you get the page everyone else got: a purple gradient, a ✨ pill, emoji in rounded tiles, three feature cards. Newer models traded it for a warm off-white page with a serif headline, tiny mono captions and Geist. Either way, nobody would paint it on their bakery's awning.
 
-**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a workflow that throws away the first idea, rules against today's default look, a ship checklist, 69 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 59 skills it points to, each linked to its source. It's tuned for real jobs: a wine bar's website, a clinic's front desk, a bakery's identity. It also ships the mod I built to watch Claude's subagents work.
+**jsolee-kit is how I get out of it.** It's the skill I load for design work in Claude Code: a short method (one idea from the subject, built rich, looked at and fixed twice), the default look to avoid, a ship checklist, 69 reference sites, libraries and tools sorted by section, guides for emails and for logo and brand work, and a map of the 59 skills it points to, each linked to its source. It's tuned for real jobs: a wine bar's website, a clinic's front desk, a bakery's identity. It also ships the mod I built to watch Claude's subagents work.
 
 It's opinionated on purpose. Fork it and make the rules yours.
 
@@ -103,9 +104,9 @@ Everyone who clones the repo gets the same rules, without installing anything.
 
 Six fictional businesses with real jobs to do, each built by Claude Code with the kit. They're single HTML files in [`examples/real/`](examples/real), and the forms, the invoice and the availability checker work.
 
-**The left side is staged.** I had it built on purpose from the [20 slop signals](skills/jsolee-kit/references/slop.md) and the gradient look AI site builders made famous, with the same facts, to show what the kit steers away from. It isn't Claude without the kit: that honest test is [further down](#the-honest-test).
+**The left side is staged.** I had it built on purpose from the [20 slop signals](skills/jsolee-kit/references/slop.md) and the gradient look AI site builders made famous, with the same facts, to show what the kit steers away from. It isn't Claude without the kit: that test is [further down](#does-it-work).
 
-Before building, I read the 43 sites in the reference library side by side. The pages that sell a real business show real material (the food, the street, the working product), set calm, confident type, keep the palette short and make the ask plain. Then each page went through a second pass with one bar: good enough for Awwwards or Brand New, and still right for the business. Both lessons are now in the kit. The [study](examples/real/README.md) has the briefs, the big idea and signature moment of each page, the sites they studied, and the photo credits.
+Before building, I read the 43 sites in the reference library side by side. The pages that sell a real business show real material (the food, the street, the working product), set calm, confident type, keep the palette short and make the ask plain. Then each page went through a second pass with one bar: good enough for Awwwards or Brand New, and still right for the business. They were built with an earlier version of the kit, and both lessons are still in it. The [study](examples/real/README.md) has the briefs, the big idea and signature moment of each page, the sites they studied, and the photo credits.
 
 ### Pliego, invoicing for freelancers
 
@@ -155,9 +156,30 @@ A ticket for Thursday night: 21:00 as wide as the column, a tear-off stub for wh
 
 The identity painted on the real shop. The mark is a round loaf with two cuts, which are also the strokes sign painters use for light on glass (mirall means mirror). On load the cuts draw in and the mark lands on the awning; further down, light crosses the name gilded on the old mirror. Then the bag, tote, box, labels, apron, card, Instagram and website.
 
+<br>
+
+## Does it work?
+
+On Claude Opus 5.6, v1.7.2 of this kit didn't. I built the same briefs with and without it and had two models pick blind: it tied with no kit at all, and lost 21 of 24 verdicts to one line, "Make visuals look better." A long list of don'ts was making the pages plainer.
+
+So I rewrote it around what won. The new version was tested on briefs it had never seen, against that same line:
+
+| | First | Overall, 1 to 10 |
+|---|---|---|
+| **jsolee-kit, rewritten** | **32 of 32** | **8.2** |
+| Opus 5.6 + "Make visuals look better." | 0 of 32 | 6.9 |
+
+On four other briefs, where an earlier draft had only tied, it won 11 of 16.
+
+<p align="center">
+  <img alt="Four briefs, two columns. Left, Opus 5.6 with the one-line prompt; right, with the new kit: a night vet's street with a lit window per emergency, a tram depot with one empty bay, a block meeting run from a lobby intercom, and a piano practice app" src="evals/fresh-briefs.jpg" width="100%">
+</p>
+
+The judges are models looking at screenshots, there are 12 briefs, and a page costs about 50% more than with the one line. The [study](evals/README.md) has every round, what lost and how to run it on your own change.
+
 <a name="the-honest-test"></a>
 <details>
-<summary><b>The honest test: six prompts, with and without the kit</b></summary>
+<summary><b>The first test, on Opus 5.5: six prompts, with and without an earlier version of the kit</b></summary>
 
 <br>
 
@@ -287,7 +309,7 @@ Design a logo and a one-page brand sheet for Fieldnote, an app that records your
 ```text
 jsolee-kit/
 ├── skills/jsolee-kit/
-│   ├── SKILL.md                 workflow, skill map, house rules, ship checklist, motion tokens
+│   ├── SKILL.md                 the method, the default look, the floor, a short map of where to go for more
 │   └── references/
 │       ├── inspiration.md       69 reference sites, libraries and tools, sorted by section
 │       ├── email.md             how to build emails that survive real inboxes
@@ -296,8 +318,8 @@ jsolee-kit/
 │       ├── native.md            what makes a native app feel expensive, rewards, the store listing, simulator proof
 │       ├── realtime-3d.md       one object as the brand, drawn live in WebGL2 and Metal
 │       ├── micro.md             18 micro-interactions, each with a web and a SwiftUI recipe
-│       ├── finish.md            19 finish checks step 06 runs after the slop signals
-│       ├── slop.md              the 20 slop signals step 06 checks for
+│       ├── finish.md            19 finish checks before launch, and the house values
+│       ├── slop.md              the 20 slop signals
 │       ├── gallery.md           the bar for client-facing pages: from good to gallery level
 │       └── skills.md            every skill and plugin it points to, with its source repo
 ├── skills/manim-explainer-video/
@@ -305,13 +327,14 @@ jsolee-kit/
 │   └── kit/                     scenes, narration, render and packaging scripts, copied into each project
 ├── plugins/comunitat/           the mod: subagents drawn as crabs, plus a map of the repo
 ├── examples/real/               six fictional businesses: the kit against staged AI slop
-├── examples/                    the honest test: six prompts, with and without the kit
+├── examples/                    the first test, on Opus 5.5: six prompts, with and without the kit
+├── evals/                       the Opus 5.6 study: briefs, blind judge, results
 ├── install.sh                   both skills and the 59 they point to; --all for the whole pack
 ├── commands/setup.md            /jsolee-kit:setup, the whole pack from inside Claude Code
 └── .claude-plugin/              the marketplace behind /plugin install
 ```
 
-`SKILL.md` stays under 100 lines on purpose. Claude reads it whole on every UI task, and the long lists sit in `references/` until a step needs them.
+`SKILL.md` stays under 100 lines on purpose. Claude reads it whole on every UI task, and the long lists sit in `references/` until the task needs them.
 
 <br>
 
@@ -319,17 +342,16 @@ jsolee-kit/
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-dark.svg">
-  <img alt="Direction, References, Build, Motion, Polish, Audit" src="assets/workflow-light.svg" width="100%">
+  <img alt="Decide, Build it rich, Look and fix twice" src="assets/workflow-light.svg" width="100%">
 </picture>
 
-| Step | What happens | Reach for |
-|---|---|---|
-| **01 Direction** | Read `PRODUCT.md` / `DESIGN.md` if the repo has them. For an app, name its [genre](skills/jsolee-kit/references/apps.md) first: Quiet, Character, Atmosphere, Data or Loud. Write three directions from something true about the product, throw away the first one you thought of, and keep the one a competitor couldn't wear. Then fix the register, one committed color and a type pair. No code yet. | `impeccable` for a site that exists, `design-taste-frontend` for a bold page on big images, `hallmark` to start from one of fifty materials, `antialgorithm` to name the default before moving off it |
-| **02 References** | Two or three sites per section from the [reference library](#reference-library). Write one line per site about what you're taking: layout, rhythm, type or motion. Never copy a page; to learn exactly how one is built, take it apart. | `jsolee-kit` references, `explain-interface`, `clone-site --analyze-only` |
-| **03 Build** | Real product, real data, real copy. Stack skills for the code. | `react-patterns`, `prisma-patterns`, `react-native-patterns` |
-| **04 Motion** | One signature moment, not everything moving. GSAP for scroll and timelines, Motion for component state. | `gsap-scrolltrigger`, `motion-patterns` |
-| **05 Polish** | Hit areas, focus states, optical alignment, text wrapping, the details people feel and can't name. For a client-facing page, then the [gallery pass](skills/jsolee-kit/references/gallery.md): one big idea, bold photography, a signature moment, three rounds of screenshots, then a score from an Awwwards-style jury. | `emil-design-eng`, `make-interfaces-feel-better`, `web-design-guidelines`, `jury` |
-| **06 Audit** | Accessibility, a copy pass that removes sentences that sound like AI, every claim checked against the product, the [20 slop signals](skills/jsolee-kit/references/slop.md) and the [finish checklist](skills/jsolee-kit/references/finish.md): share tags, frame rate, eased gradients, focus ring. | `impeccable` audit or `/hallmark audit`, `frontend-a11y`, `checklist-design`, `humanizer` |
+| Step | What happens |
+|---|---|
+| **1 Decide** | Four lines before any code. The idea: one picture, object or moment from this subject's world that explains it before anyone reads. The material: photos, a detailed illustration or the real interface working, whichever can be finished flawlessly. One color that owns the page. One display face with character. |
+| **2 Build it rich** | The main picture first, judged alone at full size. One visual language for the whole page, and the idea comes back in the form, the price, a diagram, the logo. In product UI the work comes first and the picture is the data. Every state finished. |
+| **3 Look and fix, twice** | Screenshot every viewport on desktop and phone, name the three weakest things as an art director would, fix them, look again. |
+
+That's enough for most pages. When a task needs more (references for a section, an email, a logo, 3D, a native app), the skill points to one place for each. The [skill map](#skill-map) has everything.
 
 <br>
 
@@ -345,13 +367,9 @@ jsolee-kit/
 - The usual escapes are defaults too: a flat yellow field with a black grotesk; near-black (`#0b0b0b`, `#111`) with one acid-green or vermilion accent; a broadsheet of hairline rules, zero radius and dense columns.
 - Its newer ornaments: dithered or halftone images, ASCII art, a rounded tile behind every icon, mesh-gradient backgrounds, meta joined with middle dots (A · B · C), a `→` after every link.
 
-**Then, commit.** Make it obvious from across the room:
+**Then, one picture.** From the subject's own world, finished well enough to look at up close, and better still if people can use it. Large type on flat color doesn't count.
 
-- One move you can say in five words, big enough to carry the page.
-- One working thing, not a picture of it: a calculator, a live demo, a control that changes the page.
-- Type from a specific place: a foundry, an era, a sign, a manual.
-
-**And the older tells,** each one caught in my own projects, with what we do instead.
+**And the older tells,** each one caught in my own projects. The skill itself only carries the short list above; the exact values are in [`finish.md`](skills/jsolee-kit/references/finish.md), for projects without a design system of their own.
 
 | The tell | What we do instead |
 |---|---|
@@ -369,7 +387,7 @@ jsolee-kit/
 | One color at `/5`, `/10`, `/20` for every border and fill | A small named palette in solid colors. Space before borders. |
 | A period at the end of every heading | No period on headings, buttons or labels. |
 
-**And the 20 slop signals** that went around in November 2026, from tags and pills to periods in titles. Step 06 checks every page against them: [`slop.md`](skills/jsolee-kit/references/slop.md).
+**And the 20 slop signals** that went around in November 2026, from tags and pills to periods in titles. Check a finished page against them: [`slop.md`](skills/jsolee-kit/references/slop.md).
 
 In practice:
 
@@ -516,7 +534,7 @@ Take one component, background or texture into a page you've already designed. D
 | [playgrnd](https://www.playgrnd.tools) | 52 free browser tools for posters, patterns, textures and backgrounds: cut-paper marbling, riso collage, op-art, botanical repeats. Skip the dithered and pixel ones, the default look's newer ornaments. |
 | [Unicorn Studio](https://www.unicorn.studio) | Interactive WebGL scenes (shader effects, 3D, scroll and hover), made by hand or with Claude through its MCP server, published as a live embed, a clip or a still. Free and paid. One scene as the signature moment. |
 
-**Guidelines**: [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines), the checklist behind step 05. **Reading**: [Interfaces](https://interfaces.dev), Jakub Krehel's design engineering magazine on animation, typography, layout and color.
+**Guidelines**: [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines), a good last pass on a page. **Reading**: [Interfaces](https://interfaces.dev), Jakub Krehel's design engineering magazine on animation, typography, layout and color.
 
 <br>
 
@@ -574,8 +592,8 @@ When you need something, this is the skill to reach for.
 | ★ jury | [juliobsz/skills](https://github.com/juliobsz/skills) | Scores any site the way an Awwwards jury would (design 40 %, usability 30 %, creativity 20 %, content 10 %), from screenshots and measurements alone |
 | awwwards | same repo | Builds an award-style site from one line. It skips the kit's direction step: fine for a portfolio or a launch, then judge it with `jury` |
 | clone-site · remix-site (with dom-clone and shader-extract, which clone-site drives) | [cth9191/site-clone](https://github.com/cth9191/site-clone) | A measured teardown of a live page and a pixel-checked rebuild. Use `--analyze-only` to learn from a reference; never ship someone else's page |
-| ★ humanizer | [blader/humanizer](https://github.com/blader/humanizer) | Rewrites text that reads as AI-written, without changing what it says. The copy pass in step 06 |
-| checklist-design | [Checklist-Design/skills](https://github.com/Checklist-Design/skills) | 100+ checklists by page, component and flow (checkout, login, onboarding, settings). `audit` walks the one that matches a screen item by item, `critique` gives an opinion. It reviews what renders: a screenshot, a URL or localhost. Step 06 |
+| ★ humanizer | [blader/humanizer](https://github.com/blader/humanizer) | Rewrites text that reads as AI-written, without changing what it says. The copy pass before launch |
+| checklist-design | [Checklist-Design/skills](https://github.com/Checklist-Design/skills) | 100+ checklists by page, component and flow (checkout, login, onboarding, settings). `audit` walks the one that matches a screen item by item, `critique` gives an opinion. It reviews what renders: a screenshot, a URL or localhost |
 | ★ emil-design-eng | [emilkowalski/skills](https://github.com/emilkowalski/skills) | UI polish and animation decisions |
 | ★ ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Styles, palettes and font pairings per product type |
 | ★ brand | same repo | Brand voice, visual identity, messaging, style guides |
@@ -798,7 +816,7 @@ Licenses, and freshness. Each skill installs from its author's repo, keeps its l
 <summary><b>This is too loud for my project.</b></summary>
 <br>
 
-Then say so. The kit asks for one move you can see from across the room, at the volume the business needs, and it doesn't have to be a color: it can be a photo, a layout, a type choice or a working demo. "Make it quieter" works too, through `impeccable`. Product screens people use all day usually want the smaller move: see the clinic's front desk in [Six real situations](#six-real-situations).
+Then say so. The kit asks for one picture from your subject's own world, finished well, and your brief wins over everything in it. "Make it quieter" works too, through `impeccable`. Product screens people use all day usually want the smaller move: see the clinic's front desk in [Six real situations](#six-real-situations).
 
 </details>
 
@@ -806,7 +824,7 @@ Then say so. The kit asks for one move you can see from across the room, at the 
 <summary><b>Some rules are too strict for my brand.</b></summary>
 <br>
 
-They're mine, built from the tells I kept catching in my own projects. Fork the repo, edit `skills/jsolee-kit/SKILL.md`, and install from your fork. The workflow and the checklist hold up whatever your taste.
+They're mine, built from the tells I kept catching in my own projects. Your brief and your design system win over them. To change them for good, fork the repo, edit `skills/jsolee-kit/SKILL.md` and `references/finish.md`, and install from your fork.
 
 </details>
 
@@ -814,7 +832,7 @@ They're mine, built from the tells I kept catching in my own projects. Fork the 
 <summary><b>Will it slow Claude down or eat my context?</b></summary>
 <br>
 
-The skill is under 100 lines and only loads for design work. The catalogs in `references/` load only when a step needs them.
+The skill is under 80 lines and only loads for design work. The catalogs in `references/` load only when the task calls for them. A page does take longer: in the [study](evals/README.md), about 8 minutes against 5.
 
 </details>
 
@@ -828,7 +846,7 @@ PRs welcome. For a quick idea, [open a suggestion](https://github.com/Jsolee/jso
 - **A house rule**, with the tell and the fix, ideally as a `diff`.
 - **A skill you use every day**, with its repo and when to reach for it.
 
-Keep `SKILL.md` short: if it grows past 100 lines, the extra goes into `references/`.
+Keep `SKILL.md` short: longer lists go into `references/`. A change to the method needs a run on a brief the kit hasn't seen: see [`evals/`](evals/README.md).
 
 <br>
 

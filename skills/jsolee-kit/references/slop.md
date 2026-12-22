@@ -1,12 +1,12 @@
 # The 20 slop signals
 
-A list of AI-design tells that went around in November 2026. Step 06 checks every page against it. One hit can be a choice; three is the default look coming back.
+A list of AI-design tells that went around in November 2026. Check a finished page against it. One hit can be a choice; three is the default look coming back.
 
 | # | Signal | What to look for | Do instead |
 |---|---|---|---|
 | 1 | Tags and pills | Chips, badges and "New" pills around words that aren't controls | Plain text, or nothing. A pill only for a filter or a status the user acts on |
 | 2 | Excessive italics | An italic phrase inside the headline, italics for emphasis | Roman type. Emphasis comes from size or weight |
-| 3 | Instrument Serif | Instrument Serif, or any serif display set against a neutral sans | A face from a specific place (see Commit in `SKILL.md`) |
+| 3 | Instrument Serif | Instrument Serif, or any serif display set against a neutral sans | A face from a specific place (a foundry, an era, a sign, a manual) |
 | 4 | Negative kerning | Negative tracking under 48 px, or tighter than `-0.03em` anywhere | Tracking 0 for text and UI, `-0.01em` to `-0.02em` on display type |
 | 5 | Over-the-top detailed UI | Fake chrome: status rows, version tags, timestamps, LIVE dots, metadata nobody asked for | The real interface at a size you can read |
 | 6 | Overusing dividers | A hairline between every row, section or nav item | Space and alignment. A rule only where two groups would merge |

@@ -1,0 +1,3 @@
+Make a landing page for Quorum, a web app that runs the yearly meeting of a housing block.
+Facts: it sends the notice, collects proxies, checks that enough owners are present, runs the votes weighted by each flat's share, and writes the minutes, ready to sign, when the meeting ends. For volunteer presidents of blocks with 6 to 60 flats and for small property managers. Works in the room, online or both. 4 EUR per flat a year, first meeting free. Neighbours without a phone can vote on paper and someone types it in. No customers to quote yet.
+The goal is that a president sets up their first meeting for free.

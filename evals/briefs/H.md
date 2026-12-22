@@ -1,0 +1,3 @@
+Haz la página de Cine a la Fresca, un ciclo de cine de verano en el patio de una antigua fábrica de Zaragoza. En español.
+Datos: del 3 al 25 de julio, viernes y sábados a las 22:00, puertas a las 21:00. Ocho sesiones, todas en versión original con subtítulos. Entrada 6 euros, abono de ocho sesiones 36 euros. Aforo de 220 sillas. Hay bar, se puede traer cena. Si llueve, la sesión pasa al domingo. Calle San Blas 94. Lo organiza una asociación de vecinos. La programación completa aún no se puede anunciar: usa "Película por anunciar" donde haga falta, sin inventar títulos.
+El objetivo es vender abonos.

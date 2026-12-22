@@ -1,6 +1,6 @@
 # The finish checklist
 
-What a model skips, and what makes a coded page or screen look coded. A list that went around in December 2026 as a prompt ("I don't want my site to look vibe-coded"), checked and put into rules. Run it at step 6, after the 20 signals in [slop.md](slop.md). Each line is one thing you can see or measure.
+What a model skips, and what makes a coded page or screen look coded. A list that went around in December 2026 as a prompt ("I don't want my site to look vibe-coded"), checked and put into rules. Run it before launch, after the 20 signals in [slop.md](slop.md). Each line is one thing you can see or measure.
 
 | # | Check | Web | SwiftUI |
 |---|---|---|---|
@@ -24,7 +24,16 @@ What a model skips, and what makes a coded page or screen look coded. A list tha
 | 18 | Balance | `text-wrap: balance` on headings, `pretty` on paragraphs | `.multilineTextAlignment(.center)` plus a line limit |
 | 19 | Motion respects the user | `prefers-reduced-motion`, and a pause for anything that loops over 5 s | `accessibilityReduceMotion` in every animation you add |
 
-The house rules in `SKILL.md` win where they disagree: a colored shadow is for a colored field, not for cards on white.
+## House values
+
+Joan's defaults when the project has no design system of its own. A brand, or an idea that needs something else, wins.
+
+- **Shadows on white:** cards `0 1px 3px rgba(0,0,0,0.03)`, elevated `0 8px 40px rgba(0,0,0,0.08)`. A colored shadow is for a colored field.
+- **Type:** tracking 0 below 48 px, `-0.01em` to `-0.02em` on display. No `font-black` on UI text. No period at the end of a heading, button or label.
+- **Surfaces:** no cards inside cards, no colored side stripes, no `rounded-[2.5rem]` bubbles. Solid colors, not opacity ladders. Space before borders.
+- **Hover:** lift (`-translate-y-0.5`) instead of swapping color.
+- **Easing:** `cubic-bezier(0.25, 0.4, 0.25, 1)` for reveals, `cubic-bezier(0.22, 1, 0.36, 1)` for hero entrances, `power3.out` or `power4.out` in GSAP. Reveal: `opacity 0 → 1`, `y 32 → 0`, 0.7 s, once.
+- **Before a landing ships:** the headline fits in two lines at 1440 px; prices, trials and structured data match billing; skip link; `translate="no"` on brand and person names; non-breaking spaces in units; `scroll-margin-top` on anchors.
 
 ## Publishing
 
