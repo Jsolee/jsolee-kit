@@ -1,0 +1,2 @@
+Design the main screen of a phone app (390 x 844, as a working HTML prototype) for neighbours who share a community vegetable garden. The app is called Bancal.
+Facts: 12 plots, 9 members. Today is Thursday 18 June, 31 degrees, no rain for 8 days. It is Irene's turn to water; plots 3 and 7 were not watered yesterday. Tomatoes in plot 5 are ready to pick and anyone can take some. The user, Irene, needs to see what needs doing today, mark plots as watered, and swap her turn if she cannot go.

@@ -1,99 +1,74 @@
 ---
 name: jsolee-kit
-description: Joan's frontend and fullstack working kit. Which skill to reach for at each step of UI work, where to pull visual references (section galleries, motion and 3D sites), and the house rules that keep interfaces from looking AI-generated. Use when starting or redesigning a landing page, app screen or component; when asked for inspiration, references, "wow factor" or "make it not look AI-made"; when designing an email, a logo or a brand identity; or when choosing between design, animation and stack skills.
+description: Joan's kit for interfaces that look art-directed and finished, not AI-generated. Gives the working method (idea, material, build, look and fix), the finish bar, the default look to avoid, and where to find references and specialist skills. Use when building, redesigning or polishing any landing page, website, app screen, dashboard, component or email; when asked for inspiration, "wow factor" or "make it not look AI-made"; for a logo or brand identity; or when choosing between design, animation and stack skills.
 ---
 
 # jsolee-kit
 
-How we build interfaces: direction first, real references, one signature moment, then polish and audit. Stack: TypeScript, Next.js App Router, React, Prisma + Postgres/Supabase, Expo or SwiftUI for mobile.
+Make the visuals look better than the brief asks for. Clean, correct and plain is what you do without this kit; here that is the floor. Aim for a page a good studio would put in its portfolio: rich, specific to this subject, finished up close. Spend the extra effort on the picture and on the finish, not on more sections.
 
-## Workflow
+The user's brief, brand and existing design system win over everything below.
 
-1. **Direction before code.** Read `PRODUCT.md` / `DESIGN.md` if the repo has them. For an app, name its genre first with [references/apps.md](references/apps.md). Write three directions that differ in type, color and layout, each from something true about this product. Throw away the first one you thought of: it's the default. `antialgorithm` makes that a method: it names the default in one line, rolls a seed when the brief is thin, and logs each escape so the next one doesn't repeat it; the house rules below win over its seeds. Keep the one a competitor couldn't wear and name it in one line. Then fix the register (brand page vs product UI), one committed color, a type pair. Pick one all-round design skill: `impeccable` when the site already exists (it iterates live in the browser), `design-taste-frontend` for a bolder page built on big images, `hallmark` to start from one of fifty materials.
-2. **Pull 2-3 references per section** from [references/inspiration.md](references/inspiration.md). Say what you take from each one (layout, rhythm, type, motion). Never copy a page. To see how one is built, `explain-interface` or a measured teardown with `/clone-site <url> --analyze-only`; never ship the clone.
-3. **Build** with the stack skills (see map below). For a component, background or texture, check the libraries in [references/inspiration.md](references/inspiration.md) before drawing it from scratch.
-4. **One signature motion moment**, not everything moving. GSAP for scroll and timelines, Motion for component state. Honor `prefers-reduced-motion`; anything looping more than 5 s gets a pause control (WCAG 2.2.2).
-5. **Polish** with `emil-design-eng` and `make-interfaces-feel-better`, then the `web-design-guidelines` checklist. For a client-facing page, then take it to gallery level with [references/gallery.md](references/gallery.md) and score it with `jury`.
-6. **Audit**: `impeccable` audit or `/hallmark audit`, `frontend-a11y`, `checklist-design audit` against the checklist for that page type, a copy pass with `humanizer`, then the 20 signals in [references/slop.md](references/slop.md) and the finish checklist in [references/finish.md](references/finish.md) (share tags, frame rate, eased gradients, focus ring, `svh`).
+## 1. Decide before code
 
-## Skill map
+Write four lines, then build:
 
-| Need | Reach for |
-|---|---|
-| Art direction, critique, audit, polish | `impeccable`, `design-taste-frontend`, `hallmark`; `antialgorithm` for any choice left open (a name, an idea, a layout) |
-| Palettes, type pairings, UI styles by product type | `ui-ux-pro-max`; `better-colors` to name tokens and measure contrast |
-| Micro-interactions, feel, details; Vercel's checklist | `emil-design-eng`, `make-interfaces-feel-better`, a menu of 18 with web and SwiftUI recipes in [references/micro.md](references/micro.md); `web-design-guidelines` |
-| Scroll, timelines, text/SVG animation | `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`; `oil-motion` when the subject itself must change (a product opening into an exploded view) |
-| Component and page transitions in React | `motion-foundations`, `motion-patterns` |
-| Accessibility | `frontend-a11y` |
-| One ranked review of a screen, a flow or a PR; a score the way an Awwwards jury gives it | `better-interface`, `interface-review` (Interfaces); `jury` |
-| An award-style site from one line (portfolio, launch) | `awwwards`: it skips step 1, so judge it with `jury` after |
-| Copy that sounds like a person | `humanizer`, `better-writing` |
-| How a site, effect or animation was built | `explain-interface`; `clone-site <url> --analyze-only` for a measured teardown; `remix-site` only to make your own clone yours |
-| Every state of a component, a stress test, variants | `state-machine`, `break`, `variant` |
-| Native iOS (SwiftUI): screens, Liquid Glass, accessibility | [references/apps.md](references/apps.md) for the genre, [references/native.md](references/native.md) for feel, rewards and simulator proof, then `swiftui-patterns`, `liquid-glass-design`, `accessibility`; audit from simulator screenshots in light and dark |
-| React / Next.js, Prisma, Expo code | `react-patterns`, `vercel-react-best-practices`, `prisma-patterns`, `react-native-patterns` |
-| Launch video or motion piece from HTML | `hyperframes`; `onetake` for one continuous take (noncommercial licence: say so before using it for a business) |
-| 3D device mockups and product films of a live app | Fresnel, through its `fresnel` MCP server (Joan's own Mac app; the first choice when it's installed), otherwise Ultramock |
-| Explainer or short film: narrated in 3Blue1Brown style (6 to 20 min), or drawn | `manim-explainer-video` (ships with this kit; needs Manim, MacTeX and an ElevenLabs key); `animate` (cut paper, riso, math, pixel), `lemo-opuscar` (plugin) |
-| A real 3D object, built in Blender | `blender-by-parts` builds the model, `blender-to-web` puts it on the page; when it is the brand and moves, breaks or is touched, draw it live: [references/realtime-3d.md](references/realtime-3d.md) |
-| Slide deck in the browser | `frontend-slides` |
-| Emails: transactional, lifecycle, launches | [references/email.md](references/email.md), then `react-email`, `email-best-practices`, `resend` |
-| Logo and brand identity | [references/brand.md](references/brand.md), then `logo-design`, `brand`, `design`, `banner-design`, `ios-icon-gen` |
-| App Store listing and screenshots | `aso`, with before.click from [references/inspiration.md](references/inspiration.md) |
-| Plan, debug, verify | `brainstorming`, `systematic-debugging`, `verification-before-completion` |
+- **Idea.** The one picture, object or moment from this subject's own world that explains the product before anyone reads. Look for the moment the product is needed, not a success message. If a competitor could use it, find another. Best of all is a picture people use: touching it answers their question or starts the action.
+- **Material.** How that picture gets made: real photographs (check that they load and show the right thing), a detailed illustration in SVG, canvas or 3D, or the real interface working. Large type on flat color is not a picture. Choose the technique you can finish flawlessly: a simple drawing done well beats an ambitious render that looks fake.
+- **Color.** One color that owns the page, one or two that support it, neutrals that belong with them. Strong color goes where someone has to look or act, never on what is already done.
+- **Type.** One display face with character for this subject, one quiet text face. Not the first that comes to mind.
 
-Full catalog with source repos: [references/skills.md](references/skills.md).
+## 2. Build it rich
+
+- Draw the main picture as an illustrator would: volume, light, shadow, texture, small true details, correct proportions and a changed state where it tells the story. If it can carry information, let it: the quantity, the fault, the status.
+- Make that picture first and look at it alone, at full size. If it isn't convincing after a second pass, change the technique, not the details. Things that give it away: rough cut-outs, drawings pasted over photos, cloned people or objects, muddy renders, hundreds of tiny pieces that buzz. From a distance it should read as one clear shape; on a phone, redraw it simpler.
+- One visual language for the whole page: the same kind of image, line, light and palette everywhere. Drop the weakest image instead of shipping it.
+- Carry the idea through. It comes back in at least two more places: a diagram, the form, the price, an icon, the logo, an empty state.
+- The first screen holds the message, the picture and the main action, on desktop and on phone.
+- Give each section its own layout and something to look at. No bare text bands, no dead half-screens.
+- In product UI the work comes first: the picture is the data itself or a small piece beside it, and the table, list or form still fills the first screen, more so on a phone. Identity comes from the type, the details and a color system that means something. What needs attention says so in words and has its fix right there. Figures sit next to what they measure.
+- Finish every state: hover, focus, pressed, selected, empty, error, done. One signature motion moment, smooth, no bounce, off under `prefers-reduced-motion`.
+
+## 3. Look and fix, twice
+
+Screenshot every viewport of the page, desktop and phone, and open the images. As an art director who didn't make it, name the three weakest things you see, fix them, and look again. Do two full rounds. What usually needs it:
+
+- The picture: crude shapes, wrong proportions, lines, brackets or labels that don't clearly touch what they point at, busy detail behind a form, pieces jammed against an edge.
+- Balance: an empty half, one element that swallows the screen, a title so big the proof falls below the fold, too many things stacked in one area. When it's crowded, take one away instead of shrinking them all.
+- Emphasis: the loudest thing isn't what matters most; the same fact said twice; controls that don't look like controls.
+- The lower half of the page: plainer than the top, or the same block repeated.
+- The phone: the main thing below the fold, clipped type, bars eating the screen.
 
 ## The default look
 
-Left alone, today's models converge on one look. If your work could wear it, start over, unless the brand truly calls for it:
+Left alone, models converge on these. If one shows up and the brand didn't ask for it, change it:
 
-- A warm off-white background (`#f5f3ee` and friends), ruled lines or paper grain, a terracotta accent (`#d97757`, Claude's own color).
-- A serif headline with one phrase in italics or underlined by hand.
-- Tiny mono captions, numbered eyebrows, hairline rules, one vermilion dot or underline.
-- Nav, headline left, blurb right, an app mockup in a card below.
-- Geist, Geist Mono, Inter, Newsreader, Fraunces, Instrument Serif, DM Mono, Schibsted Grotesk, Space Grotesk.
-- The usual escapes are defaults too: a flat yellow field with a black grotesk; near-black (`#0b0b0b`, `#111`) with one acid-green or vermilion accent; a broadsheet of hairline rules, zero radius and dense columns. So is the escape you used last time.
-- Its newer ornaments: dithered or halftone images, ASCII art, a rounded tile behind every icon, mesh-gradient backgrounds, meta joined with middle dots (A · B · C), a `→` after every link.
+- Warm off-white background, terracotta accent, serif headline with an italic phrase, paper grain.
+- Tiny mono or all-caps labels, an eyebrow over every heading, 01/02/03 numbering, hairline rules everywhere, pills around words that aren't controls.
+- Near-black with one acid accent; indigo or purple gradients, gradient text, glass panels, glowing blobs.
+- Headline left, blurb right, three equal cards, an icon in a rounded tile.
+- Inter, Geist, Space Grotesk, Fraunces, Instrument Serif, Newsreader.
+- Em dashes, "A · B · C" lines and a `→` after each link.
 
-## Commit, at the right volume
+## Floor
 
-Make it obvious from across the room, as loud as the business needs. Loud is for launches: a bakery sells appetite, a clinic trust, a bar a night out.
+Contrast AA, visible focus, labels on inputs, targets of 44 px, no sideways scroll from 320 px, real content in the user's language, no invented customers, ratings or metrics. For share tags, performance and the rest before launch: [references/finish.md](references/finish.md).
 
-- One move you can say in five words, big enough to carry the page: a full-bleed photo or color field, display type above 120 px, a layout that breaks nav-hero-cards, the product filling the first screen.
-- Real material first: photos of the product, the place or the people, and the real interface. Never decoration standing in for them.
-- One working thing, not a picture of it: a calculator, a live demo, a control that changes the page.
-- Type from a specific place: a foundry, an era, a sign, a manual. Not the first font that comes to mind.
+## When you need more
 
-## House rules (the anti AI look)
+The method above is enough for most pages. Open one of these only when the task calls for it, and use one skill per need:
 
-- No gradient text, no gradient buttons mixing two brand colors.
-- No glassmorphism or `backdrop-filter` as decoration; only for legibility over busy backgrounds.
-- No pills or tags around words that aren't controls. No eyebrow above every heading; SaaS pill eyebrows (`bg-color/8` + `border-color/18`) least of all.
-- No colored shadows. Cards `0 1px 3px rgba(0,0,0,0.03)`, elevated `0 8px 40px rgba(0,0,0,0.08)`.
-- No nested cards, no colored side-stripe borders, no `rounded-full` cards or `rounded-[2.5rem]` bubbles.
-- No bouncy or elastic easing. Ease-out exponential only.
-- No indigo-only palette, no decorative radial-gradient blobs on every hero.
-- No `font-black` / `font-extrabold` on UI text, no bold descriptions. One family, two weights. Tracking 0 below 48 px; display type `-0.01em` to `-0.02em`.
-- One accent for interactive elements, and a small named palette in solid colors, not opacity ladders. Group with space before borders and dividers; when a border is needed, one solid neutral.
-- Hover lifts (`-translate-y-0.5`) instead of color swaps. No uppercase button labels.
-- No em dashes in UI copy. No period at the end of headings, buttons or labels. No all-caps subtitles.
-- Mono only for code and figures. Section numbers only for real steps.
-
-## Before shipping a landing
-
-- The hero headline fits in two lines at 1440 px and the hero shows the actual product.
-- Sections do not all open with the same eyebrow + giant title + subtitle block.
-- No invented testimonials, logos, ratings or metrics. Prices, trials and structured data match billing.
-- Skip link, focus states, `translate="no"` on brand and person names, non-breaking spaces in units, `scroll-margin-top` on anchors, `touch-action` and `overscroll-behavior` where scroll is custom.
-
-## Motion tokens
-
-| Name | Value | Use |
-|---|---|---|
-| Smooth out | `cubic-bezier(0.25, 0.4, 0.25, 1)` | General reveals |
-| Expo out | `cubic-bezier(0.22, 1, 0.36, 1)` | Hero entrances, emphasis |
-| GSAP | `power3.out` / `power4.out` | Card entrances / text reveals |
-
-Reveal: `opacity 0 → 1`, `y 32 → 0`, 0.7 s, once, viewport margin `-80px`.
+| Need | Go to |
+|---|---|
+| References for a section, component libraries, motion sites | [references/inspiration.md](references/inspiration.md) |
+| An app: its genre and patterns; native iOS | [references/apps.md](references/apps.md); [references/native.md](references/native.md), then `swiftui-patterns` |
+| Micro-interactions | [references/micro.md](references/micro.md), `emil-design-eng` |
+| Scroll or timeline animation; transitions in React | `gsap-scrolltrigger`; `motion-patterns` |
+| 3D on the page | [references/realtime-3d.md](references/realtime-3d.md); `blender-by-parts` then `blender-to-web` for a modeled object |
+| Improve a site that already exists | `impeccable` |
+| Names, slogans, ideas that feel generic | `antialgorithm`, `humanizer` for copy |
+| Review or score finished work | `better-interface`; `jury` with [references/gallery.md](references/gallery.md); [references/slop.md](references/slop.md) |
+| Email | [references/email.md](references/email.md), `react-email` |
+| Logo and brand | [references/brand.md](references/brand.md), `logo-design` |
+| Next.js, Prisma, Expo code | `vercel-react-best-practices`, `prisma-patterns`, `react-native-patterns` |
+| Video, decks, App Store, anything else | [references/skills.md](references/skills.md), the full catalog |

@@ -26,4 +26,4 @@ An email can have a point of view inside the constraints. Not a cream card with 
 - Include a plain-text part. Stay under 102 KB: Gmail clips anything longer.
 - Transactional: the fact first (order number, amount, date), then what to do. No promotions in a receipt.
 - Marketing: a working unsubscribe link and a postal address.
-- The house rules still apply: no gradient text, no em dashes, no invented numbers.
+- The same limits as on a page: no gradient text, no em dashes, no invented numbers.

@@ -48,7 +48,7 @@ Pick by the section you are designing. Take 2-3 references, name what you borrow
 
 ## Component and asset libraries
 
-Take one component, background or texture into a page you've already designed. Don't let a library pick the style: run what you take through the default look and the house rules.
+Take one component, background or texture into a page you've already designed. Don't let a library pick the style: run what you take through the default look in `SKILL.md`.
 
 - [21st.dev](https://21st.dev): React, Tailwind and shadcn components and backgrounds to drop in. Copy a component or its prompt, then restyle it.
 - [React Bits](https://reactbits.dev): 215+ animated React components and backgrounds (text, cursor, micro-interactions), in JS or TS with CSS or Tailwind, through the shadcn CLI or its MCP server. MIT with the Commons Clause: use them in a product, don't resell them. Its glow and aurora backgrounds get the Aceternity rule below.

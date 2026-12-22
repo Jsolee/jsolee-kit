@@ -1,7 +1,7 @@
 {
   "name": "jsolee-kit",
   "version": "1.7.2",
-  "description": "Workflow, house rules against the AI-made look, inspiration galleries and a map of which skill to use when.",
+  "description": "The working method for UI that looks art-directed, references by section, and a map of which skill to use when.",
   "author": { "name": "Joan Solé" },
   "homepage": "https://github.com/Jsolee/jsolee-kit",
   "license": "MIT"

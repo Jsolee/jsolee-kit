@@ -1,0 +1,3 @@
+Fes la web d'una pàgina per al Taller Roda Lliure, un taller de bicicletes de Girona. En català.
+Fets: carrer de la Rutlla 48. Obert de dimarts a divendres de 9 a 13 i de 16 a 20, dissabte de 10 a 14. Telèfon 972 555 018. Posada a punt 45 €, canvi de cadena i pinyó 38 € més peces, frens 22 € per roda, punxada 12 € al moment. Lloguer de bici de carretera 55 € el dia. El porten la Marta i en Quim des del 2011. Donen hora per telèfon o per la web i avisen per WhatsApp quan la bici està a punt. La majoria de clients són gent de la ciutat que hi va a treballar en bici i ciclistes que venen a entrenar per la zona.
+Vull que la gent demani hora.

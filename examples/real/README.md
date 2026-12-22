@@ -17,7 +17,7 @@ Before writing the briefs I captured the 43 sites in the kit's [reference librar
 4. **A plain ask.** A price, a booking form or a sign-up, on the first screen or one scroll down.
 5. **Loud is for launches.** The award-winning motion and 3D pages suit studios and product launches. A bakery sells appetite; a clinic sells trust.
 
-The last point changed the kit: the Commit rule in [`SKILL.md`](../../skills/jsolee-kit/SKILL.md) now asks for the volume the business needs, and for real material first.
+The last point changed the kit: it now asks for real material first, and for the volume the business needs.
 
 ## How they were made
 

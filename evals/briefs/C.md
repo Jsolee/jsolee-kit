@@ -1,0 +1,2 @@
+Design the main screen of a phone app (390 x 844, as a working HTML prototype) for people who look after an elderly parent's medication. The app is called Dosi.
+Facts: the parent is Rosa, 81. Today: Enalapril 10 mg at 9:00 (taken 9:12), Metformin 850 mg at 14:00 (due now), Simvastatin 20 mg at 21:00. Metformin has 6 pills left, two days. Two siblings share the care, Laia and Pol; Laia gave this morning's dose. The user needs to see what is due, mark it as given, and know that the other sibling will see it.

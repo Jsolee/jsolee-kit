@@ -1,0 +1,2 @@
+Design the main screen of a phone app (390 x 844, as a working HTML prototype) for people learning to play the piano as adults. The app is called Teclat.
+Facts: the user is Marc, week 6. Today's practice is 15 minutes: C major scale with the left hand (3 min), bars 9 to 16 of Satie's Gymnopedie No. 1 (8 min), free play (4 min). Yesterday they got stuck in bar 12, where the left hand jumps. They have practised 4 days this week. The user needs to see what to practise now and why, start it, and slow down the hard bar.
